@@ -73,7 +73,7 @@ Les deux voies doivent être deux personnages distincts sur la même base (comme
 - [ ] hero_revenant_seigneur_sang_t10 — disque rouge sombre
 (ombre_sang_t9 : visage troué par l'auréole ; berserker_ecorcheur_t9, sorciere_noire_t9/t10 : déjà dans la file ci-dessous)
 
-- [ ] hero_ombre_assassin (VI)
+- [x] hero_ombre_assassin (VI) (Canva MAHcO5ILXrc = aperçu v4 validé)
 - [ ] hero_ombre_assassin_t7
 - [ ] hero_ombre_assassin_t8
 - [ ] hero_ombre_assassin_t9

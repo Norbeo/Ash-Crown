@@ -58,7 +58,7 @@ Règles : cape fermée sans trou, AUCUN vide ni bloc noir entre jambes/armes, si
 ## APERÇUS VOIES DE LA LAME D'OMBRE (28 nov. 11 h 16) — À MONTRER À L'UTILISATEUR AVANT DE LANCER LES PALIERS VI–X
 Les deux voies doivent être deux personnages distincts sur la même base (comme Purificateur / Traqueur du chasseur), pas un simple changement de couleur.
 - [x] apercu_ombre_assassin — v2 VALIDÉE (Canva MAHcN_teI6o ; v1 MAHcNZvo0w8 refusée : pas assez de couleurs) — Assassin (« Un seul coup. Au bon endroit. ») : tueuse silencieuse, silhouette fine et sobre, capuche profonde + masque, cuir noir mat ajusté, cape courte, lames droites (stylets / dague longue), fioles de poison, sangles, touches d'argent froid ; aucun rouge.
-- [ ] apercu_ombre_ombre_sang — Ombre-sang (« Elle danse entre ses proies et laisse des rivières derrière elle ») : danseuse sanguinaire, sans capuche (cheveux noirs tressés, demi-masque d'os), armure écarlate et noire à épines, voiles rouges déchirés, deux faucilles dentelées, runes de sang ; silhouette en mouvement.
+- [x] apercu_ombre_ombre_sang (Canva MAHcOclNhDY, envoyé 18 h 41, en attente d'avis ; Assassin v3 VALIDÉ = MAHcOHFAluc) — Ombre-sang (« Elle danse entre ses proies et laisse des rivières derrière elle ») : danseuse sanguinaire, sans capuche (cheveux noirs tressés, demi-masque d'os), armure écarlate et noire à épines, voiles rouges déchirés, deux faucilles dentelées, runes de sang ; silhouette en mouvement.
 (les lignes hero_ombre_assassin*/hero_ombre_ombre_sang* restent en attente de l'accord)
 
 ## PIED MANQUANT (28 nov., 11 h 04)

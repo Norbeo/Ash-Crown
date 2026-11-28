@@ -1,3 +1,5 @@
+> 28 nov. 16 h 03 : NE PLUS PUBLIER (ni cp dist, ni push, ni artefact) jusqu'à ce que l'utilisateur dise « tout publier ». Continuer à préparer les illustrations dans source/assets et à cocher la file.
+
 # Illustrations coupées au bord du cadre — à repeindre entières (Canva, une toutes les ~25 min)
 Méthode : upload-asset-from-url (https://norbeo.github.io/Ash-Crown/assets/<nom>.webp) → generate-image avec cette référence
 (« même créature, même style, entière, marge autour, fond noir uni ») → get-generate-image-job → télécharger dans
@@ -54,7 +56,7 @@ Règles : cape fermée sans trou, AUCUN vide ni bloc noir entre jambes/armes, si
 
 ## APERÇUS VOIES DE LA LAME D'OMBRE (28 nov. 11 h 16) — À MONTRER À L'UTILISATEUR AVANT DE LANCER LES PALIERS VI–X
 Les deux voies doivent être deux personnages distincts sur la même base (comme Purificateur / Traqueur du chasseur), pas un simple changement de couleur.
-- [x] apercu_ombre_assassin (Canva MAHcNZvo0w8, envoyé, en attente d'avis) — Assassin (« Un seul coup. Au bon endroit. ») : tueuse silencieuse, silhouette fine et sobre, capuche profonde + masque, cuir noir mat ajusté, cape courte, lames droites (stylets / dague longue), fioles de poison, sangles, touches d'argent froid ; aucun rouge.
+- [x] apercu_ombre_assassin — v2 VALIDÉE (Canva MAHcN_teI6o ; v1 MAHcNZvo0w8 refusée : pas assez de couleurs) — Assassin (« Un seul coup. Au bon endroit. ») : tueuse silencieuse, silhouette fine et sobre, capuche profonde + masque, cuir noir mat ajusté, cape courte, lames droites (stylets / dague longue), fioles de poison, sangles, touches d'argent froid ; aucun rouge.
 - [ ] apercu_ombre_ombre_sang — Ombre-sang (« Elle danse entre ses proies et laisse des rivières derrière elle ») : danseuse sanguinaire, sans capuche (cheveux noirs tressés, demi-masque d'os), armure écarlate et noire à épines, voiles rouges déchirés, deux faucilles dentelées, runes de sang ; silhouette en mouvement.
 (les lignes hero_ombre_assassin*/hero_ombre_ombre_sang* restent en attente de l'accord)
 

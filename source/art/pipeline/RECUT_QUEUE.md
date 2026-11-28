@@ -74,7 +74,7 @@ Les deux voies doivent être deux personnages distincts sur la même base (comme
 (ombre_sang_t9 : visage troué par l'auréole ; berserker_ecorcheur_t9, sorciere_noire_t9/t10 : déjà dans la file ci-dessous)
 
 - [x] hero_ombre_assassin (VI) (Canva MAHcO5ILXrc = aperçu v4 validé)
-- [ ] hero_ombre_assassin_t7
+- [x] hero_ombre_assassin_t7 (Canva MAHcPHC30Bo)
 - [ ] hero_ombre_assassin_t8
 - [ ] hero_ombre_assassin_t9
 - [ ] hero_ombre_assassin_t10

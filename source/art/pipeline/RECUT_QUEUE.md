@@ -1,4 +1,5 @@
 > 28 nov. 16 h 03 : NE PLUS PUBLIER (ni cp dist, ni push, ni artefact) jusqu'à ce que l'utilisateur dise « tout publier ». Continuer à préparer les illustrations dans source/assets et à cocher la file.
+> 28 nov. 16 h 05 : PLUS AUCUNE TÂCHE PLANIFIÉE automatique, attendre que l'utilisateur dise de réessayer. Assassin v2 : couleurs OK mais posture perdue (raide, bras écartés) -> à refaire avec la posture de combat de la Lame d'ombre V (genoux fléchis, dagues prêtes).
 
 # Illustrations coupées au bord du cadre — à repeindre entières (Canva, une toutes les ~25 min)
 Méthode : upload-asset-from-url (https://norbeo.github.io/Ash-Crown/assets/<nom>.webp) → generate-image avec cette référence

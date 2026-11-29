@@ -76,7 +76,7 @@ Les deux voies doivent être deux personnages distincts sur la même base (comme
 - [x] hero_ombre_assassin (VI) (Canva MAHcP6yfDMI — VALIDÉ, suite directe de la Lame d'ombre V ; refs pour la suite : V MAHcMkbDUMc + palier précédent)
 - [x] hero_ombre_assassin_t7 (Canva MAHcQK7gP7s — VALIDÉ)
 - [x] hero_ombre_assassin_t8 (Canva MAHcScfkBMQ — VALIDÉ)
-- [ ] hero_ombre_assassin_t9
+- [x] hero_ombre_assassin_t9 (Canva MAHcSZdUpuE — VALIDÉ)
 - [ ] hero_ombre_assassin_t10
 - [ ] hero_ombre_ombre_sang (VI)
 - [ ] hero_ombre_ombre_sang_t7

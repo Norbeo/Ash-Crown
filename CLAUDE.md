@@ -202,3 +202,16 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 0. Art en attente (quota Canva) : ART8.md (armures de voie VI–IX, refaites à partir du palier V ; V1 fait) ; puis illustration palier X par classe (VII–IX = VI). Republier ensuite (sw.js + assets).
 1. (Armures V : fait.) Gardiens de menace II–V : déjà présents (`THREAT_BOSS`) — à confirmer avec l'utilisateur s'il en veut d'autres.
 2. Liste du 26 oct. ci-dessus (contenu ×2, 6e chapitre, compagnons ×3, sons sombres, accueil, idées validées).
+
+## Reprise (30 nov. 2026) — LIRE EN PREMIER pour retravailler les illustrations
+- État publié : v0.256+ (artefact 3TpnX8Uvf8GysDsHdz82PU, GitHub https://github.com/Norbeo/Ash-Crown). Lame d'ombre TERMINÉE : paliers I–V, Assassin VI–X, Ombre-sang VI–X (planche Canva MAHcUaV7M4E, posture d'origine resserrée). Médecin de peste V refait (deux pieds).
+- Prochaine étape : l'utilisateur choisit la classe suivante ; on refait chaque classe une à une (paliers I–V puis les 2 voies VI–X, deux voies bien DIFFÉRENTES comme Purificateur/Traqueur). File : source/art/pipeline/RECUT_QUEUE.md (sections AURÉOLES, Sorcière des haies, Berserker tête coupée restent à faire).
+- Règles validées par l'utilisateur :
+  - Partir TOUJOURS du palier V de la classe (référence fixe) + le palier précédent validé ; chaque palier ajoute une couche, ne remplace rien. Même pose, mêmes armes, mêmes zones de tissu (cape/tabard) à la même place.
+  - Cape identique d'un palier à l'autre (bord intact, jamais lacéré si le V ne l'est pas). Silhouette étroite (≈ ½ de la hauteur), sinon trop petite en combat/Forge. Personnage entier, deux pieds, pas de trou, fond gris uni.
+  - Grandes zones de tissu unies et sombres pour que les tenues se recolorent ; métal patiné, pas d'or flashy. IX–X plus épiques mais même personnage.
+  - Montrer un APERÇU avant d'intégrer ; une image par « Go » ; AUCUNE tâche planifiée automatique ; « cooling down » Canva → attendre le Go suivant.
+  - Planche paysage 16:9 avec 5 paliers côte à côte = 1 seul crédit Canva (découpe : colonnes séparées par le fond gris, voir commandes dans l'historique : crop par colonne → carré → cut.py → assets/<nom>.webp hauteur 430 → cx.py).
+- Pipeline image seule : generate-image (refs MEDIA) → page 1920×1080 dans le document Canva DAHcKJo9J4U (insert_fill 960×960 en keep_open, puis commit séparé) → export png pro 3840 → `sh source/art/pipeline/recut.sh "<url>" <nom>` → `python3 source/art/pipeline/cx.py` → retirer le nom de source/art/flip.txt si la nouvelle image regarde déjà dans le bon sens → build + sim + publier.
+- Tenues : recoloration réaliste des voleuses `37zzzzzzzzzzzzzzzzzzzz_chroma5_ui.js` (chromaDye : teinte des tissus, capuche/masque compris, peau intacte, or sur Émeraude et or / Noir et or) ; ménestrel/sorcière : chroma4 (accent adouci). À étendre classe par classe.
+- Forge : fitSprite(c, sp, false, .78, .7) — minRatio .7 = silhouettes fines à la même échelle que les larges.

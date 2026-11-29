@@ -75,10 +75,10 @@ Les deux voies doivent être deux personnages distincts sur la même base (comme
 - [ ] hero_revenant_seigneur_sang_t10 — disque rouge sombre
 (ombre_sang_t9 : visage troué par l'auréole ; berserker_ecorcheur_t9, sorciere_noire_t9/t10 : déjà dans la file ci-dessous)
 
-- [ ] hero_ombre_assassin (VI) — À REFAIRE cape INTACTE (MAHcP6yfDMI avait la cape lacérée) ; réf. V MAHcMkbDUMc + VII MAHcQK7gP7s, un cran sous le VII
+- [x] hero_ombre_assassin (VI) (Canva MAHcSeNOLJQ — VALIDÉ, cape intacte)
 - [x] hero_ombre_assassin_t7 (Canva MAHcQK7gP7s — VALIDÉ)
 - [x] hero_ombre_assassin_t8 (Canva MAHcScfkBMQ — VALIDÉ)
-- [ ] hero_ombre_assassin_t9 — À REFAIRE cape INTACTE (MAHcSZdUpuE avait la cape lacérée) ; réf. V MAHcMkbDUMc + VIII MAHcScfkBMQ
+- [x] hero_ombre_assassin_t9 (Canva MAHcSp8n8SA — VALIDÉ, cape intacte)
 - [x] hero_ombre_assassin_t10 (Canva MAHcSXy3tR4 — VALIDÉ)
 - [ ] hero_ombre_ombre_sang (VI)
 - [ ] hero_ombre_ombre_sang_t7

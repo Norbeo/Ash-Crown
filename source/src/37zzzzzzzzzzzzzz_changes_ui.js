@@ -1,6 +1,7 @@
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.255";
+const GAME_VERSION = "0.256";
 const CHANGELOG = [
+  { v: "0.256", d: "29 nov. 2026", add: ["Lame d'ombre : paliers I à V repeints et voie Assassin VI à X entièrement redessinée (suite logique du palier V, jusqu'à une forme ultime épique).", "Médecin de peste palier V repeint (deux pieds visibles)."], fix: ["Tenues de la Lame d'ombre : teinture sombre et réaliste ; peste et ivoire bien distinctes ; touches d'or sur Émeraude et or / Noir et or.", "Tenues du ménestrel et de la sorcière plus sombres.", "Forge : armures cadrées sur le personnage entier."] },
   { v: "0.255", d: "28 nov. 2026", add: ["Lame d'ombre paliers II à V repeints."], fix: ["Forge : les armures de chaque palier (et leur aperçu en grand) sont cadrées sur le personnage entier au lieu d'être posées en bas.", "Sorcière des haies : couleurs des tenues adoucies, les détails restent visibles."] },
   { v: "0.254", d: "28 nov. 2026", add: ["Tenues du ménestrel, de la Lame d'ombre et de la sorcière des haies aux couleurs bien plus franches (tous les paliers).", "Lame d'ombre palier I repeinte."], fix: ["Plus de taches noires sur les tenues de la Lame d'ombre et de la sorcière."] },
   { v: "0.253", d: "28 nov. 2026", add: ["Ménestrel : palier V et ses deux voies (Chantre, Héraut) repeints du palier VI au X, cape fermée sans trou aux cuisses ; homme-poisson repeint."], fix: ["Plus de fumée sur les bâtiments du Bastion.", "Noms des bâtiments plus compacts sur téléphone.", "Chiffres romains des bâtiments affichés (ancienne planche d'icônes en cache)."] },

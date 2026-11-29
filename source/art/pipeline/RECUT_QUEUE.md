@@ -45,6 +45,8 @@ Note : les compagnons et créatures du bestiaire sont dans les planches px_/mx_ 
 - [x] hero_menestrel_heraut_t10 (Canva MAHcMLYagKM) — réf. héraut IX refait.
 - [x] pet_tortue_evo (Canva MAHcMFJ0krw)
 - [x] pet_rat_geant (Canva MAHcMURYDPc)
+## RÈGLE CAPE (29 nov.) : même cape d'un palier à l'autre — bord INTACT et lisse comme le palier V, jamais lacéré.
+
 ## RÈGLE TENUES (28 nov. 11 h 17, utilisateur) : pour toute illustration de héros refaite, prévoir la recoloration des tenues — grandes surfaces de tissu UNIES (cape, tabard, robe) dans un ton sombre et neutre (noir, gris, brun sombre), métal sombre/patiné plutôt que doré brillant, peu de motifs dorés sur le tissu ; ambiance dark, jamais flashy.
 
 ## PRIORITÉ 28 nov. (10 h 13) — refaire entièrement Lame d'ombre, Sorcière des haies, Berserker
@@ -73,11 +75,11 @@ Les deux voies doivent être deux personnages distincts sur la même base (comme
 - [ ] hero_revenant_seigneur_sang_t10 — disque rouge sombre
 (ombre_sang_t9 : visage troué par l'auréole ; berserker_ecorcheur_t9, sorciere_noire_t9/t10 : déjà dans la file ci-dessous)
 
-- [x] hero_ombre_assassin (VI) (Canva MAHcP6yfDMI — VALIDÉ, suite directe de la Lame d'ombre V ; refs pour la suite : V MAHcMkbDUMc + palier précédent)
+- [ ] hero_ombre_assassin (VI) — À REFAIRE cape INTACTE (MAHcP6yfDMI avait la cape lacérée) ; réf. V MAHcMkbDUMc + VII MAHcQK7gP7s, un cran sous le VII
 - [x] hero_ombre_assassin_t7 (Canva MAHcQK7gP7s — VALIDÉ)
 - [x] hero_ombre_assassin_t8 (Canva MAHcScfkBMQ — VALIDÉ)
-- [x] hero_ombre_assassin_t9 (Canva MAHcSZdUpuE — VALIDÉ)
-- [ ] hero_ombre_assassin_t10
+- [ ] hero_ombre_assassin_t9 — À REFAIRE cape INTACTE (MAHcSZdUpuE avait la cape lacérée) ; réf. V MAHcMkbDUMc + VIII MAHcScfkBMQ
+- [ ] hero_ombre_assassin_t10 — aperçu MAHcSXy3tR4 (cape intacte), en attente d'avis
 - [ ] hero_ombre_ombre_sang (VI)
 - [ ] hero_ombre_ombre_sang_t7
 - [ ] hero_ombre_ombre_sang_t8

@@ -79,7 +79,7 @@ Les deux voies doivent être deux personnages distincts sur la même base (comme
 - [x] hero_ombre_assassin_t7 (Canva MAHcQK7gP7s — VALIDÉ)
 - [x] hero_ombre_assassin_t8 (Canva MAHcScfkBMQ — VALIDÉ)
 - [ ] hero_ombre_assassin_t9 — À REFAIRE cape INTACTE (MAHcSZdUpuE avait la cape lacérée) ; réf. V MAHcMkbDUMc + VIII MAHcScfkBMQ
-- [ ] hero_ombre_assassin_t10 — aperçu MAHcSXy3tR4 (cape intacte), en attente d'avis
+- [x] hero_ombre_assassin_t10 (Canva MAHcSXy3tR4 — VALIDÉ)
 - [ ] hero_ombre_ombre_sang (VI)
 - [ ] hero_ombre_ombre_sang_t7
 - [ ] hero_ombre_ombre_sang_t8

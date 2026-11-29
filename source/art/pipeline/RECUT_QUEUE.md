@@ -80,11 +80,11 @@ Les deux voies doivent être deux personnages distincts sur la même base (comme
 - [x] hero_ombre_assassin_t8 (Canva MAHcScfkBMQ — VALIDÉ)
 - [x] hero_ombre_assassin_t9 (Canva MAHcSp8n8SA — VALIDÉ, cape intacte)
 - [x] hero_ombre_assassin_t10 (Canva MAHcSXy3tR4 — VALIDÉ)
-- [x] hero_ombre_ombre_sang (planche Canva MAHcUXeD8Y4, pose serrée — en attente d'avis) (Canva MAHcOclNhDY — VALIDÉ, non retourné)
-- [x] hero_ombre_ombre_sang_t7 (planche Canva MAHcUXeD8Y4, pose serrée — en attente d'avis)
-- [x] hero_ombre_ombre_sang_t8 (planche Canva MAHcUXeD8Y4, pose serrée — en attente d'avis)
-- [x] hero_ombre_ombre_sang_t9 (planche Canva MAHcUXeD8Y4, pose serrée — en attente d'avis)
-- [x] hero_ombre_ombre_sang_t10 (planche Canva MAHcUXeD8Y4, pose serrée — en attente d'avis)
+- [x] hero_ombre_ombre_sang (planche Canva MAHcUaV7M4E — VALIDÉ, posture d'origine resserrée) (Canva MAHcOclNhDY — VALIDÉ, non retourné)
+- [x] hero_ombre_ombre_sang_t7 (planche Canva MAHcUaV7M4E — VALIDÉ, posture d'origine resserrée)
+- [x] hero_ombre_ombre_sang_t8 (planche Canva MAHcUaV7M4E — VALIDÉ, posture d'origine resserrée)
+- [x] hero_ombre_ombre_sang_t9 (planche Canva MAHcUaV7M4E — VALIDÉ, posture d'origine resserrée)
+- [x] hero_ombre_ombre_sang_t10 (planche Canva MAHcUaV7M4E — VALIDÉ, posture d'origine resserrée)
 - [ ] hero_sorciere_t1
 - [ ] hero_sorciere_t2
 - [ ] hero_sorciere_t3

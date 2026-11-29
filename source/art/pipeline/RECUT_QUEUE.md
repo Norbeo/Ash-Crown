@@ -82,7 +82,7 @@ Les deux voies doivent être deux personnages distincts sur la même base (comme
 - [x] hero_ombre_assassin_t10 (Canva MAHcSXy3tR4 — VALIDÉ)
 - [x] hero_ombre_ombre_sang (VI) (Canva MAHcOclNhDY — VALIDÉ, non retourné)
 - [x] hero_ombre_ombre_sang_t7 (Canva MAHcShySvsw — VALIDÉ)
-- [ ] hero_ombre_ombre_sang_t8
+- [x] hero_ombre_ombre_sang_t8 (Canva MAHcTN3j3JA — VALIDÉ)
 - [ ] hero_ombre_ombre_sang_t9
 - [ ] hero_ombre_ombre_sang_t10
 - [ ] hero_sorciere_t1

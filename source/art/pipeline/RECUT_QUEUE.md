@@ -80,7 +80,7 @@ Les deux voies doivent être deux personnages distincts sur la même base (comme
 - [x] hero_ombre_assassin_t8 (Canva MAHcScfkBMQ — VALIDÉ)
 - [x] hero_ombre_assassin_t9 (Canva MAHcSp8n8SA — VALIDÉ, cape intacte)
 - [x] hero_ombre_assassin_t10 (Canva MAHcSXy3tR4 — VALIDÉ)
-- [ ] hero_ombre_ombre_sang (VI) — après repeinte : retirer hero_ombre_ombre_sang de art/flip.txt
+- [x] hero_ombre_ombre_sang (VI) (Canva MAHcOclNhDY — VALIDÉ, non retourné)
 - [ ] hero_ombre_ombre_sang_t7
 - [ ] hero_ombre_ombre_sang_t8
 - [ ] hero_ombre_ombre_sang_t9

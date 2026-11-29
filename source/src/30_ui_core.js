@@ -149,8 +149,8 @@ function bodyBox(cv, b, ratio) {
   const w = Math.round(b.h * ratio), x0 = Math.max(0, Math.min(b.w - w, Math.round(cx - w / 2)));
   return cv[k] = { x: b.x + x0, y: b.y, w, h: b.h };
 }
-function fitSprite(c, sp, mirror, narrow) {
-  let b = spriteBox(sp); if (!b) return; if (narrow) b = bodyBox(sp, b, narrow); const x = c.getContext("2d"), pad = 6, s = Math.min((c.width - pad * 2) / b.w, (c.height - pad * 2) / b.h, 1.6);
+function fitSprite(c, sp, mirror, narrow, minRatio) {
+  let b = spriteBox(sp); if (!b) return; if (narrow) b = bodyBox(sp, b, narrow); const x = c.getContext("2d"), pad = 6, s = Math.min((c.width - pad * 2) / Math.max(b.w, minRatio ? b.h * minRatio : 0), (c.height - pad * 2) / b.h, 1.6); // minRatio : silhouettes fines à la même échelle que les larges
   const w = b.w * s, h = b.h * s; x.save(); x.imageSmoothingQuality = "high";
   if (mirror) { x.translate(c.width, 0); x.scale(-1, 1); }
   x.drawImage(sp, b.x, b.y, b.w, b.h, (c.width - w) / 2, c.height - pad - h, w, h); x.restore();

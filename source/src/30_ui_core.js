@@ -140,8 +140,17 @@ function spriteBox(sp) {
   for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   return sp.bb = x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 2, h: y1 - y0 + 2 };
 }
-function fitSprite(c, sp, mirror) {
-  const b = spriteBox(sp); if (!b) return; const x = c.getContext("2d"), pad = 6, s = Math.min((c.width - pad * 2) / b.w, (c.height - pad * 2) / b.h, 1.6);
+// cadrage resserré sur le corps (29 nov.) : les armes très écartées (faucilles…) sont rognées dans les cadres
+function bodyBox(cv, b, ratio) {
+  if (!b || b.w <= b.h * ratio) return b; const k = "nb" + ratio; if (cv[k]) return cv[k];
+  const d = cv.getContext("2d").getImageData(b.x, b.y, b.w, b.h).data, col = new Float32Array(b.w); let tot = 0;
+  for (let y = 0; y < b.h; y += 2) { const wy = y < b.h * .7 ? 1 : .3; for (let x = 0; x < b.w; x++) { const a = d[(y * b.w + x) * 4 + 3]; if (a > 120) { col[x] += wy; tot += wy; } } }
+  let acc = 0, cx = b.w / 2; for (let x = 0; x < b.w; x++) { acc += col[x]; if (acc >= tot / 2) { cx = x; break; } }
+  const w = Math.round(b.h * ratio), x0 = Math.max(0, Math.min(b.w - w, Math.round(cx - w / 2)));
+  return cv[k] = { x: b.x + x0, y: b.y, w, h: b.h };
+}
+function fitSprite(c, sp, mirror, narrow) {
+  let b = spriteBox(sp); if (!b) return; if (narrow) b = bodyBox(sp, b, narrow); const x = c.getContext("2d"), pad = 6, s = Math.min((c.width - pad * 2) / b.w, (c.height - pad * 2) / b.h, 1.6);
   const w = b.w * s, h = b.h * s; x.save(); x.imageSmoothingQuality = "high";
   if (mirror) { x.translate(c.width, 0); x.scale(-1, 1); }
   x.drawImage(sp, b.x, b.y, b.w, b.h, (c.width - w) / 2, c.height - pad - h, w, h); x.restore();

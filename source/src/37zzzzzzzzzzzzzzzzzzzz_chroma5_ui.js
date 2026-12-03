@@ -37,9 +37,9 @@ function chromaDye(im, name, P, key) {
 // 3 déc. : sorcière repeinte en 3 couleurs (vert mousse = chapeau/cape, rouge sang = robe/corsage, bronze = métal).
 // Chaque tenue remplace ces 3 couleurs par celles de sa palette du jeu (p = principale, a = accent, m = métal) ;
 // ombres, plis et détails de l'illustration gardés ; peau, cheveux et cuir inchangés.
-const HUEMAP = /^hero_(sorciere_(t\d+|druidesse(_t\d+)?|sorciere_noire(_t\d+)?)|berserker_(t\d+|ecorcheur(_t\d+)?|chef_guerre(_t\d+)?))$/;
+const HUEMAP = /^hero_(sorciere_(t\d+|druidesse(_t\d+)?|sorciere_noire(_t\d+)?)|berserker_(t\d+|ecorcheur(_t\d+)?|chef_guerre(_t\d+)?)|necromancien_t\d+)$/;
 // teintes peintes des 2 zones : cape/chapeau et robe/corsage (Sorcière noire : bleu nuit + vert poison)
-const HUEZ = n => /chef_guerre/.test(n) ? { c: 224, cw: [30, 18], r: 160, rw: [34, 20], x: 356, xw: [16, 8] } : /ecorcheur/.test(n) ? { c: 356, cw: [18, 9], r: 182, rw: [30, 18], x: 262, xw: [42, 26] } : /^hero_berserker_/.test(n) ? { c: 354, cw: [18, 9], r: 222, rw: [34, 20], x: 150, xw: [34, 20] } : /sorciere_noire/.test(n) ? { c: 222, cw: [40, 26], r: 78, rw: [30, 18] } : { c: 92, cw: [52, 34], r: 354, rw: [34, 18] };
+const HUEZ = n => /^hero_necromancien_/.test(n) ? { c: 112, cw: [40, 24], r: 282, rw: [32, 18], x: 355, xw: [20, 10] } : /chef_guerre/.test(n) ? { c: 224, cw: [30, 18], r: 160, rw: [34, 20], x: 356, xw: [16, 8] } : /ecorcheur/.test(n) ? { c: 356, cw: [18, 9], r: 182, rw: [30, 18], x: 262, xw: [42, 26] } : /^hero_berserker_/.test(n) ? { c: 354, cw: [18, 9], r: 222, rw: [34, 20], x: 150, xw: [34, 20] } : /sorciere_noire/.test(n) ? { c: 222, cw: [40, 26], r: 78, rw: [30, 18] } : { c: 92, cw: [52, 34], r: 354, rw: [34, 18] };
 // couples cape/chapeau + robe/corsage, fidèles au thème de chaque tenue du jeu
 const BERS_SETS = {
   deuil: { cape: [150, .45, 1.1], robe: [30, .45, 1.05], sash: [90, .35, 1.0] }, sang: { cape: [354, .62, 1.15], robe: [0, .1, .75], sash: [40, .5, 1.05] },
@@ -59,7 +59,7 @@ function chromaMap(im, name, P, key) {
   const hsv = (h, s, v) => { h = ((h % 360) + 360) % 360; const i = Math.floor(h / 60) % 6, f = h / 60 - Math.floor(h / 60), p = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f)); return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i]; };
   const sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
   const ad = (a, b) => { const z = Math.abs(a - b) % 360; return z > 180 ? 360 - z : z; };
-  const SP = (/berserker/.test(name) ? BERS_SETS : SORC_PAIRS)[key] || {}, A3 = SP.sash, tr = !!P.trial, A1 = SP.cape || P.p, A2 = SP.robe || P.a, M = P.m, ml = Math.max(.05, (M[0] * .3 + M[1] * .59 + M[2] * .11) / 255), GOLD = !!P.goldHi || key === "emeraude";
+  const SP = (/berserker|necromancien/.test(name) ? BERS_SETS : SORC_PAIRS)[key] || {}, A3 = SP.sash, tr = !!P.trial, A1 = SP.cape || P.p, A2 = SP.robe || P.a, M = P.m, ml = Math.max(.05, (M[0] * .3 + M[1] * .59 + M[2] * .11) / 255), GOLD = !!P.goldHi || key === "emeraude";
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 8) continue; const sk = SK[i >> 2]; if (sk > .999) continue;
     const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), dd = Math.max(mx - mn, 1e-6), s = mx ? (mx - mn) / mx : 0;

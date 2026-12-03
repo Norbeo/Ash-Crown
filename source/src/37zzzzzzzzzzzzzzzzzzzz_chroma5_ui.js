@@ -37,7 +37,9 @@ function chromaDye(im, name, P, key) {
 // 3 déc. : sorcière repeinte en 3 couleurs (vert mousse = chapeau/cape, rouge sang = robe/corsage, bronze = métal).
 // Chaque tenue remplace ces 3 couleurs par celles de sa palette du jeu (p = principale, a = accent, m = métal) ;
 // ombres, plis et détails de l'illustration gardés ; peau, cheveux et cuir inchangés.
-const HUEMAP = /^hero_sorciere_(t\d+|druidesse(_t\d+)?)$/;
+const HUEMAP = /^hero_sorciere_(t\d+|druidesse(_t\d+)?|sorciere_noire(_t\d+)?)$/;
+// teintes peintes des 2 zones : cape/chapeau et robe/corsage (Sorcière noire : bleu nuit + vert poison)
+const HUEZ = n => /sorciere_noire/.test(n) ? { c: 222, cw: [40, 26], r: 78, rw: [30, 18] } : { c: 92, cw: [52, 34], r: 354, rw: [34, 18] };
 // couples cape/chapeau + robe/corsage, fidèles au thème de chaque tenue du jeu
 const SORC_PAIRS = {
   deuil: { cape: [150, .45, 1.1], robe: [28, .45, 1.05] }, sang: { cape: [354, .6, 1.15], robe: [0, .12, .8] },
@@ -57,7 +59,7 @@ function chromaMap(im, name, P, key) {
     const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), dd = Math.max(mx - mn, 1e-6), s = mx ? (mx - mn) / mx : 0;
     let h = mx === r ? ((g - b) / dd) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; h *= 60; if (h < 0) h += 360;
     let o = null;
-    const wG = sm(52, 34, ad(h, 92)) * sm(.1, .2, s) * sm(.04, .08, mx), wR = sm(34, 18, ad(h, 354)) * sm(.14, .28, s) * sm(.03, .07, mx) * (1 - sm(.55, .75, mx) * sm(10, 22, ad(h, 352)));
+    const ZH = HUEZ(name), wG = sm(ZH.cw[0], ZH.cw[1], ad(h, ZH.c)) * sm(.1, .2, s) * sm(.04, .08, mx), wR = sm(ZH.rw[0], ZH.rw[1], ad(h, ZH.r)) * sm(.14, .28, s) * sm(.03, .07, mx) * (1 - sm(.55, .75, mx) * sm(10, 22, ad(h, ZH.r)));
     const wM = (1 - wG) * (1 - wR) * sm(12, 6, Math.max(0, Math.abs(h - 36) - 14)) * sm(.32, .48, mx) * sm(.2, .35, s);
     const wT = Math.max(wG, wR, wM); if (wT < .02) continue;
     // couleur cible : même clarté que l'original (plis et ombres gardés), teinte et saturation de la tenue

@@ -215,3 +215,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Pipeline image seule : generate-image (refs MEDIA) → page 1920×1080 dans le document Canva DAHcKJo9J4U (insert_fill 960×960 en keep_open, puis commit séparé) → export png pro 3840 → `sh source/art/pipeline/recut.sh "<url>" <nom>` → `python3 source/art/pipeline/cx.py` → retirer le nom de source/art/flip.txt si la nouvelle image regarde déjà dans le bon sens → build + sim + publier.
 - Tenues : recoloration réaliste des voleuses `37zzzzzzzzzzzzzzzzzzzz_chroma5_ui.js` (chromaDye : teinte des tissus, capuche/masque compris, peau intacte, or sur Émeraude et or / Noir et or) ; ménestrel/sorcière : chroma4 (accent adouci). À étendre classe par classe.
 - Forge : fitSprite(c, sp, false, .78, .7) — minRatio .7 = silhouettes fines à la même échelle que les larges.
+
+## Reprise (3 déc. 2026) — méthode validée pour refaire une classe
+- Faites et publiées (v0.258) : Sorcière des haies (I–V, Druidesse, Sorcière noire), Berserker (I–V, Écorcheur, Chef de guerre).
+- Planche Canva 16:9 de 5 figures, référence = planche/palier V validé ; 2–3 COULEURS DE TISSU franches et séparées (cape, robe/kilt, bandes) + métal, pour que les tenues remplacent chaque couleur ; arme qui ÉVOLUE (toujours pleine) ; voies très différentes (arme, style, couleurs). Expliquer la consigne avant de générer ; une génération par Go.
+- Tenues par classe : `37…chroma5_ui.js` → `HUEMAP` (images concernées), `HUEZ` (teintes peintes des zones c/r/x), `SORC_PAIRS` / `BERS_SETS` (couleurs par tenue). Les autres classes gardent l'ancienne recoloration jusqu'à leur refonte.
+- Découpe : export page 40 de DAHcKJo9J4U (crop_media 0,0,1920,1080), fenêtres par colonne vide, cut.py, plus grande composante, hauteur 430, zones de peau recalculées dans art/skin.json, cx.py ; bannières/cornes : corriger art/meta.json à la main.
+- Une référence isolée ne peut pas être envoyée à Canva depuis la session (envoi direct et liens d'export refusés).

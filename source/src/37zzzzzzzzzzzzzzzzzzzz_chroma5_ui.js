@@ -37,10 +37,16 @@ function chromaDye(im, name, P, key) {
 // 3 déc. : sorcière repeinte en 3 couleurs (vert mousse = chapeau/cape, rouge sang = robe/corsage, bronze = métal).
 // Chaque tenue remplace ces 3 couleurs par celles de sa palette du jeu (p = principale, a = accent, m = métal) ;
 // ombres, plis et détails de l'illustration gardés ; peau, cheveux et cuir inchangés.
-const HUEMAP = /^hero_sorciere_(t\d+|druidesse(_t\d+)?|sorciere_noire(_t\d+)?)$/;
+const HUEMAP = /^hero_(sorciere_(t\d+|druidesse(_t\d+)?|sorciere_noire(_t\d+)?)|berserker_t\d+)$/;
 // teintes peintes des 2 zones : cape/chapeau et robe/corsage (Sorcière noire : bleu nuit + vert poison)
-const HUEZ = n => /sorciere_noire/.test(n) ? { c: 222, cw: [40, 26], r: 78, rw: [30, 18] } : { c: 92, cw: [52, 34], r: 354, rw: [34, 18] };
+const HUEZ = n => /^hero_berserker_/.test(n) ? { c: 354, cw: [18, 9], r: 222, rw: [34, 20], x: 150, xw: [34, 20] } : /sorciere_noire/.test(n) ? { c: 222, cw: [40, 26], r: 78, rw: [30, 18] } : { c: 92, cw: [52, 34], r: 354, rw: [34, 18] };
 // couples cape/chapeau + robe/corsage, fidèles au thème de chaque tenue du jeu
+const BERS_SETS = {
+  deuil: { cape: [150, .45, 1.1], robe: [30, .45, 1.05], sash: [90, .35, 1.0] }, sang: { cape: [354, .62, 1.15], robe: [0, .1, .75], sash: [40, .5, 1.05] },
+  nuit: { cape: [225, .55, 1.15], robe: [265, .4, 1.05], sash: [200, .25, 1.2] }, givre: { cape: [205, .3, 1.45], robe: [230, .18, 1.25], sash: [190, .15, 1.5] },
+  cendre: { cape: [28, .07, 1.05], robe: [18, .65, 1.1], sash: [0, .5, .9] }, peste: { cape: [72, .35, 1.05], robe: [285, .38, 1.05], sash: [40, .2, 1.0] },
+  ivoire: { cape: [40, .12, 1.75], robe: [210, .2, 1.2], sash: [30, .25, 1.3] }, emeraude: { cape: [160, .5, 1.15], robe: [0, 0, .7], sash: [44, .55, 1.15] },
+  maitre: { cape: [282, .52, 1.15], robe: [300, .18, .8], sash: [44, .55, 1.1] }, epreuve: { cape: [0, 0, .6], robe: [0, 0, .5], sash: [44, .6, 1.1] } };
 const SORC_PAIRS = {
   deuil: { cape: [150, .45, 1.1], robe: [28, .45, 1.05] }, sang: { cape: [354, .6, 1.15], robe: [0, .12, .8] },
   nuit: { cape: [225, .55, 1.15], robe: [270, .4, 1.05] }, givre: { cape: [205, .3, 1.45], robe: [235, .18, 1.25] },
@@ -53,20 +59,22 @@ function chromaMap(im, name, P, key) {
   const hsv = (h, s, v) => { h = ((h % 360) + 360) % 360; const i = Math.floor(h / 60) % 6, f = h / 60 - Math.floor(h / 60), p = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f)); return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i]; };
   const sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
   const ad = (a, b) => { const z = Math.abs(a - b) % 360; return z > 180 ? 360 - z : z; };
-  const SP = SORC_PAIRS[key] || {}, tr = !!P.trial, A1 = SP.cape || P.p, A2 = SP.robe || P.a, M = P.m, ml = Math.max(.05, (M[0] * .3 + M[1] * .59 + M[2] * .11) / 255), GOLD = !!P.goldHi || key === "emeraude";
+  const SP = (/berserker/.test(name) ? BERS_SETS : SORC_PAIRS)[key] || {}, A3 = SP.sash, tr = !!P.trial, A1 = SP.cape || P.p, A2 = SP.robe || P.a, M = P.m, ml = Math.max(.05, (M[0] * .3 + M[1] * .59 + M[2] * .11) / 255), GOLD = !!P.goldHi || key === "emeraude";
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 8) continue; const sk = SK[i >> 2]; if (sk > .999) continue;
     const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), dd = Math.max(mx - mn, 1e-6), s = mx ? (mx - mn) / mx : 0;
     let h = mx === r ? ((g - b) / dd) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; h *= 60; if (h < 0) h += 360;
     let o = null;
     const ZH = HUEZ(name), wG = sm(ZH.cw[0], ZH.cw[1], ad(h, ZH.c)) * sm(.1, .2, s) * sm(.04, .08, mx), wR = sm(ZH.rw[0], ZH.rw[1], ad(h, ZH.r)) * sm(.14, .28, s) * sm(.03, .07, mx) * (1 - sm(.55, .75, mx) * sm(10, 22, ad(h, ZH.r)));
-    const wM = (1 - wG) * (1 - wR) * sm(12, 6, Math.max(0, Math.abs(h - 36) - 14)) * sm(.32, .48, mx) * sm(.2, .35, s);
-    const wT = Math.max(wG, wR, wM); if (wT < .02) continue;
+    const wX = ZH.x != null ? sm(ZH.xw[0], ZH.xw[1], ad(h, ZH.x)) * sm(.14, .26, s) * sm(.03, .07, mx) : 0;
+    const wM = (1 - wG) * (1 - wR) * (1 - wX) * sm(12, 6, Math.max(0, Math.abs(h - 36) - 14)) * sm(.32, .48, mx) * sm(.2, .35, s);
+    const wT = Math.max(wG, wR, wM, wX); if (wT < .02) continue;
     // couleur cible : même clarté que l'original (plis et ombres gardés), teinte et saturation de la tenue
     const cloth = (C, w) => { const v = Math.min(1, mx * (C[2] || 1) * 1.05), c = hsv(C[0], Math.min(.85, (C[1] || 0) * (.6 + .6 * s)), v); return c; };
     let R = r, G = g, B = b;
     if (wG > .02) { const c = cloth(A1); R = R * (1 - wG) + c[0] * wG; G = G * (1 - wG) + c[1] * wG; B = B * (1 - wG) + c[2] * wG; }
     if (wR > .02) { const c = cloth(A2); R = R * (1 - wR) + c[0] * wR; G = G * (1 - wR) + c[1] * wR; B = B * (1 - wR) + c[2] * wR; }
+    if (wX > .02 && A3) { const c = cloth(A3); R = R * (1 - wX) + c[0] * wX; G = G * (1 - wX) + c[1] * wX; B = B * (1 - wX) + c[2] * wX; }
     if (wM > .02) { const L = r * .3 + g * .59 + b * .11, t = [0, 1, 2].map(z => Math.min(1, L * M[z] / 255 / ml * (GOLD ? 1.1 : 1))), k = wM * .8; R = R * (1 - k) + t[0] * k; G = G * (1 - k) + t[1] * k; B = B * (1 - k) + t[2] * k; }
     if (sk > 0) { R = R * (1 - sk) + r * sk; G = G * (1 - sk) + g * sk; B = B * (1 - sk) + b * sk; }
     d[i] = Math.min(255, R * 255); d[i + 1] = Math.min(255, G * 255); d[i + 2] = Math.min(255, B * 255);

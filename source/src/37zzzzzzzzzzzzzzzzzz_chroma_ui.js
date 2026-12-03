@@ -37,7 +37,7 @@ function chromaSkinMask(d, W, H, nat, nm) {
   for (let p = 0; p < n; p++) { if (!cand[p] || lab[p]) continue; id++; let top = 0, sp = 0, cnt = 0, sy = 0; st[sp++] = p; lab[p] = id; const mem = [];
     while (sp) { const q = st[--sp]; mem.push(q); cnt++; sy += (q / W) | 0; const x = q % W;
       for (const nb of [q - 1, q + 1, q - W, q + W]) { if (nb < 0 || nb >= n || (nb === q - 1 && x === 0) || (nb === q + 1 && x === W - 1)) continue; if (cand[nb] && !lab[nb]) { lab[nb] = id; st[sp++] = nb; } } }
-    const all = sy / cnt < headY || cnt < small; for (const q of mem) if (all || cand[q] >= 2) keep[q] = 1; }
+    const all = sy / cnt < headY || cnt < small; for (const q of mem) { const mq = Math.max(d[q * 4], d[q * 4 + 1], d[q * 4 + 2]); if (cand[q] >= 2 || (all && (cnt < small || mq > 78))) keep[q] = 1; } } // 3 déc. : chapeau/capuche sombres (brun très foncé) ne sont plus pris pour de la peau
   // masque élargi et adouci : le visage reste d'un seul tenant (plus de taches sombres entre peau et tenue)
   const R = Math.max(2, Math.round(Math.min(W, H) / 90)), tmp = new Float32Array(n), soft = new Float32Array(n);
   for (let y = 0; y < H; y++) { let acc = 0; for (let x = -R; x < W; x++) { const xa = x + R; if (xa < W) acc += keep[y * W + xa]; if (x - R - 1 >= 0) acc -= keep[y * W + x - R - 1]; if (x >= 0) tmp[y * W + x] = acc; } }

@@ -37,7 +37,7 @@ function chromaDye(im, name, P, key) {
 // 3 déc. : sorcière repeinte en 3 couleurs (vert mousse = chapeau/cape, rouge sang = robe/corsage, bronze = métal).
 // Chaque tenue remplace ces 3 couleurs par celles de sa palette du jeu (p = principale, a = accent, m = métal) ;
 // ombres, plis et détails de l'illustration gardés ; peau, cheveux et cuir inchangés.
-const HUEMAP = /^hero_sorciere_t\d+$/;
+const HUEMAP = /^hero_sorciere_(t\d+|druidesse(_t\d+)?)$/;
 // couples cape/chapeau + robe/corsage, fidèles au thème de chaque tenue du jeu
 const SORC_PAIRS = {
   deuil: { cape: [150, .45, 1.1], robe: [28, .45, 1.05] }, sang: { cape: [354, .6, 1.15], robe: [0, .12, .8] },

@@ -32,12 +32,13 @@ function chromaSkinMask(d, W, H, nat, nm) {
   const ZS = typeof window !== "undefined" && window.ART_SKIN && nm ? window.ART_SKIN[nm] : null;
   if (ZS) for (const [cx, cy, rx, ry] of ZS) { const x0 = Math.max(0, (cx - rx) * W | 0), x1 = Math.min(W - 1, (cx + rx) * W | 0), y0e = Math.max(0, (cy - ry) * H | 0), y1e = Math.min(H - 1, (cy + ry) * H | 0);
     for (let y = y0e; y <= y1e; y++) for (let x = x0; x <= x1; x++) { const u = (x / W - cx) / rx, v = (y / H - cy) / ry; if (u * u + v * v <= 1 && d[(y * W + x) * 4 + 3] > 60) cand[y * W + x] = 3; } }
+  const HATFIX = /^hero_sorciere_/.test(nm || ""); // 3 déc. : classe par classe — chapeau sombre de la sorcière teint, les autres classes inchangées
   const lab = new Int32Array(n), keep = new Uint8Array(n), headY = y0 + (y1 - y0) * .38, small = Math.max(40, nO * .006), st = new Int32Array(n);
   let id = 0;
   for (let p = 0; p < n; p++) { if (!cand[p] || lab[p]) continue; id++; let top = 0, sp = 0, cnt = 0, sy = 0; st[sp++] = p; lab[p] = id; const mem = [];
     while (sp) { const q = st[--sp]; mem.push(q); cnt++; sy += (q / W) | 0; const x = q % W;
       for (const nb of [q - 1, q + 1, q - W, q + W]) { if (nb < 0 || nb >= n || (nb === q - 1 && x === 0) || (nb === q + 1 && x === W - 1)) continue; if (cand[nb] && !lab[nb]) { lab[nb] = id; st[sp++] = nb; } } }
-    const all = sy / cnt < headY || cnt < small; for (const q of mem) { const mq = Math.max(d[q * 4], d[q * 4 + 1], d[q * 4 + 2]); if (cand[q] >= 2 || (all && (cnt < small || mq > 78))) keep[q] = 1; } } // 3 déc. : chapeau/capuche sombres (brun très foncé) ne sont plus pris pour de la peau
+    const all = sy / cnt < headY || cnt < small; for (const q of mem) { const mq = Math.max(d[q * 4], d[q * 4 + 1], d[q * 4 + 2]); if (cand[q] >= 2 || (all && (!HATFIX || cnt < small || mq > 78))) keep[q] = 1; } } // 3 déc. : chapeau/capuche sombres (brun très foncé) ne sont plus pris pour de la peau
   // masque élargi et adouci : le visage reste d'un seul tenant (plus de taches sombres entre peau et tenue)
   const R = Math.max(2, Math.round(Math.min(W, H) / 90)), tmp = new Float32Array(n), soft = new Float32Array(n);
   for (let y = 0; y < H; y++) { let acc = 0; for (let x = -R; x < W; x++) { const xa = x + R; if (xa < W) acc += keep[y * W + xa]; if (x - R - 1 >= 0) acc -= keep[y * W + x - R - 1]; if (x >= 0) tmp[y * W + x] = acc; } }

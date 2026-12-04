@@ -20,7 +20,11 @@ heroCanvas = function (h, size = 96, full = false) {
     if (P) { x.imageSmoothingQuality = "high"; const { b } = P;
       if (full) { const pad = Math.round(W * .05), s = Math.min((W - pad * 2) / b.w, (H - pad * 2) / b.h), w = b.w * s, hh = b.h * s; x.drawImage(sp, b.x, b.y, b.w, b.h, (W - w) / 2, H - pad - hh, w, hh); }
       else { // buste : de 6 % au-dessus de la tête jusqu'à mi-corps
-        const top = P.headY - P.bodyH * .06, span = P.bodyH * .56, s = H / span, sx = P.cx - (W / s) / 2;
+        let top = P.headY - P.bodyH * .06, span = P.bodyH * .56, cx = P.cx;
+        // 4 déc. : visage repéré à la main (art/hface.json) → tête centrée, armes levées ignorées
+        const nm = typeof heroArtName === "function" && heroArtName(L), F = nm && window.ART_HFACE && window.ART_HFACE[nm];
+        if (F) { const fx = ART_FLIP.has(nm) ? 1 - F[0] : F[0], fy = b.y + F[1] * b.h, fh = b.h * (1 - (F[1] - .06)); span = fh * .44; top = fy - span * .3; cx = b.x + fx * b.w; }
+        const s = H / span, sx = cx - (W / s) / 2;
         x.drawImage(sp, sx, top, W / s, span, 0, 0, W, H);
         const g = x.createLinearGradient(0, H * .72, 0, H); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.85)"); x.globalCompositeOperation = "destination-out"; x.fillStyle = g; x.fillRect(0, H * .72, W, H * .28); x.globalCompositeOperation = "source-over"; }
       PORT_CACHE[key] = src = cv;
@@ -28,3 +32,14 @@ heroCanvas = function (h, size = 96, full = false) {
   }
   const out = document.createElement("canvas"); out.width = src.width; out.height = src.height; out.className = "port"; out.getContext("2d").drawImage(src, 0, 0); return out;
 };
+// 4 déc. : vignettes en pied (Forge, aperçus de palier) — cadrées du sommet de la tête aux pieds, centrées sur le visage :
+// une arme levée au-dessus de la tête ou très écartée ne rapetisse plus le personnage
+function heroFit(c, sp, L, ratio = .78) {
+  const b0 = spriteBox(sp); if (!b0) return; const nm = heroArtName(L), F = window.ART_HFACE && window.ART_HFACE[nm];
+  if (!F) return fitSprite(c, sp, false, ratio, .7);
+  const fx = ART_FLIP.has(nm) ? 1 - F[0] : F[0], top = Math.max(b0.y, b0.y + (F[1] - .12) * b0.h), h = b0.y + b0.h - top, w = Math.min(b0.w, h * ratio);
+  const x0 = Math.max(b0.x, Math.min(b0.x + b0.w - w, b0.x + fx * b0.w - w / 2)), b = { x: x0, y: top, w, h };
+  const x = c.getContext("2d"), pad = 6, s = Math.min((c.width - pad * 2) / Math.max(b.w, b.h * .7), (c.height - pad * 2) / b.h, 1.6), dw = b.w * s, dh = b.h * s;
+  const ox = (c.width - dw) / 2 - b.x * s, oy = c.height - pad - dh - b.y * s; // tout le sprite à cette échelle : l'arme continue jusqu'au bord du cadre au lieu d'être tranchée net
+  x.save(); x.imageSmoothingQuality = "high"; x.drawImage(sp, ox, oy, sp.width * s, sp.height * s); x.restore();
+}

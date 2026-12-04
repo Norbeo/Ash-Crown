@@ -39,7 +39,7 @@ function chromaDye(im, name, P, key) {
 // ombres, plis et détails de l'illustration gardés ; peau, cheveux et cuir inchangés.
 const HUEMAP = /^hero_(sorciere_(t\d+|druidesse(_t\d+)?|sorciere_noire(_t\d+)?)|berserker_(t\d+|ecorcheur(_t\d+)?|chef_guerre(_t\d+)?)|necromancien_(t\d+|liche(_t\d+)?|maitre_tombes(_t\d+)?)|exorciste_(t\d+|confesseur(_t\d+)?|penitent(_t\d+)?))$/;
 // teintes peintes des 2 zones : cape/chapeau et robe/corsage (Sorcière noire : bleu nuit + vert poison)
-const HUEZ = n => /penitent/.test(n) ? { c: 352, cw: [18, 9], r: 222, rw: [26, 14], x: 44, xw: [12, 6] } : /confesseur/.test(n) ? { c: 355, cw: [20, 10], r: 190, rw: [30, 18] } : /^hero_exorciste_/.test(n) ? { c: 224, cw: [24, 13], r: 272, rw: [26, 14], x: 352, xw: [18, 9] } : /maitre_tombes/.test(n) ? { c: 95, cw: [45, 28], r: 24, rw: [14, 8], x: 42, xw: [12, 6] } : /liche/.test(n) ? { c: 282, cw: [34, 20], r: 226, rw: [32, 18] } : /^hero_necromancien_/.test(n) ? { c: 112, cw: [40, 24], r: 282, rw: [32, 18], x: 355, xw: [20, 10] } : /chef_guerre/.test(n) ? { c: 224, cw: [30, 18], r: 160, rw: [34, 20], x: 356, xw: [16, 8] } : /ecorcheur/.test(n) ? { c: 356, cw: [18, 9], r: 182, rw: [30, 18], x: 262, xw: [42, 26] } : /^hero_berserker_/.test(n) ? { c: 354, cw: [18, 9], r: 222, rw: [34, 20], x: 150, xw: [34, 20] } : /sorciere_noire/.test(n) ? { c: 222, cw: [40, 26], r: 78, rw: [30, 18] } : { c: 92, cw: [52, 34], r: 354, rw: [34, 18] };
+const HUEZ = n => /penitent/.test(n) ? { c: 352, cw: [18, 9], r: 222, rw: [26, 14], x: 44, xw: [12, 6], armor: /_t(8|9|10)$/.test(n) ? .55 : .35 } : /confesseur/.test(n) ? { c: 355, cw: [20, 10], r: 190, rw: [30, 18] } : /^hero_exorciste_/.test(n) ? { c: 224, cw: [24, 13], r: 272, rw: [26, 14], x: 352, xw: [18, 9] } : /maitre_tombes/.test(n) ? { c: 95, cw: [45, 28], r: 24, rw: [14, 8], x: 42, xw: [12, 6] } : /liche/.test(n) ? { c: 282, cw: [34, 20], r: 226, rw: [32, 18] } : /^hero_necromancien_/.test(n) ? { c: 112, cw: [40, 24], r: 282, rw: [32, 18], x: 355, xw: [20, 10] } : /chef_guerre/.test(n) ? { c: 224, cw: [30, 18], r: 160, rw: [34, 20], x: 356, xw: [16, 8] } : /ecorcheur/.test(n) ? { c: 356, cw: [18, 9], r: 182, rw: [30, 18], x: 262, xw: [42, 26] } : /^hero_berserker_/.test(n) ? { c: 354, cw: [18, 9], r: 222, rw: [34, 20], x: 150, xw: [34, 20] } : /sorciere_noire/.test(n) ? { c: 222, cw: [40, 26], r: 78, rw: [30, 18] } : { c: 92, cw: [52, 34], r: 354, rw: [34, 18] };
 // couples cape/chapeau + robe/corsage, fidèles au thème de chaque tenue du jeu
 const BERS_SETS = {
   deuil: { cape: [150, .45, 1.1], robe: [30, .45, 1.05], sash: [90, .35, 1.0] }, sang: { cape: [354, .62, 1.15], robe: [0, .1, .75], sash: [40, .5, 1.05] },
@@ -68,13 +68,15 @@ function chromaMap(im, name, P, key) {
     const ZH = HUEZ(name), wG = sm(ZH.cw[0], ZH.cw[1], ad(h, ZH.c)) * sm(.1, .2, s) * sm(.04, .08, mx), wR = sm(ZH.rw[0], ZH.rw[1], ad(h, ZH.r)) * sm(.14, .28, s) * sm(.03, .07, mx) * (1 - sm(.55, .75, mx) * sm(10, 22, ad(h, ZH.r)));
     const wX = ZH.x != null ? sm(ZH.xw[0], ZH.xw[1], ad(h, ZH.x)) * sm(.14, .26, s) * sm(.03, .07, mx) : 0;
     const wM = (1 - wG) * (1 - wR) * (1 - wX) * sm(12, 6, Math.max(0, Math.abs(h - 36) - 14)) * sm(.32, .48, mx) * sm(.2, .35, s);
-    const wT = Math.max(wG, wR, wM, wX); if (wT < .02) continue;
+    const wT = Math.max(wG, wR, wM, wX); if (wT < .02 && !ZH.armor) continue;
     // couleur cible : même clarté que l'original (plis et ombres gardés), teinte et saturation de la tenue
     const cloth = (C, w) => { const v = Math.min(1, mx * (C[2] || 1) * 1.05), c = hsv(C[0], Math.min(.85, (C[1] || 0) * (.6 + .6 * s)), v); return c; };
     let R = r, G = g, B = b;
     if (wG > .02) { const c = cloth(A1); R = R * (1 - wG) + c[0] * wG; G = G * (1 - wG) + c[1] * wG; B = B * (1 - wG) + c[2] * wG; }
     if (wR > .02) { const c = cloth(A2); R = R * (1 - wR) + c[0] * wR; G = G * (1 - wR) + c[1] * wR; B = B * (1 - wR) + c[2] * wR; }
     if (wX > .02 && A3) { const c = cloth(A3); R = R * (1 - wX) + c[0] * wX; G = G * (1 - wX) + c[1] * wX; B = B * (1 - wX) + c[2] * wX; }
+    // 4 déc. : armure de fer noir du Pénitent légèrement teintée de la couleur de la tenue (gris neutres, reflets gardés)
+    if (ZH.armor && wT < .3 && s < .22 && mx > .06 && mx < .7) { const c = cloth([A1[0], Math.min(.55, (A1[1] || 0) * 1.1 + .12), 1.1]), k = ZH.armor * (1 - sm(.45, .7, mx)) * (1 - Math.max(wG, wR, wX)); R = R * (1 - k) + c[0] * k; G = G * (1 - k) + c[1] * k; B = B * (1 - k) + c[2] * k; }
     if (wM > .02) { const L = r * .3 + g * .59 + b * .11, t = [0, 1, 2].map(z => Math.min(1, L * M[z] / 255 / ml * (GOLD ? 1.1 : 1))), k = wM * .8; R = R * (1 - k) + t[0] * k; G = G * (1 - k) + t[1] * k; B = B * (1 - k) + t[2] * k; }
     if (sk > 0) { R = R * (1 - sk) + r * sk; G = G * (1 - sk) + g * sk; B = B * (1 - sk) + b * sk; }
     d[i] = Math.min(255, R * 255); d[i + 1] = Math.min(255, G * 255); d[i + 2] = Math.min(255, B * 255);

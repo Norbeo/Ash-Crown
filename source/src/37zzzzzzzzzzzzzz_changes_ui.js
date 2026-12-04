@@ -1,6 +1,7 @@
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.259";
+const GAME_VERSION = "0.260";
 const CHANGELOG = [
+  { v: "0.260", d: "4 déc. 2026", add: ["Exorciste : paliers I à V repeints (croix qui évolue), Confesseur VI à X (soutien : bâton-lanterne et livre saint, mitre) et Pénitent VI à X (dégâts : croix de fer à deux mains, chaînes, couronne d'épines)."], fix: ["Tenues de l'exorciste : soutane, étole, chasuble et tunique changent chacune de couleur."] },
   { v: "0.259", d: "4 déc. 2026", add: ["Nécromancien : paliers I à V repeints (faux qui évolue, armure d'os), Liche VI à X (faux à deux mains, visage qui devient crâne, phylactère) et Maître des tombes VI à X (faux de guerre, bouclier-pierre tombale, lanterne des âmes)."], fix: ["Tenues du nécromancien : cape, robe, tabard et ceinture changent chacun de couleur."] },
   { v: "0.258", d: "3 déc. 2026", add: ["Berserker : paliers I à V repeints (hache qui grandit de la hachette à la grande double hache), Écorcheur VI à X (deux couperets, crochets et chaînes) et Chef de guerre VI à X (casque à cornes, cor et bannière du clan).", "Sorcière des haies : Druidesse et Sorcière noire VI à X repeintes."], fix: ["Tenues du berserker et de la sorcière : cape, kilt, robe et bandes changent chacune de couleur ; la peau reste intacte."] },
   { v: "0.257", d: "3 déc. 2026", add: ["Sorcière des haies : paliers I à V repeints (même sorcière, chaque palier ajoute une couche à l'armure, même faucille à tous les paliers)."], fix: ["Tenues de la sorcière : le chapeau et la cape prennent les couleurs de la tenue ; la peau reste intacte."] },

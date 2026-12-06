@@ -22,8 +22,8 @@ heroCanvas = function (h, size = 96, full = false) {
       else { // buste : de 6 % au-dessus de la tête jusqu'à mi-corps
         let top = P.headY - P.bodyH * .06, span = P.bodyH * .56, cx = P.cx;
         // 4 déc. : visage repéré à la main (art/hface.json) → tête centrée, armes levées ignorées
-        const nm = typeof heroArtName === "function" && heroArtName(L), F = nm && window.ART_HFACE && window.ART_HFACE[nm];
-        if (F) { const fx = ART_FLIP.has(nm) ? 1 - F[0] : F[0], fy = b.y + F[1] * b.h, fh = b.h * (1 - (F[1] - .06)); span = fh * .44; top = fy - span * .3; cx = b.x + fx * b.w; }
+        const nm = typeof heroShownName === "function" && heroShownName(L), F = nm && window.ART_HFACE && window.ART_HFACE[nm];
+        if (F) { const fx = ART_FLIP.has(nm) ? 1 - F[0] : F[0], fy = b.y + F[1] * b.h, fh = b.h * (1 - (F[1] - .06)); span = fh * .4; top = fy - span * .42; cx = b.x + fx * b.w; }
         const s = H / span, sx = cx - (W / s) / 2;
         x.drawImage(sp, sx, top, W / s, span, 0, 0, W, H);
         const g = x.createLinearGradient(0, H * .72, 0, H); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.85)"); x.globalCompositeOperation = "destination-out"; x.fillStyle = g; x.fillRect(0, H * .72, W, H * .28); x.globalCompositeOperation = "source-over"; }
@@ -35,7 +35,7 @@ heroCanvas = function (h, size = 96, full = false) {
 // 4 déc. : vignettes en pied (Forge, aperçus de palier) — cadrées du sommet de la tête aux pieds, centrées sur le visage :
 // une arme levée au-dessus de la tête ou très écartée ne rapetisse plus le personnage
 function heroFit(c, sp, L, ratio = .78) {
-  const b0 = spriteBox(sp); if (!b0) return; const nm = heroArtName(L), F = window.ART_HFACE && window.ART_HFACE[nm];
+  const b0 = spriteBox(sp); if (!b0) return; const nm = heroShownName(L), F = window.ART_HFACE && window.ART_HFACE[nm];
   if (!F) return fitSprite(c, sp, false, ratio, .7);
   const fx = ART_FLIP.has(nm) ? 1 - F[0] : F[0], top = Math.max(b0.y, b0.y + (F[1] - .12) * b0.h), h = b0.y + b0.h - top, w = Math.min(b0.w, h * ratio);
   const x0 = Math.max(b0.x, Math.min(b0.x + b0.w - w, b0.x + fx * b0.w - w / 2)), b = { x: x0, y: top, w, h };

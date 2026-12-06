@@ -222,3 +222,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Tenues par classe : `37…chroma5_ui.js` → `HUEMAP` (images concernées), `HUEZ` (teintes peintes des zones c/r/x), `SORC_PAIRS` / `BERS_SETS` (couleurs par tenue). Les autres classes gardent l'ancienne recoloration jusqu'à leur refonte.
 - Découpe : export page 40 de DAHcKJo9J4U (crop_media 0,0,1920,1080), fenêtres par colonne vide, cut.py, plus grande composante, hauteur 430, zones de peau recalculées dans art/skin.json, cx.py ; bannières/cornes : corriger art/meta.json à la main.
 - Une référence isolée ne peut pas être envoyée à Canva depuis la session (envoi direct et liens d'export refusés).
+
+## Reprise (6 déc. 2026) — v0.271 publiée
+- Les 15 classes sont refaites (I–V + 2 voies VI–X + tenues HUEMAP/HUEZ). Dernière : Lame d'ombre (CHROMA_DYE ne vise plus aucune image).
+- Leçon (Assassin raté 3 fois) : pour une voie, référence = palier V SEUL (image isolée mise dans source/art/ref/<nom>.png, poussée sur GitHub, importée par upload-asset-from-url depuis norbeo.github.io/Ash-Crown/source/art/ref/…), et chaque palier ajoute de GRANDES pièces de couleur claire/contrastée (argent, rouge) + une arme qui change de type ; sinon Canva recopie cinq fois la même figure.
+- Lames croisées entre deux figures voisines : peindre le gris sur la lame de la voisine dans le brut carré (/tmp/claude-0/canva/raw/<nom>.png), relancer cut.py + fixcut.py.

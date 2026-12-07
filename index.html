@@ -7207,6 +7207,31 @@ function regionArt(id, w, h) {
   x.fillStyle = lgrad(x, 0, 0, 0, h, [[0, "rgba(5,4,8,.25)"], [.6, "rgba(5,4,8,0)"], [1, "rgba(5,4,8,.35)"]]); x.fillRect(0, 0, w, h);
   return cv;
 }
+// ===== Démarrage plus rapide (7 déc.) =====
+// Avant : l'écran de chargement attendait les ~1 100 illustrations (≈ 33 Mo au premier lancement, tout décodé au démarrage).
+// Maintenant : il n'attend que l'essentiel (interface, Bastion, écran-titre, carte), le reste continue en tâche de fond
+// (les sprites manquants sont repeints dès que leur image arrive : artChanged).
+const BOOT_PRIO = /^(ui_|uk_|cb_|st_|wm_|map_|bg_boot|bg_bastion|bg_table|bld_)/;
+function artPreload() {
+  if (typeof Image === "undefined") return;
+  PIC.total = ART_SET.size; if (!PIC.total) return bootDone();
+  const all = [...ART_SET], prio = all.filter(n => BOOT_PRIO.test(n)), rest = all.filter(n => !BOOT_PRIO.test(n));
+  PIC.prio = new Set(prio);
+  rest.sort((a, b) => /^(tr|wpn|map)_/.test(b) - /^(tr|wpn|map)_/.test(a));
+  for (const n of prio.concat(rest)) if (!PIC.img[n]) { PIC.img[n] = { ok: 0 }; PIC.queue.push(n); }
+  artPump(); artProgress();
+  setTimeout(bootDone, 15000); // issue de secours si le réseau traîne
+}
+function bootPrioDone() {
+  if (!PIC.prio || !PIC.prio.size) return 1;
+  let d = 0; for (const n of PIC.prio) { const e = PIC.img[n]; if (e && (e.ok || e.fail || (e.started && (e.im || e.cut || uiAtlasIdx(n) != null && PIC.img.ui_atlas && PIC.img.ui_atlas.ok)))) d++; }
+  return d / PIC.prio.size;
+}
+{ const ap0 = artProgress; artProgress = function () {
+  const b = typeof document !== "undefined" && document.getElementById("boot");
+  if (b && !b.classList.contains("out") && PIC.prio) { const k = bootPrioDone(); bootProgress(Math.min(.999, k)); if (k >= 1) bootDone(); return; }
+  return ap0.apply(this, arguments);
+}; }
 /* ═══════════════════════ Son : effets synthétisés et musique d'ambiance ═══════════════════════ */
 const SND = { ctx: null, master: null, music: null, sfx: null, noise: null, mTimer: null, mOn: false };
 function audioInit() {
@@ -11418,8 +11443,9 @@ ACT.closeModal = () => navClose();
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
 { const g0 = go; go = function () { MNAV.stack = []; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.273";
+const GAME_VERSION = "0.274";
 const CHANGELOG = [
+  { v: "0.274", d: "7 déc. 2026", add: [], fix: ["Chargement : l'interface, le Bastion et l'écran-titre arrivent en premier, le reste des illustrations suit en arrière-plan."] },
   { v: "0.273", d: "7 déc. 2026", add: [], fix: ["Héros en combat : toutes les têtes à la même hauteur (haut de la tête mesuré sur chaque illustration), armes levées sans débordement.", "Duo Rempart du templier : le bouclier ne grossit plus à chaque tour (il pouvait atteindre des millions)."] },
   { v: "0.272", d: "6 déc. 2026", add: ["Le Crapaud-Roi, le Mangeur de Rois, le Ver des roches et le Double du Capitaine repeints en entier (plus de bord coupé, vrai double spectral)."], fix: ["Découpes trouées comblées : Mère des Ronces, Veneur sauvage, Dame aux lanternes, Dévoreur de lumière, Arbre aux pendus, Prieur du silence, Voix de l'écho, Valve, Kirin évolué et Bastion palier IX."] },
   { v: "0.271", d: "6 déc. 2026", add: ["Lame d'ombre : paliers I à V repeints (de la voleuse des rues à l'armure de cuir gravée, dagues qui évoluent à chaque palier), Assassin VI à X (cape violette, pièces d'acier argenté, masque de porcelaine au X) et Ombre-sang VI à X (cape rouge sang, acier noirci, faucilles enchaînées, masque de fer cornu au X)."], fix: ["Tenues de la Lame d'ombre : cape, tabard et lueur des lames changent de couleur."] },

@@ -232,3 +232,4 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Guide de reprise pour une nouvelle conversation : `source/REPRISE.md` (message à coller, commandes, règles Canva, limites).
 - Têtes alignées en combat : `art/meta.json` recalculé par `art/pipeline/headtop.py` (à relancer après toute nouvelle illustration de héros), plafond `HERO_TOP_MAX` .25.
 - Outils d'art copiés dans le dépôt (`art/pipeline/integ.py`, `fixcut.py`, `holefill.py`, `headtop.py`) et tests visuels dans `test/tour/` ; le modèle ISNet de `cut.py` est à retélécharger dans une nouvelle session.
+- v0.274 : `src/17z_boot_prio.js` (`BOOT_PRIO` : interface, Bastion, écran-titre, carte chargés en premier ; l'écran de chargement n'attend qu'eux). Ménage vérifié : toutes les images et tous les sons livrés sont utilisés (dist ≈ 53 Mo : assets 33, sfx 18, page 2) ; seul le cache Python retiré.

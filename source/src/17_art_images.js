@@ -127,13 +127,15 @@ function evoTopTier(cls, evo) { for (let t = 10; t >= 7; t--) if (artHas("hero_"
 function heroArtName(L) { if (L.evo && (L.tier || 1) >= 6) { for (let t = Math.min(10, L.tier); t >= 7; t--) { const n = "hero_" + L.cls + "_" + L.evo + "_t" + t; if (artHas(n)) return n; } if (artHas("hero_" + L.cls + "_" + L.evo)) return "hero_" + L.cls + "_" + L.evo; } const n = "hero_" + L.cls + "_t" + clamp(L.tier || 1, 1, 5); return artHas(n) ? n : "hero_" + L.cls + "_t3"; }
 function heroArt(L) { return artImg(heroArtName(L)) || (L.evo && L.tier >= 6 ? artImg("hero_" + L.cls + "_t" + clamp(L.tier || 1, 1, 5)) : null); }
 function heroShownName(L) { const n = heroArtName(L); return artImg(n) ? n : "hero_" + L.cls + "_t" + clamp(L.tier || 1, 1, 5); }
+// 7 déc. : ART_META = haut de la tête mesuré au centre du corps → toutes les têtes au même niveau ; plafond pour qu'une arme levée ne dépasse pas trop (image entière ≤ 182 / (1 − 0,25) ≈ 243)
+const HERO_TOP_MAX = .25;
 function heroImgSprite(L, pose, sc, o = {}) {
   let im = heroArt(L); if (!im) return null;
   // 6 déc. : nom de l'image réellement affichée (repli sur le palier V tant que l'armure de voie n'est pas chargée) → bonne hauteur de tête et bon centrage
   const nm = heroShownName(L);
   if (L.outfit && typeof chromaArt === "function") im = chromaArt(im, nm, L.outfit);
   const hurt = pose.lean < -.25 && pose.hx < 0, agony = pose.hy > 15;
-  return imgSprite(im, { sc, cx: ART_CX[nm], h: 182, maxW: 165, top: ART_META[nm] || ART_META["hero_" + L.cls + "_t3"] || 0, flip: ART_FLIP.has(nm),
+  return imgSprite(im, { sc, cx: ART_CX[nm], h: 182, maxW: 165, top: Math.min(HERO_TOP_MAX, ART_META[nm] || ART_META["hero_" + L.cls + "_t3"] || 0), flip: ART_FLIP.has(nm),
     pose: Object.assign({}, pose, { agony, cast: pose.free || pose.aBs > 1.5 }), tint: o.tint || (agony ? "rgba(70,8,8,.38)" : hurt ? "rgba(160,20,20,.16)" : null), hue: L.tint || null });
 }
 function monImgSprite(key, pose, sc) {

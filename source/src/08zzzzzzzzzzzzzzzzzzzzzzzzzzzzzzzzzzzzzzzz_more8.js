@@ -35,7 +35,7 @@ const duoOn = (B, k) => { if (!B || !B.heroes) return false; if (!B._dz) B._dz =
   const ev = bt.apply(this, arguments);
   if (u && u.side === "h" && alive(u) && !u.skip) {
     if (u.cls === "menestrel" && duoOn(B, "duo_hymne")) for (const h of B.heroes.filter(alive)) healUnit(B, null, h, h.hpMax * .04, ev, { regen: 1 });
-    if (u.cls === "templier" && duoOn(B, "duo_rempart")) { const s = B.heroes.flatMap(h => h.st).filter(s => s.k === "shield").pop(); if (s) s.v = Math.round(s.v * 1.5); }
+    if (u.cls === "templier" && duoOn(B, "duo_rempart")) { for (const h of B.heroes) { const s = h.st.filter(z => z.k === "shield" && !z.rempart).pop(); if (s) { s.rempart = 1; s.v = Math.round(Math.min(s.v * 1.5, h.hpMax * SHIELD_CAP)); break; } } } /* 7 déc. : une seule fois par bouclier et plafonné (avant : ×1,5 à chaque tour → boucliers de plusieurs millions) */
   }
   return ev;
 }; }

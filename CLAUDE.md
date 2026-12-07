@@ -227,3 +227,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Les 15 classes sont refaites (I–V + 2 voies VI–X + tenues HUEMAP/HUEZ). Dernière : Lame d'ombre (CHROMA_DYE ne vise plus aucune image).
 - Leçon (Assassin raté 3 fois) : pour une voie, référence = palier V SEUL (image isolée mise dans source/art/ref/<nom>.png, poussée sur GitHub, importée par upload-asset-from-url depuis norbeo.github.io/Ash-Crown/source/art/ref/…), et chaque palier ajoute de GRANDES pièces de couleur claire/contrastée (argent, rouge) + une arme qui change de type ; sinon Canva recopie cinq fois la même figure.
 - Lames croisées entre deux figures voisines : peindre le gris sur la lame de la voisine dans le brut carré (/tmp/claude-0/canva/raw/<nom>.png), relancer cut.py + fixcut.py.
+
+## Reprise (7 déc. 2026) — v0.273 publiée
+- Guide de reprise pour une nouvelle conversation : `source/REPRISE.md` (message à coller, commandes, règles Canva, limites).
+- Têtes alignées en combat : `art/meta.json` recalculé par `art/pipeline/headtop.py` (à relancer après toute nouvelle illustration de héros), plafond `HERO_TOP_MAX` .25.
+- Outils d'art copiés dans le dépôt (`art/pipeline/integ.py`, `fixcut.py`, `holefill.py`, `headtop.py`) et tests visuels dans `test/tour/` ; le modèle ISNet de `cut.py` est à retélécharger dans une nouvelle session.

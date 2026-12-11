@@ -1,9 +1,10 @@
 // Tour automatique du jeu : téléphone + PC, erreurs console/page/404, captures
-const { chromium } = require('playwright');
-const OUT = '/tmp/tour/shots/'; require('fs').mkdirSync(OUT, { recursive: true });
+// Windows : PW=<dossier>/node_modules/playwright-core CHROME=<msedge.exe> OUT=<dossier des captures>
+const { chromium } = require(process.env.PW || 'playwright');
+const OUT = (process.env.OUT || '/tmp/tour/shots') + '/'; require('fs').mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   const report = {};
   for (const [tag, opt] of [['tel', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ['pc', { viewport: { width: 1366, height: 768 } }]]) {
     const ctx = await browser.newContext(opt); const p = await ctx.newPage();

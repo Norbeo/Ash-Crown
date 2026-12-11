@@ -13,7 +13,8 @@ const CALM = { until: 0 };
     const ups = I && I.out ? I.out.filter(o => o.up).length : 0, bits = [];
     if (gold) bits.push(`${ico("coin", "#e8c060", 14)} +${fmt(gold)}`); if (sh) bits.push(`${ico("shard", "#c090ff", 14)} +${sh}`); if (ups) bits.push(`${ico("up")} ${ups} héros plus forts`);
     if (!bits.length) bits.push(`${L.length} nouvelle${L.length > 1 ? "s" : ""}`);
-    const d = document.createElement("div"); d.className = "calmret"; d.innerHTML = `<span class="ct">Pendant votre absence</span><span class="cb">${bits.join('<i class="sep">·</i>')}</span>`;
+    const d = document.createElement("div"); d.className = "calmret"; const away = !!I || L.some(x => x && x.away); // une vraie absence (et non une partie neuve ou une simple connexion du jour)
+    d.innerHTML = `<span class="ct">${away ? "Pendant votre absence" : "Récompenses du jour"}</span><span class="cb">${bits.join('<i class="sep">·</i>')}</span>`;
     d.onclick = () => { d.remove(); ACT.retDetail(); }; document.body.appendChild(d);
     setTimeout(() => d.classList.add("out"), 6500); setTimeout(() => d.remove(), 7400);
   }; }

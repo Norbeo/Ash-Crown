@@ -1,5 +1,5 @@
 /* Nouvelles compétences (13 nov.) : 2 de plus par classe et 2 de plus par voie d'évolution.
-   Même vocabulaire que 01_classes.js (t, use, at, m, fx/sfx/afx, heal, leech, cd, morale…). Fusionnées dans CLASSES au chargement. */
+   Même vocabulaire que 01_000_classes.js (t, use, at, m, fx/sfx/afx, heal, leech, cd, morale…). Fusionnées dans CLASSES au chargement. */
 const SKILLS_MORE = {
   templier: {
     base: {

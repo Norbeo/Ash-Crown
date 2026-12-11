@@ -1,4 +1,4 @@
-// ── Gardiens errants : 20 gardiens inédits (×4 variantes générées par 02zz_bossvar.js = 100 gardiens) ──
+// ── Gardiens errants : 20 gardiens inédits (×4 variantes générées par 02_070_bossvar.js = 100 gardiens) ──
 // Ils rejoignent le roulement des gardiens d'un chapitre dès que le gardien de l'histoire de ce chapitre (wander) est vaincu.
 // Leurs statistiques sont ramenées à celles du gardien prévu (monNorm) : seules leurs compétences changent le combat.
 // Sous le navigateur, un gardien errant n'apparaît que si son illustration mon_<art> est peinte.

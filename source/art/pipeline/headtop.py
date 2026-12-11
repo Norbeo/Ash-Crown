@@ -1,5 +1,5 @@
 # headtop.py : mesure le haut de la tête de chaque héros (assets/hero_*.webp) → art/meta.json
-# Utilisé par heroImgSprite (17_art_images.js) pour mettre toutes les têtes à la même hauteur en combat.
+# Utilisé par heroImgSprite (17_000_art_images.js) pour mettre toutes les têtes à la même hauteur en combat.
 # Deux mesures (centre du corps art/cx.json et centre du visage art/hface.json), on garde la plus haute.
 # Une tête = au moins 18 lignes pleines à 60 % dans une fenêtre de ±3 % de la hauteur (les hampes, lames de faux, etc. sont ignorées).
 # Lancer depuis source/ :  python3 art/pipeline/headtop.py   puis  sh build.sh

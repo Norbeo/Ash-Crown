@@ -53,11 +53,6 @@ ACT.retryFight = () => {
 // 5 · gemmes : onglet de la Forge et sertissage depuis la fiche d'un objet
 function gemName(id) { const [k, l] = id.split(":"); return `${GEMS[k].n} ${roman(+l)}`; }
 function gemChip(id, n) { const [k, l] = id.split(":"); return `<span class="tag" style="color:${GEMS[k].c}" ${tipAttr(gemName(id), GEMS[k].d(gemVal(k, +l)))}>${icoOr("gem_" + k, "gem", GEMS[k].c, 12)}${gemName(id)}${n > 1 ? " ×" + n : ""}</span>`; }
-function gemsTabHTML() {
-  const G = Object.entries(S.gems || {}).sort((a, b) => a[0].localeCompare(b[0]));
-  return `<p class="lore">Les objets Mythiques et mieux ont des emplacements de gemmes (Mythique 1, Divin 2, Céleste 3, Primordial 4). Trois gemmes identiques se fondent en une gemme du niveau supérieur.</p>
-  ${G.length ? `<div class="col">${G.map(([id, n]) => { const [k, l] = id.split(":"); return `<div class="row card" style="cursor:default;gap:8px">${gemChip(id, n)}<span class="tiny dim" style="flex:1">${GEMS[k].d(gemVal(k, +l))}</span><button class="btn sm ${n >= 3 && +l < GEM_MAX ? "gold" : "ghost off"}" data-a="gemFuse" data-v="${id}">Fondre 3 → ${roman(Math.min(GEM_MAX, +l + 1))}</button></div>`; }).join("")}</div>` : `<div class="empty">Aucune gemme. Les élites, les gardiens et les coffres en laissent parfois.</div>`}`;
-}
 ACT.gemFuse = id => { if (!gemFuse(id)) return toast("Il faut trois gemmes identiques.", "bad"); sfx("forge"); save(); openBuilding("forge", "gems"); };
 ACT.gemSock = v => { const [iid, gid] = v.split("|"), it = findItem(iid); if (!gemSocket(it, gid)) return toast("Impossible de sertir.", "bad"); sfx("forge"); save(); ACT.itemInfo(iid); };
 ACT.gemOut = v => { const [iid, i] = v.split("|"), it = findItem(iid); if (!gemUnsocket(it, +i)) return; save(); ACT.itemInfo(iid); };

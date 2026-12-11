@@ -58,9 +58,20 @@ const GUIDE = {
     "La dîme quotidienne donne des ressources ; le Marché des éclats vend gemmes et cendre.",
     "Chaque niveau de Fonderie ajoute +2 % d'or gagné en expédition." ] },
 };
-function guideHTML(k, foot) { const G = GUIDE[k]; return `<h2>${ico(G.ic, "#e8c878")} ${G.n}</h2>${G.p.map(t => `<p class="small">${t}</p>`).join("")}${foot || ""}`; }
+// première entrée (11 déc.) : l'essentiel seulement, dans le ton du jeu — les fonctions avancées s'annoncent quand elles se débloquent (GATES),
+// la fiche complète reste dans les Archives › Guide
+const GUIDE_FIRST = {
+  porte: ["Au-delà de la Porte, le royaume se meurt. Choisissez une <b>destination</b>, rangez votre <b>compagnie</b> — le rang 1 encaisse en première ligne — puis partez.", "Abattez le <b>gardien</b> du chapitre pour ouvrir la route suivante."],
+  taverne: ["Les âmes perdues viennent boire ici. <b>Recrutez</b> de nouveaux héros : la liste se renouvelle.", "Les esprits éprouvés par le <b>stress</b> s'y apaisent au coin du feu."],
+  forge: ["Le feu ne s'éteint jamais. <b>Forgez</b> les armes et armures du palier de vos héros, <b>améliorez</b>-les à l'or, recyclez ce qui ne sert plus.", "<b>Optimiser l'équipement</b> habille toute la compagnie d'un geste."],
+  chapelle: ["Les cierges brûlent pour ceux qui reviennent. <b>Soignez</b> les blessés entre deux expéditions et remplissez vos <b>potions</b>."],
+  academie: ["Les vieux maîtres enseignent encore. Montez le <b>rang des compétences</b> de vos héros.", "Au niveau 15, chacun choisit sa <b>voie</b> d'évolution."],
+  menagerie: ["Bêtes fidèles et créatures étranges. Choisissez le <b>compagnon</b> qui suit la compagnie : il combat seul et obéit à un ordre par combat."],
+  fonderie: ["Les creusets coulent de l'or même quand vous dormez. Passez <b>récolter</b> avant que la réserve ne déborde."],
+};
+function guideHTML(k, foot, first) { const G = GUIDE[k], P = (first && GUIDE_FIRST[k]) || G.p; return `<h2>${ico(G.ic, "#e8c878")} ${G.n}</h2>${P.map(t => `<p class="small">${t}</p>`).join("")}${foot || ""}`; }
 function guideShow(k, then) { S.guideSeen = S.guideSeen || {}; if (S.opts.noGuide || S.guideSeen[k] || !GUIDE[k]) return false; S.guideSeen[k] = 1; save(); UI.guideThen = then;
-  modal(guideHTML(k, `<p class="tiny dim">Ce guide reste disponible dans les Archives › Guide.</p><div class="row" style="justify-content:flex-end;gap:6px;margin-top:10px"><button class="btn ghost" data-a="guideOff">Passer tous les tutoriels</button><button class="btn main" data-a="guideOk">Compris</button></div>`), { onClose: () => { const f = UI.guideThen; UI.guideThen = null; if (f) setTimeout(f, 0); } }); return true; }
+  modal(guideHTML(k, `<p class="tiny dim">Le reste se découvre en chemin. Fiche complète : Archives › Guide.</p><div class="row" style="justify-content:flex-end;gap:6px;margin-top:10px"><button class="btn sm ghost" data-a="guideOff">Ne plus afficher</button><button class="btn main" data-a="guideOk">Compris</button></div>`, 1), { onClose: () => { const f = UI.guideThen; UI.guideThen = null; if (f) setTimeout(f, 0); } }); return true; }
 ACT.guideOk = () => closeModal();
 ACT.guideOff = () => { S.opts.noGuide = 1; save(); closeModal(); toast("Tutoriels désactivés. Retrouvez-les dans les Archives › Guide."); };
 { const ob9 = openBuilding; openBuilding = (k, tab) => { if (guideShow(k, () => ob9(k, tab))) return; return ob9(k, tab); }; }

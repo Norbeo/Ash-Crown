@@ -23,7 +23,7 @@ const FINALE = [
 ];
 const lastChapter = () => REGIONS[REGIONS.length - 1].id;
 const cycleN = () => (typeof S !== "undefined" && S && S.cycle) || 0;
-const cycleFoe = () => 1 + cycleN() * .1;      // ennemis : +8 % par cycle (le gros vient du niveau : CYCLE_LVL dans 08zzzzz_balance.js)
+const cycleFoe = () => 1 + cycleN() * .1;      // ennemis : +8 % par cycle (le gros vient du niveau : CYCLE_LVL dans 08_130_balance.js)
 const cycleLoot = () => 1 + cycleN() * .25;    // or et expérience : +25 % par cycle
 function startNewCycle() {
   S.cycle = cycleN() + 1;

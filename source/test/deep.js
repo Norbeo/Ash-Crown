@@ -106,7 +106,7 @@ const careers = [];
 for (let c = 0; c < N; c++) {
   try {
     newGame(pick(PET_IDS.filter(p => PETS[p].starter)), { diff: DIFF });
-    if (FROMS) { S = JSON.parse(FROMS); if (typeof migrate === "function") try { migrate(); } catch (e) { } }
+    if (FROMS) { S = migrate(JSON.parse(FROMS)); S.run = null; } // (avant : migrate() appelé sans argument, l'erreur était avalée)
     const rec = { cleared: [], lvlAt10: 0, lvlAt20: 0 };
     for (let e = 0; e < EXP; e++) {
       hub();

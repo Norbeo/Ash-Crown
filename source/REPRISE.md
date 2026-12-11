@@ -11,9 +11,12 @@
 - Jeu complet : 15 classes (paliers I–V + 2 voies VI–X chacune, toutes repeintes), 20 chapitres + l'Abîme, 63 compagnons, cycles de nouvelle partie, Bastion à 7 bâtiments.
 - Vanilla JS + Canvas 2D, PWA. Code dans `source/src/` (concaténé par ordre de nom : 00–08 logique testable sous node, 10–39 rendu et interface). La dernière déclaration d'une fonction l'emporte : beaucoup de fichiers `37z…` enveloppent ou redéfinissent des fonctions plus anciennes.
 - Tour du jeu du 7 déc. : aucune erreur JavaScript sur téléphone ni PC (titre, nouvelle partie, Bastion, les 7 bâtiments, Compagnie, Archives, Options, préparation, carte, combat) ; `sim.js 20 40 5` et `deep.js 6 120 3` sans erreur.
-- Derniers correctifs : têtes des héros alignées en combat (`art/meta.json` = haut de tête mesuré, `HERO_TOP_MAX` .25 dans `17_art_images.js`), bouclier du duo Rempart plafonné.
+- Derniers correctifs : têtes des héros alignées en combat (`art/meta.json` = haut de tête mesuré, `HERO_TOP_MAX` .25 dans `17_000_art_images.js`), bouclier du duo Rempart plafonné.
 
 ## 3. Commandes
+
+Sous Windows (Git Bash) : voir la section « Reprise (12 déc. 2026) » de CLAUDE.md (node de Morphy, outils dans C:UsersPC_Gamercc-tools, tours visuels avec Edge).
+Tests ajoutés : `node test/saves.js` (sauvegardes anciennes), `node test/stack.js` (cumul des bonus), `test/dups.js` (lancé par build.sh).
 
 ```sh
 cd /home/claude/ash-crown/source
@@ -30,7 +33,7 @@ git -c push.negotiate=true push origin HEAD:main
 # puis republier l'artefact 3TpnX8Uvf8GysDsHdz82PU avec les fichiers de dist/ qui ont changé (au minimum index.html et sw.js)
 ```
 
-À chaque publication : monter `GAME_VERSION` et ajouter une entrée à `CHANGELOG` (`src/37zzzzzzzzzzzzzz_changes_ui.js`).
+À chaque publication : monter `GAME_VERSION` et ajouter une entrée à `CHANGELOG` (`src/37_160_changes_ui.js`).
 
 ## 4. Illustrations (Canva)
 
@@ -43,7 +46,7 @@ Règles validées par l'utilisateur :
 Outils (dans `source/art/pipeline/`) — attention, `/tmp` est vidé d'une session à l'autre :
 - `cut.py` a besoin du modèle ISNet `/tmp/claude-0/models/isnet.onnx` (à retélécharger, ex. `isnet-general-use.onnx` des versions de rembg sur GitHub) et de `onnxruntime`.
 - `integ.py "<url export>" <préfixe> nom:a-b …` (fenêtres sur une échelle 0–600) → `fixcut.py <nom>` → garder la plus grande composante, hauteur 430 (héros) → mettre à jour `art/hface.json`, `art/skin.json`, puis `python3 art/pipeline/cx.py` et `python3 art/pipeline/headtop.py`.
-- Tenues : `HUEMAP` / `HUEZ` dans `src/37zzzzzzzzzzzzzzzzzzzz_chroma5_ui.js`.
+- Tenues : `HUEMAP` / `HUEZ` dans `src/37_250_chroma5_ui.js`.
 - Trous dans une découpe : `holefill.py <noms>` (sauvegarde dans /tmp/work/holefix_bak).
 - Captures de test : `source/test/tour/` (Playwright + Chrome : `tour.js`, `combat.js`, servir `dist/` sur le port 8765).
 

@@ -51,7 +51,6 @@ function artPump() {
   }
 }
 // précharge tout en tâche de fond (après les images demandées par l'écran courant)
-function artPreload() { if (typeof Image === "undefined") return; PIC.total = ART_SET.size; if (!PIC.total) return bootDone(); for (const n of [...ART_SET].sort((a, b) => /^(tr|wpn|map)_/.test(b) - /^(tr|wpn|map)_/.test(a))) if (!PIC.img[n]) { PIC.img[n] = { ok: 0 }; PIC.queue.push(n); } artPump(); artProgress(); }
 // barre de chargement discrète (premier lancement : ensuite tout vient du cache de l'appli)
 function artProgress() {
   if (typeof document === "undefined" || !PIC.total) return;
@@ -137,12 +136,6 @@ function heroImgSprite(L, pose, sc, o = {}) {
   const hurt = pose.lean < -.25 && pose.hx < 0, agony = pose.hy > 15;
   return imgSprite(im, { sc, cx: ART_CX[nm], h: 182, maxW: 165, top: Math.min(HERO_TOP_MAX, ART_META[nm] || ART_META["hero_" + L.cls + "_t3"] || 0), flip: ART_FLIP.has(nm),
     pose: Object.assign({}, pose, { agony, cast: pose.free || pose.aBs > 1.5 }), tint: o.tint || (agony ? "rgba(70,8,8,.38)" : hurt ? "rgba(160,20,20,.16)" : null), hue: L.tint || null });
-}
-function monImgSprite(key, pose, sc) {
-  const M = MONSTERS[key] || {}, n = "mon_" + (M.art || key), im = artImg(n); if (!im) return null;
-  const big = (M.sz || 1) > 1, f = pose.fig || {};
-  return imgSprite(im, { sc, cx: ART_CX[n], h: MON_H[M.art || key] || (M.boss ? 335 : M.elite ? 240 : 190), maxW: big ? 320 : (M.elite ? 200 : 140), flip: !ART_FLIP.has(n),
-    pose: { atk: pose.atk, lean: f.lean, hx: f.hx }, tint: f.lean < 0 ? "rgba(170,20,20,.16)" : null, hue: M.hue || null });
 }
 function petImgSprite(id0, o, sc) {
   const P = PETS[id0], id = (P && P.artOf) || id0; // familier légendaire : illustration de son modèle, recolorée

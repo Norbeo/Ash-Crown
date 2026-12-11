@@ -5,7 +5,11 @@ const code = SRC.map(f => fs.readFileSync(path.join(__dirname, "../src/" + f + "
 const N = +process.argv[2] || 12, EXP = +process.argv[3] || 40, SEED = +process.argv[4] || 1;
 const VERB = process.argv.includes("-v");
 const DIFF = (process.argv.find(a => a.startsWith("--diff=")) || "--diff=normal").slice(7);
-const out = new Function("N", "EXP", "SEED", "VERB", "DIFF", code + `
+// --from=fichier.json : chaque carrière repart de cette sauvegarde (passée par migrate) · --save=fichier.json : état final de la 1re carrière
+// --check : contrôle chaque fin d'expédition (valeurs NaN/infinies dans la sauvegarde, statistiques des héros)
+const opt = k => (process.argv.find(a => a.startsWith("--" + k + "=")) || "").slice(k.length + 3);
+const FROMS = opt("from") ? fs.readFileSync(opt("from"), "utf8") : "", SAVE = opt("save"), CHECK = process.argv.includes("--check");
+const out = new Function("N", "EXP", "SEED", "VERB", "DIFF", "FROMS", "CHECK", code + `
 RNG = mkRng(SEED);
 const T = { runs: 0, wins: 0, wipes: 0, retreats: 0, battles: 0, blost: 0, rounds: 0, falls: 0, errors: [], bossTry: {}, bossWin: {}, regionAt: {}, lvlAt: {}, abyss: [], gold: [], perClassFall: {}, perClassUse: {}, stalls: 0, potions: 0, nodeDeaths: {}, ft: {}, fw: {} };
 function partyFor() {
@@ -96,7 +100,7 @@ function hub() {
 const careers = [];
 for (let c = 0; c < N; c++) {
   try {
-    newGame(pick(PET_IDS.filter(p => PETS[p].starter)), { diff: DIFF });
+    if (FROMS) { S = migrate(JSON.parse(FROMS)); S.run = null; } else newGame(pick(PET_IDS.filter(p => PETS[p].starter)), { diff: DIFF });
     const rec = { cleared: [], lvlAt10: 0, lvlAt20: 0 };
     for (let e = 0; e < EXP; e++) {
       hub();
@@ -104,18 +108,21 @@ for (let c = 0; c < N; c++) {
       const r = doRun();
       if (r && r.outcome === "victory") T.wins++; else if (r && r.outcome === "wipe") T.wipes++; else T.retreats++;
       if (regionsCleared() > before) rec.cleared.push(e + 1);
+      if (CHECK) { const bad = badNumbers(S); if (bad.length) throw new Error("valeurs invalides après l'expédition " + (e + 1) + " : " + bad.slice(0, 5).join(", ")); for (const h of S.heroes) { const st = heroStats(h); for (const k of ["hp", "dmgLo", "dmgHi", "prot", "spd", "crit"]) if (!Number.isFinite(st[k])) throw new Error("statistique " + k + " invalide pour " + h.cls + " niv " + h.lvl); } }
       const avg = S.heroes.slice().sort((a, b) => b.lvl - a.lvl).slice(0, 4).reduce((a, h) => a + h.lvl, 0) / 4;
       if (e === 9) rec.lvlAt10 = avg; if (e === 19) rec.lvlAt20 = avg;
       if (VERB && (c === +process.env.CC)) console.log("exp", e + 1, r && r.outcome, r && r.region, "lvl", avg.toFixed(1), "or", S.gold, "abyss", S.abyss.best, "forge", S.bld.forge);
     }
     rec.final = S.heroes.slice().sort((a, b) => b.lvl - a.lvl).slice(0, 4).reduce((a, h) => a + h.lvl, 0) / 4;
     rec.abyss = S.abyss.best; rec.gold = S.gold; rec.heroes = S.heroes.length; rec.ach = Object.keys(S.ach).length; rec.pets = S.pets.owned.length;
-    careers.push(rec);
+    careers.push(rec); if (c === 0) careers.save = JSON.stringify(S);
   } catch (err) { T.errors.push(err.stack.split("\\n").slice(0, 4).join(" | ")); }
 }
+function badNumbers(o, p = "S", out = [], seen = new Set()) { if (o && typeof o === "object") { if (seen.has(o)) return out; seen.add(o); for (const k in o) badNumbers(o[k], p + "." + k, out, seen); } else if (typeof o === "number" && !Number.isFinite(o)) out.push(p); return out; }
 return { T, careers };
-`)(N, EXP, SEED, VERB, DIFF);
+`)(N, EXP, SEED, VERB, DIFF, FROMS, CHECK);
 const { T, careers } = out;
+if (SAVE && careers.save) fs.writeFileSync(SAVE, careers.save);
 const avg = (a, f) => a.length ? (a.reduce((s, x) => s + f(x), 0) / a.length) : 0;
 console.log(`\n${N} carrières × ${EXP} expéditions`);
 console.log(`Expéditions ${T.runs} · victoires ${T.wins} · déroutes ${T.wipes} · retraites ${T.retreats}`);

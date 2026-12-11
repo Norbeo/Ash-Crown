@@ -1,5 +1,5 @@
 /* ═══════════════════════ Sprites des personnages ═══════════════════════
-   Tout l'affichage passe par les illustrations peintes (17_art_images.js).
+   Tout l'affichage passe par les illustrations peintes (17_000_art_images.js).
    Tant qu'une image n'est pas chargée, on renvoie un sprite vide (jamais d'ancien dessin) ;
    artChanged() vide les caches et l'image apparaît dès son arrivée. */
 const STANCE = {

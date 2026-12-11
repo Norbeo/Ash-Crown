@@ -75,6 +75,14 @@ function heroPassives(h) {
 
 // ── Statistiques ──
 let PAS_SOFT = .8, PAS_SOFT_K = .5; // équilibrage du 12 nov. (fin de partie)
+// 11 déc. : 3e cran au-delà de +160 % (cycles avancés : prestige, renaissance, ascension, constellations, collections… s'empilaient jusqu'à +240 %)
+let PAS_SOFT2 = 1.6, PAS_SOFT_K2 = .25;
+if (typeof process !== "undefined" && process.env && process.env.SOFT2) PAS_SOFT2 = +process.env.SOFT2; // essais sous node (SOFT2=99 = ancien réglage)
+function pasSoft(x) {
+  if (x <= PAS_SOFT) return x;
+  const b = Math.max(PAS_SOFT, PAS_SOFT2), mid = Math.min(x, b) - PAS_SOFT;
+  return PAS_SOFT + mid * PAS_SOFT_K + Math.max(0, x - b) * PAS_SOFT_K2;
+}
 function heroStats(h, relicH = {}) {
   const C = CLASSES[h.cls], b = C.base, L = h.lvl - 1;
   const st = { hp: b.hp * (1 + .11 * L), dmgLo: b.dmg[0] * (1 + .08 * L), dmgHi: b.dmg[1] * (1 + .08 * L), prot: b.prot, spd: b.spd + Math.floor(L / 4), crit: b.crit + L * .3, dodge: b.dodge + L * .5, acc: 95 + L * .6, res: 20 + L * 1.5, healPow: 1 + L * .04, leech: 0, hooks: {} };
@@ -90,7 +98,7 @@ function heroStats(h, relicH = {}) {
     if (p.k === "stat") { if (p.s === "dmg") pD += p.v; else if (p.s === "hp") pH += p.v; else if (p.s === "healPow") st.healPow += p.v; else st[p.s] = (st[p.s] || 0) + p.v; }
     else st.hooks[p.k] = (st.hooks[p.k] || 0) + p.v, p.tag && (st.hooks.vsTag = p.tag, st.hooks.vsTagV = (st.hooks.vsTagV || 0) + p.v);
   }
-  const soft = x => x <= PAS_SOFT ? x : PAS_SOFT + (x - PAS_SOFT) * PAS_SOFT_K; dmgP += soft(pD); hpP += soft(pH);
+  dmgP += pasSoft(pD); hpP += pasSoft(pH);
   if (relicH.dmg) dmgP += relicH.dmg; if (relicH.hp) hpP += relicH.hp; if (relicH.crit) st.crit += relicH.crit; if (relicH.spd) st.spd += relicH.spd; if (relicH.prot) st.prot += relicH.prot; if (relicH.leech) st.leech += relicH.leech; if (relicH.heal) st.healPow += relicH.heal;
   st.hp = Math.round(st.hp * (1 + hpP)); st.dmgLo = Math.max(1, Math.round(st.dmgLo * (1 + dmgP))); st.dmgHi = Math.max(st.dmgLo + 1, Math.round(st.dmgHi * (1 + dmgP)));
   if (st.crit > 100) { st.critOver = st.crit - 100; st.hooks.critDmg = (st.hooks.critDmg || 0) + st.critOver / 100; } // surplus de critique → dégâts critiques (1 pour 1 %)
@@ -196,6 +204,7 @@ function migrate(s) {
   if (s.opts && s.opts.skMini == null && typeof matchMedia !== "undefined" && matchMedia("(pointer:coarse)").matches) s.opts.skMini = 1; // téléphone : descriptions compactes par défaut
   if (s.opts && s.opts.fast == null && typeof matchMedia !== "undefined" && matchMedia("(pointer:coarse)").matches) s.opts.fast = 1; // téléphone : partie rapide par défaut // PV corrompus (bogue du compagnon) : soignés
   for (const k in base) if (s[k] === undefined) s[k] = base[k];
+  for (const k in base) if (typeof base[k] === "number" && !Number.isFinite(s[k])) s[k] = base[k]; // or, éclats… devenus null (NaN enregistré)
   for (const k in base.stats) if (s.stats[k] === undefined) s.stats[k] = 0;
   for (const k in base.bld) if (!s.bld[k]) s.bld[k] = 1;
   for (const k in base.opts) if (s.opts[k] === undefined) s.opts[k] = base.opts[k];

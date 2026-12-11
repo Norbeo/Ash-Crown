@@ -34,7 +34,12 @@ function heroBonusSources(h) {
   if (h.affl && typeof AFFLICTIONS !== "undefined" && AFFLICTIONS[h.affl]) rest.push(...AFFLICTIONS[h.affl].pas);
   if (h.vet && typeof VET_TITLES !== "undefined" && VET_TITLES[h.vet]) rest.push(...VET_TITLES[h.vet].pas);
   known.push(...add("Marque, état, malédiction et vétéran", rest));
-  const other = pasMinus(heroPassives(h), known); if (other.length) src.push({ n: "Autres (héritage, liens…)", pas: other });
+  const allP = heroPassives(h), other = pasMinus(allP, known); if (other.length) src.push({ n: "Autres (héritage, liens…)", pas: other });
+  // rendement décroissant des bonus passifs de dégâts et de PV (pasSoft dans 04_000_state.js)
+  if (typeof pasSoft === "function") {
+    const raw = s => allP.reduce((a, p) => a + (p.k === "stat" && p.s === s && typeof p.v === "number" ? p.v : 0), 0), d = raw("dmg"), hp = raw("hp"), pc = v => Math.round(v * 100);
+    if (d > PAS_SOFT || hp > PAS_SOFT) src.push({ n: "Rendement décroissant", txt: `bonus passifs cumulés : dégâts +${pc(d)} % → <b>+${pc(pasSoft(d))} %</b> effectifs · PV +${pc(hp)} % → <b>+${pc(pasSoft(hp))} %</b> (au-delà de +${pc(PAS_SOFT)} % : moitié, au-delà de +${pc(PAS_SOFT2)} % : quart)` });
+  }
   return src;
 }
 function heroStatsBlockHTML(h, st) {

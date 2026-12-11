@@ -1,6 +1,6 @@
 // ── Variantes de gardiens : chaque gardien existe en quatre déclinaisons (68 gardiens de plus) ──
 // Même illustration recolorée, statistiques et compétences modifiées. Elles entrent dans le roulement
-// une fois le gardien d'origine vaincu (voir nextBossKey dans 06_run.js).
+// une fois le gardien d'origine vaincu (voir nextBossKey dans 06_000_run.js).
 const BOSS_FEM = new Set(["mere_ronces", "liche", "mere_noyes", "reine_sabbat", "matrone_os", "reine_hiver"]);
 const BOSS_VARIANTS = {
   sang: { m: "Sanglant", f: "Sanglante", hue: "#c01818", d: "Chaque coup fait saigner ; frappe 20 % plus fort.",
@@ -19,7 +19,7 @@ for (const base of Object.keys(MONSTERS).filter(k => MONSTERS[k].boss && !MONSTE
     const M = JSON.parse(JSON.stringify(B)); // copie profonde : compétences modifiables
     M.n = B.n + " " + (BOSS_FEM.has(base) || B.fem || /^La /.test(B.n) || /^L.(Idole|Ombre|Âme|Abbesse|Hydre)/.test(B.n) ? V.f : V.m); M.art = B.art || base; M.hue = V.hue; M.variantOf = base; M.vkind = v; delete M.threatBoss;
     V.tune(M, k); MONSTERS[k] = M;
-    BOSS_VAR_INFO[k] = [V.d, null, null, null]; // titre, réplique et objet unique complétés depuis le gardien d'origine (08zy_bosses.js)
+    BOSS_VAR_INFO[k] = [V.d, null, null, null]; // titre, réplique et objet unique complétés depuis le gardien d'origine (08_090_bosses.js)
   }
 }
 const bossBase = k => (MONSTERS[k] && MONSTERS[k].variantOf) || k;

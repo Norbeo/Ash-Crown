@@ -45,7 +45,7 @@ function retShow() {
     try {
       if (first) {
         try { loginTick(); const st = AD().login.streak, R = loginClaim(); if (R) RET.lines.push({ ic: "coin", t: `Connexion, jour ${st} : +${fmt(R.gold)} or${R.shards ? ` · +${R.shards} éclats` : ""}${R.set ? " · pièce de panoplie" : ""}`, a: "carnet", v: "login" }); } catch (e) { }
-        try { const A = awaySummary(); if (A) for (const x of A) RET.lines.push(x); save(); } catch (e) { }
+        try { const A = awaySummary(); if (A) for (const x of A) RET.lines.push(Object.assign({ away: 1 }, x)); save(); } catch (e) { }
         const C = autoClaimAll(); if (C) RET.lines.push({ ic: "chest", t: `Récupéré automatiquement : ${autoClaimText(C)}` });
         if (RET.lines.length) retSchedule();
       } else if (!S.run) { const C = autoClaimAll(); if (C) setTimeout(() => toast(`${ico("chest", "#e8c878", 14)} ${autoClaimText(C)}`, "good"), 500); }

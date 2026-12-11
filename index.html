@@ -714,6 +714,55 @@ body.immersion .maphud>.row:not(:first-child){display:none!important}
 <style>/* 11 déc. : barre de combat sur grand écran — les compétences d'abord, puis un filet de bronze et les actions secondaires (potion, déplacement, retarder, passer…) en plus discret */
 @media (min-width:701px) and (min-height:561px){#cbar .sk:not(.sec)+.sk.sec{margin-left:20px;position:relative}#cbar .sk:not(.sec)+.sk.sec::before{content:"";position:absolute;left:-12px;top:8%;bottom:8%;width:1px;background:linear-gradient(#0000,#8a6a3a 30%,#8a6a3a 70%,#0000)}#cbar .sk.sec{width:56px;min-height:46px;font-size:8px;border-color:#3a2c1c;background-color:#0e0a08}#cbar .sk.sec span{color:#b8a888}}</style>
 <style>body:has(#modal:not([hidden])) .calmret{opacity:0;pointer-events:none}</style>
+<style>/* ── revue Gemini (12 déc. 2026) : fer forgé, bronze terni, parchemin, cire et sang séché ── */
+:root{--fer:#120f0e;--fer2:#261f1c;--fer3:#3d312a;--bronze:#8c6d46;--bronze2:#c4a472;--parch:#d8c7ab;--parch2:#9b8b75;--cire:#7a1f1f;--sang:#9c2828}
+/* boutons : on sent le poids du métal au toucher */
+.btn:active:not(:disabled){transform:translateY(1px) scale(.985);box-shadow:inset 0 2px 6px #000d}
+/* interrupteurs → loquets de fer, sceau de cire quand l'option est active */
+input[type=checkbox]{border-radius:3px;width:46px;height:24px;background:linear-gradient(#1c1613,#0d0a09);border:1px solid #5a4630;box-shadow:inset 0 1px 4px #000d}
+input[type=checkbox]::after{border-radius:2px;width:14px;height:18px;top:2px;left:3px;background:linear-gradient(#9a8a74,#5e4f3e);box-shadow:0 1px 2px #000c,inset 0 1px 0 #ffffff30}
+input[type=checkbox]:checked{background:linear-gradient(#3a1010,#1e0808);border-color:var(--bronze)}
+input[type=checkbox]:checked::after{transform:translateX(23px);width:18px;height:18px;top:2px;left:2px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#e0604a,#9a1e16 55%,#5c0d09);box-shadow:0 0 0 1px #3a0806,0 1px 3px #000c}
+input[type=range]{accent-color:#a8783a;width:min(200px,45vw)}
+/* options en rubriques */
+.optsect{font-family:var(--f-head);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze2);margin:14px 0 2px;padding-bottom:4px;border-bottom:1px solid #4a3826}
+.optsect:first-child{margin-top:0}
+/* barre du haut : compteurs dans des pastilles cerclées de bronze ; écrans de consultation allégés sur téléphone */
+#hud .res{background:rgba(12,9,8,.88);border:1px solid #4a3928}
+@media (max-width:700px){body[data-scr=codex] #hud .res,body[data-scr=options] #hud .res{display:none}}
+/* plaque « Récompenses du jour » : sous la barre du haut, plus sur les noms des bâtiments */
+@media (max-width:700px) and (orientation:portrait){.calmret{bottom:auto;top:calc(env(safe-area-inset-top) + 60px)}}
+/* onglets et filtres sur téléphone : une seule rangée qui défile, boutons compacts */
+@media (max-width:700px){body:not(.ukoff) .chips:not(:has(>.btn:nth-child(9))){flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;row-gap:0}
+ body:not(.ukoff) .chips>.btn{min-height:36px;font-size:12px;padding-top:4px;padding-bottom:4px}}
+/* cartes alignées (Taverne, compagnie) : nom à hauteur fixe, boutons au pied */
+.reccard{display:flex;flex-direction:column}.reccard h3{min-height:2.5em;display:flex;align-items:center;justify-content:center;line-height:1.15}.reccard>.row:last-child{margin-top:auto}
+#view .grid>.card[data-go=hero] h3{min-height:1.25em;line-height:1.15}
+/* cinématique : bandeaux fondus, « Passer » à portée du pouce dans le bandeau du bas */
+.cinebar.t{background:linear-gradient(#000 55%,#0000)}.cinebar.b{background:linear-gradient(#0000,#000 45%)}
+.cineskip{top:auto;bottom:calc(env(safe-area-inset-bottom) + max(8px,4.5vh - 22px));right:14px;min-height:44px}
+/* combat : commandes du coin haut droit sur une plaque claire (icônes peintes sombres) */
+#cb-tr .btn{min-width:44px;min-height:40px;background:radial-gradient(circle at 50% 45%,#5a4630 0,#2a1f16 62%,#140e0a 100%);border-color:#8a6a3a}
+#cb-tr .btn span{color:var(--parch)}
+/* combat sur téléphone : potion et passer en petits boutons à côté des compétences */
+@media (orientation:portrait) and (max-width:700px){#cbar .sk.skq{display:flex;width:46px!important;min-width:46px;font-size:7.5px;padding:2px 1px}#cbar .sk.skq .ic,#cbar .sk.skq img{width:18px;height:18px}
+ #cbar .skills:has(.skq) .sk:not(.skq):not(.skx){width:calc((100vw - 150px)/5)}}
+/* sceau de cire (recrutement, forge, départ) */
+.waxseal{position:fixed;left:50%;top:42%;z-index:120;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-50%);animation:waxin .32s cubic-bezier(.2,1.6,.4,1) both,waxout .5s ease .6s forwards}
+.waxseal i{display:flex;width:78px;height:78px;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 38% 32%,#c8483a,#8a1a14 55%,#4a0806 100%);box-shadow:0 0 0 3px #5a0e0a,0 8px 22px #000c,inset 0 -4px 10px #0007,inset 0 3px 6px #ffffff22}
+.waxseal b{font-family:var(--f-head);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#f0d8b0;text-shadow:0 2px 4px #000}
+@keyframes waxin{from{opacity:0;transform:translate(-50%,-50%) scale(1.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes waxout{to{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
+/* transition « lanterne » entre deux écrans */
+.lanternfx{position:fixed;inset:0;z-index:85;pointer-events:none;background:radial-gradient(circle at 50% 50%,#0000 0,#000a 45%,#000 80%);animation:lantern .42s ease-out forwards}
+@keyframes lantern{0%{opacity:.95}100%{opacity:0}}
+/* écran-titre : pied de page posé sur un voile, sans mot orphelin */
+.tl-art~* .tiny.dim,#view .tiny.dim{text-wrap:balance}
+</style>
+<style>/* revue Gemini (suite) : bouton « Au Bastion » discret sur les cartes de héros ; bascule Royaume/Envers plus facile à toucher */
+#view .card [data-a=hubShow]{min-height:30px!important;padding:2px 10px!important;font-size:11px;border-image:none!important;border:1px solid #4a3826;border-radius:3px;background:#0e0a08cc}
+#view .card [data-a=hubShow] .tiny{font-size:10.5px;letter-spacing:.04em;text-transform:none}
+</style>
 </head><body>
 <canvas id="scene"></canvas>
 <div id="app">
@@ -7933,9 +7982,9 @@ SCREENS.title = {
       ${has ? (() => { const d = load(); const ch = REGIONS.filter(r => d.prog && d.prog[r.id] && d.prog[r.id].clears).length, top = (d.heroes || []).slice().sort((a, b) => b.lvl - a.lvl)[0];
         return `<div class="panel" style="padding:8px 14px;margin-bottom:8px;max-width:340px;text-align:left"><div class="small"><b class="gold">${(() => { const n = REGIONS.filter(r => r.id !== "abime").length; return ch >= n ? "Histoire terminée" : "Chapitre " + roman(Math.min(n, ch + 1)); })()}</b> · ${(d.heroes || []).length} héros${top ? ` · ${esc(top.name.split(" ")[0])} niv ${top.lvl}` : ""}</div><div class="tiny dim">${d.run ? "Une expédition est en cours." : "Le Bastion vous attend."}</div></div>`; })() : ""}
       ${has ? `<button class="btn main glow" data-a="continue">${ico("castle")}Continuer</button>` : ""}
-      <button class="btn ${has ? "" : "main glow"}" data-a="newgame">${ico("plus")}Nouvelle partie</button>
-      ${typeof PD !== "undefined" && PD.on ? `<button class="btn ghost" data-a="pdBoards">${ico("trophy")}Classements</button>` : PWA.standalone ? "" : `<button class="btn ghost" data-a="install">${ico("install")}Installer l'appli</button>`}
-      <p class="tiny dim" style="margin-top:10px">${typeof PD !== "undefined" && PD.on ? "Partie sauvegardée en ligne sur PlayDrop" : "Jeu sauvegardé sur cet appareil · fonctionne hors connexion une fois installé"}</p>
+      <button class="btn ${has ? "" : "main glow"}" data-a="newgame">${ico("dagger")}Nouvelle partie</button>
+      ${typeof PD !== "undefined" && PD.on ? `<button class="btn ghost" data-a="pdBoards">${ico("trophy")}Classements</button>` : PWA.standalone ? "" : `<button class="btn ghost" data-a="install">${ico("seal")}Installer le jeu</button>`}
+      <p class="tiny dim" style="margin-top:10px">${typeof PD !== "undefined" && PD.on ? "Partie sauvegardée en ligne sur PlayDrop" : "Sauvegarde sur cet appareil · jouable hors ligne"}</p>
     </div></div>`;
   },
   mount: () => { audioInit(); },
@@ -8097,7 +8146,7 @@ function openBuilding(k, tab) {
     if (tb === "leg") body = head + `<p class="lore">Au fond de la salle, les tables des héros dont on chante encore le nom.</p>${typeof legendsHTML === "function" ? legendsHTML() : ""}`;
     else if (tb === "quest") body = head + `<p class="lore">Le tableau des contrats, cloué près du comptoir. Chaque tâche remplie se paie comptant.</p>`;
     else body = head + `<p class="lore">Une odeur de bière tiède et de sang séché. Des âmes perdues attendent un capitaine.</p><p class="small">Caserne : <b>${S.heroes.length}/${capTxt(rosterMax())}</b> héros.</p>
-    <div class="grid" style="--min:170px">${S.recruits.map((h, i) => { const C = CLASSES[h.cls], c = recruitPrice(i); return `<div class="card reccard" style="text-align:center">${canvasSlot("r:" + i, 150, 188)}<h3 style="margin:2px 0">${esc(h.name)}</h3><div class="row" style="justify-content:center;gap:4px">${roleTag(C.role)}<span class="tag">${h.evo ? CLASSES[h.cls].evos[h.evo].n : C.n} · niv ${h.lvl}</span></div><p class="tiny" style="min-height:30px;margin-bottom:2px">${h.traits.map(t => `<span class="${TRAITS[t].good ? "good" : "bad"}" ${tipAttr(TRAITS[t].n, TRAITS[t].d)}>${TRAITS[t].n}</span>`).join(" · ")}</p><div class="tiny dim" style="margin-bottom:6px">${h.skills.map(k => skillDef(h, k).n).join(" · ")}</div><div class="row" style="justify-content:center;gap:4px"><button class="btn ghost sm" data-a="recruitInfo" data-v="${i}">${ico("info")}Détails</button><button class="btn ${c === 0 ? "main" : ""} sm" data-a="recruit" data-v="${i}">${c === 0 ? "Gratuit" : c + " " + ico("coin", "#e8c060")}</button></div></div>`; }).join("") || '<div class="empty">Plus personne. Revenez après une expédition.</div>'}</div>
+    <div class="grid" style="--min:170px">${S.recruits.map((h, i) => { const C = CLASSES[h.cls], c = recruitPrice(i); return `<div class="card reccard" style="text-align:center">${canvasSlot("r:" + i, 150, 188)}<h3 style="margin:2px 0">${esc(h.name)}</h3><div class="row" style="justify-content:center;gap:4px">${roleTag(C.role)}<span class="tag">${h.evo ? CLASSES[h.cls].evos[h.evo].n : C.n} · niv ${h.lvl}</span></div><p class="tiny" style="min-height:30px;margin-bottom:2px">${h.traits.map(t => `<span class="${TRAITS[t].good ? "good" : "bad"}" ${tipAttr(TRAITS[t].n, TRAITS[t].d)}>${TRAITS[t].n}</span>`).join(" · ")}</p><div class="tiny dim" style="margin-bottom:6px">${h.skills.map(k => skillDef(h, k).n).join(" · ")}</div><div class="row" style="justify-content:center;gap:4px"><button class="btn ghost sm" data-a="recruitInfo" data-v="${i}">${ico("info")}Détails</button><button class="btn main sm" data-a="recruit" data-v="${i}">${c === 0 ? "Recruter · gratuit" : "Recruter · " + c + " " + ico("coin", "#e8c060")}</button></div></div>`; }).join("") || '<div class="empty">Plus personne. Revenez après une expédition.</div>'}</div>
     <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-a="reroll">${ico("dice")}Nouvelles recrues (${40 + S.bld.taverne * 20} or)</button><span class="small dim">Les recrues changent après chaque expédition. Classes débloquées : ${CLASS_IDS.filter(classUnlocked).length}/${CLASS_IDS.length}.</span></div>${tavernCalmHTML()}`;
   }
   if (k === "forge") {
@@ -8316,7 +8365,7 @@ SCREENS.heroes = {
     const tb = (k, n) => `<button class="btn sm ${tab === k ? "gold" : "ghost"}" data-a="heroTab" data-v="${k}">${n} (${cnt(k)})</button>`;
     return `<div class="wrap"><div class="row sp"><h1>La Compagnie</h1><span class="small dim">${S.heroes.length}/${capTxt(rosterMax())} héros</span></div>
     <div class="row" style="gap:4px;margin:4px 0 8px;flex-wrap:wrap">${tb("all", "Tous")}${tb("tank", "Tanks")}${tb("soin", "Soigneurs")}${tb("soutien", "Soutiens")}${tb("dps", "Dégâts")}</div>
-    <div class="grid" style="--min:250px">${hs.map(h => { const C = CLASSES[h.cls]; return `<div class="card" data-go="hero" data-arg="${h.id}"><div class="row" style="gap:10px;flex-wrap:nowrap">${canvasSlot("h:" + h.id, 84, 84)}<div style="flex:1;min-width:0"><h3 style="margin:0">${esc(h.name)}</h3><div class="small gold">${heroTitle(h)}</div><div class="row" style="gap:4px;margin:3px 0">${roleTag(C.role)}<span class="tag">niv ${h.lvl}</span>${isInjured(h) ? '<span class="tag bad">Blessé</span>' : ""}${h.lvl >= EVO_LVL && !h.evo ? '<span class="tag gold">Évolution !</span>' : ""}</div><div class="bar xp"><i style="width:${h.lvl >= MAX_LVL ? 100 : 100 * h.xp / xpNeed(h.lvl)}%"></i></div><div class="row sp" style="margin-top:3px"><span class="tiny dim">Puissance ${heroPower(h)} · ${h.kills} victimes</span>${hubShowBtn(h)}</div></div></div></div>`; }).join("")}</div>
+    <div class="grid" style="--min:250px">${hs.map(h => { const C = CLASSES[h.cls]; return `<div class="card" data-go="hero" data-arg="${h.id}"><div class="row" style="gap:10px;flex-wrap:nowrap">${canvasSlot("h:" + h.id, 84, 84)}<div style="flex:1;min-width:0"><h3 style="margin:0">${esc(h.name)}</h3><div class="small gold">${heroTitle(h)}</div><div class="row" style="gap:4px;margin:3px 0">${roleTag(C.role)}<span class="tag">niv ${h.lvl}</span>${isInjured(h) ? '<span class="tag bad">Blessé</span>' : ""}${h.lvl >= EVO_LVL && !h.evo ? '<span class="tag gold">Évolution !</span>' : ""}</div><div class="row" style="gap:6px;align-items:center;flex-wrap:nowrap"><span class="tiny dim" style="flex:none;letter-spacing:.06em">XP</span><div class="bar xp" style="flex:1"><i style="width:${h.lvl >= MAX_LVL ? 100 : 100 * h.xp / xpNeed(h.lvl)}%"></i></div></div><div class="row sp" style="margin-top:3px"><span class="tiny dim">Puissance ${heroPower(h)} · ${h.kills} victimes</span>${hubShowBtn(h)}</div></div></div></div>`; }).join("")}</div>
     <div class="row" style="margin-top:12px"><button class="btn" data-a="openInv">${ico("chest")}Inventaire (${S.inv.length})</button><button class="btn ghost" data-a="bld" data-v="taverne">${ico("tavern")}Recruter</button></div></div>`;
   },
   mount: () => fillCanvases($("#view"), (c, id) => paintHero(c, heroById(id.split(":")[1]))),
@@ -9162,7 +9211,7 @@ function drawCombat(x, t, dt) {
     // surbrillance des cibles
     const isTg = tg.includes(u), isCur = CB.actor === u;
     if (isCur) { glow(x, v.x, v.y - 4, 60 * CB.scale * 1.6, "#ffd27a", .35); x.strokeStyle = "rgba(255,210,122,.9)"; x.lineWidth = 2; x.beginPath(); x.ellipse(v.x, v.y, 40 * CB.scale * (u.sz || 1), 10 * CB.scale, 0, 0, 7); x.stroke(); }
-    if (isTg) { const pc = u.side === "e" ? "#ff4a3a" : "#7ad07a"; const pulse = .5 + Math.sin(t * 6) * .3; x.strokeStyle = rgba(pc, .6 + pulse * .4); x.lineWidth = 2.5; x.beginPath(); x.ellipse(v.x, v.y, 46 * CB.scale * (u.sz || 1), 12 * CB.scale, 0, 0, 7); x.stroke(); if (CB.hoverU === u) glow(x, v.x, v.y - 80 * CB.scale, 110 * CB.scale, pc, .25); }
+    if (isTg) { const pc = u.side === "e" ? "#c8342a" : "#d8c08a"; const pulse = .5 + Math.sin(t * 6) * .3; x.strokeStyle = rgba(pc, .6 + pulse * .4); x.lineWidth = 2.5; x.beginPath(); x.ellipse(v.x, v.y, 46 * CB.scale * (u.sz || 1), 12 * CB.scale, 0, 0, 7); x.stroke(); if (CB.hoverU === u) glow(x, v.x, v.y - 80 * CB.scale, 110 * CB.scale, pc, .25); }
     // sprite
     let pose = v.pose || "idle"; if (u.side === "h" && u.agony && pose === "idle") pose = "agony";
     const sp = unitSprite(u, pose);
@@ -10571,7 +10620,7 @@ ACT.petRelease = id => { confirmBox(`Rendre sa liberté à <b>${petName(id)}</b>
 // héros visibles au Bastion (œil sur la fiche de la Compagnie), dix au plus pour garder la place lisible
 const HUB_SHOW_MAX = 10;
 ACT.hubShow = id => { S.hubShow = S.hubShow && S.hubShow.length ? S.hubShow.filter(x => heroById(x)) : S.heroes.slice(0, 6).map(h => h.id); const i = S.hubShow.indexOf(id); if (i >= 0) S.hubShow.splice(i, 1); else { if (S.hubShow.length >= HUB_SHOW_MAX) return toast(`Au plus ${HUB_SHOW_MAX} héros se promènent au Bastion.`, "bad"); S.hubShow.push(id); } if (!S.hubShow.length) S.hubShow = ["-"]; save(); refresh(); };
-function hubShowBtn(h) { const on = S.hubShow && S.hubShow.length ? S.hubShow.includes(h.id) : S.heroes.indexOf(h) < 6; return `<button class="btn sm ${on ? "gold" : "ghost"}" data-a="hubShow" data-v="${h.id}" title="${on ? "Se promène au Bastion" : "Invisible au Bastion"}">${ico("eye", on ? "#e8c878" : "#7a6a5a", 13)}</button>`; }
+function hubShowBtn(h) { const on = S.hubShow && S.hubShow.length ? S.hubShow.includes(h.id) : S.heroes.indexOf(h) < 6; return `<button class="btn sm ${on ? "gold" : "ghost"}" data-a="hubShow" data-v="${h.id}" title="${on ? "Se promène au Bastion" : "Invisible au Bastion"}">${ico("eye", on ? "#e8c878" : "#7a6a5a", 13)}<span class="tiny">${on ? "Au Bastion" : "Caché"}</span></button>`; }
 // Bastion : bandeau « expédition en pause »
 function pausedRunHTML() { const r = S.run; if (!r) return ""; const R = regionById(r.region); return `<div class="panel" style="position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:5;padding:8px 12px;display:flex;gap:10px;align-items:center;border-color:#e8c87877"><span class="small">${ico("hourglass", "#e8c878", 15)} Expédition en pause : <b>${esc(R ? R.n : "")}</b>${r.region === "abime" ? ` · profondeur ${r.floor}` : ""}</span><button class="btn sm main" data-a="runResume">Reprendre</button></div>`; }
 // ── Légendes, version étendue : une par classe et par voie d'évolution, ordre d'apparition aléatoire, Mythes cachés ──
@@ -11446,8 +11495,9 @@ ACT.closeModal = () => navClose();
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
 { const g0 = go; go = function () { MNAV.stack = []; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.275";
+const GAME_VERSION = "0.276";
 const CHANGELOG = [
+  { v: "0.276", d: "12 déc. 2026", add: ["Options en rubriques (Son, Jeu et difficulté, Confort, Panneaux du combat) avec réglage du volume des effets et de la musique.", "Sceau de cire au recrutement, à la forge et au départ en expédition ; transition « lanterne » entre les écrans ; froissement de parchemin sur les onglets.", "Combat sur téléphone : Potion et Passer restent à portée du pouce, hors du menu « Plus »."], fix: ["Palette plus sombre : anneaux de cible couleur parchemin (plus de vert fluo), faiblesses ennemies sans émoji rose, interrupteurs en loquets de fer et sceau de cire.", "Téléphone : onglets et filtres sur une seule rangée qui défile ; plaque « Récompenses du jour » sous la barre du haut, sans couvrir les bâtiments ; ressources masquées dans les Archives et les Options.", "Taverne : bouton « Recruter · prix » explicite, cartes alignées ; Compagnie : barre d'XP libellée, bouton « Au Bastion » lisible.", "Cinématiques : « Passer » en bas à droite, bandeaux fondus ; commandes du combat plus lisibles ; écran-titre : « Installer le jeu », icône de dague."] },
   { v: "0.275", d: "12 déc. 2026", add: ["Fiche du héros : ligne « Rendement décroissant » qui montre les bonus passifs cumulés et ce qu'il en reste vraiment.", "Combat sur grand écran : les compétences d'abord, puis un filet et les actions secondaires (potion, déplacement, retarder…) en plus discret."], fix: ["Fin de partie : au-delà de +160 % de bonus passifs (prestige, renaissance, ascension, constellations, collections…), chaque bonus ne compte plus que pour un quart — les cycles avancés restaient trop faciles.", "Mises à jour : une illustration modifiée ne force plus à retélécharger toutes les autres (≈ 50 Mo).", "Partie neuve : le bandeau d'accueil annonce « Récompenses du jour » au lieu de « Pendant votre absence », sur une plaque lisible, et s'efface sous les fenêtres.", "Premiers pas : le guide de chaque bâtiment ne présente plus que l'essentiel (la fiche complète reste dans les Archives).", "Sauvegardes abîmées : un montant devenu vide (or, éclats…) est réparé au chargement."] },
   { v: "0.274", d: "7 déc. 2026", add: [], fix: ["Chargement : l'interface, le Bastion et l'écran-titre arrivent en premier, le reste des illustrations suit en arrière-plan."] },
   { v: "0.273", d: "7 déc. 2026", add: [], fix: ["Héros en combat : toutes les têtes à la même hauteur (haut de la tête mesuré sur chaque illustration), armes levées sans débordement.", "Duo Rempart du templier : le bouclier ne grossit plus à chaque tour (il pouvait atteindre des millions)."] },
@@ -13699,6 +13749,83 @@ function wheelGo() {
   requestAnimationFrame(step);
 }
 ACT.wheel = () => wheelOpen();
+/* Revue d'interface « dark fantasy » (12 déc. 2026, second avis de Gemini via Antigravity) :
+   écran courant sur <body data-scr>, faiblesses sans émoji, potion et passer hors du menu « Plus » sur téléphone,
+   options en rubriques + volumes, sceau de cire, transition « lanterne », froissement de parchemin sur les onglets.
+   Les styles correspondants sont à la fin de head.html (bloc « revue Gemini »). */
+
+// faiblesses des ennemis : glyphes typographiques (les émoji 🩸 s'affichaient en rose vif)
+if (typeof AFF_ICO !== "undefined") Object.assign(AFF_ICO, { feu: "✦", sacre: "✝", "sacré": "✝", poison: "☠︎", saign: "♦", bleed: "♦", froid: "✧", ombre: "☾︎", foudre: "ϟ" });
+
+// vitesses : le libellé dit aussi le multiplicateur
+if (typeof GAME_SPEEDS !== "undefined") for (const g of GAME_SPEEDS) if (g[2] && g[2].speed && !/×/.test(g[1])) g[1] += " ×" + g[2].speed;
+
+// ── écran courant sur <body> (styles propres à un écran) + transition « lanterne » entre deux écrans ──
+const FX_OK = () => !(S && S.opts && (S.opts.calm || S.opts.quick || S.opts.fast));
+function lanternFx() {
+  if (typeof document === "undefined" || !FX_OK()) return;
+  const d = document.createElement("div"); d.className = "lanternfx"; document.body.appendChild(d); setTimeout(() => d.remove(), 450);
+}
+{ const g0 = go; go = function (name) { const prev = UI.screen; const r = g0.apply(this, arguments);
+    try { document.body.dataset.scr = UI.screen || name; if (UI.screen !== "bastion") document.querySelectorAll(".calmret").forEach(d => d.remove()); // la plaque d'accueil ne suit pas le joueur hors du Bastion
+       if (prev && prev !== UI.screen && UI.screen !== "combat" && prev !== "title") lanternFx(); } catch (e) { } return r; }; }
+
+// ── sceau de cire : recrutement, forge, départ en expédition ──
+function waxSeal(txt) {
+  if (typeof document === "undefined" || (S && S.opts && S.opts.calm)) return;
+  const d = document.createElement("div"); d.className = "waxseal"; d.innerHTML = `<i>${ico("seal", "#f0c8a0", 46)}</i>${txt ? `<b>${txt}</b>` : ""}`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1100);
+}
+{ const r0 = ACT.recruit; ACT.recruit = function () { const n = S.heroes.length; const r = r0.apply(this, arguments); if (S.heroes.length > n) waxSeal("Recruté"); return r; }; }
+{ const c0 = ACT.craft; ACT.craft = function () { const g = S.gold, n = (S.inv || []).length; const r = c0.apply(this, arguments); if (S.gold < g || (S.inv || []).length > n) waxSeal("Forgé"); return r; }; }
+{ const l0 = ACT.launch; ACT.launch = function () { const had = !!S.run; const r = l0.apply(this, arguments); if (!had && S.run) waxSeal(); return r; }; }
+
+// ── froissement de parchemin (bruit filtré, synthétisé) sur les onglets et filtres ──
+function paperSfx() {
+  try { if (!sfxOn() || !SND.ctx || !SND.noise) return; const c = SND.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = SND.noise; f.type = "bandpass"; f.frequency.value = 2600 + Math.random() * 1400; f.Q.value = .9;
+    const t = c.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + .09);
+    s.connect(f); f.connect(g); g.connect(SND.sfx); s.start(t, Math.random() * .5, .1); } catch (e) { }
+}
+if (typeof document !== "undefined") document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".chips > .btn, .tabs > .btn, [data-hp]"); if (b) paperSfx(); }, true);
+
+// ── combat sur téléphone : potion et « passer » restent sous la main (hors du menu « Plus ») ──
+{ const cb1 = cbBar; cbBar = function () { const r = cb1.apply(this, arguments);
+    try { const box = $("#cb-skills"); if (box) { for (const b of box.querySelectorAll('[data-a="cbPotion"], [data-a="cbPass"]')) { b.classList.remove("skx"); b.classList.add("skq"); }
+      const bar = $("#cbar"); if (bar) { CB.barH = bar.offsetHeight + 6; cbLayout(); } } } catch (e) { } return r; }; }
+
+// ── volumes (effets / musique) ──
+function volSfx() { return S && S.opts && S.opts.volSfx != null ? S.opts.volSfx / 100 : 1; }
+function volMus() { return S && S.opts && S.opts.volMus != null ? S.opts.volMus / 100 : 1; }
+function volApply() { try { if (!SND.ctx) return; SND.sfx.gain.setTargetAtTime(.55 * volSfx(), SND.ctx.currentTime, .05); if (S && S.opts.music) SND.music.gain.setTargetAtTime(.9 * volMus(), SND.ctx.currentTime, .1); } catch (e) { } }
+{ const mp = musicPlay; musicPlay = function () { const r = mp.apply(this, arguments); volApply(); return r; }; }
+{ const mm = musicMute; musicMute = function (on) { const r = mm.apply(this, arguments); if (on) volApply(); return r; }; }
+{ const ai = audioInit; audioInit = function () { const r = ai.apply(this, arguments); volApply(); return r; }; }
+
+// ── Options en rubriques ──
+const OPT_SECT = [
+  ["audio", "Son", ["sound", "music"]],
+  ["jeu", "Jeu et difficulté", ["optSpeed", "optGameSpeed", "optDiff", "goHardcore", "quick", "fast", "smartUlt", "skMini"]],
+  ["confort", "Confort et accessibilité", []],
+  ["hud", "Panneaux du combat", ["hudOpt"]],
+];
+function optKey(el) { const i = el.querySelector("[data-opt]"); if (i) return i.dataset.opt; const a = el.querySelector("[data-a]"); return a ? a.dataset.a : ""; }
+function optionsSections() {
+  const col = document.querySelector("#view .panel .col"); if (!col || col.dataset.sect) return; col.dataset.sect = 1;
+  const kids = [...col.children], cut = kids.findIndex(k => k.classList.contains("sep")), body = cut < 0 ? kids : kids.slice(0, cut);
+  const groups = { audio: [], jeu: [], confort: [], hud: [] };
+  for (const k of body) {
+    if (/panneaux affichés/i.test(k.textContent) && !k.querySelector("input")) { k.remove(); continue; } // remplacé par la rubrique
+    const key = optKey(k), sec = OPT_SECT.find(s => s[2].includes(key));
+    groups[sec ? sec[0] : "confort"].push(k);
+  }
+  const anchor = cut < 0 ? null : kids[cut];
+  for (const [id, n] of OPT_SECT) { if (!groups[id].length) continue; const h = document.createElement("div"); h.className = "optsect"; h.textContent = n; col.insertBefore(h, anchor);
+    for (const k of groups[id]) col.insertBefore(k, anchor);
+    if (id === "audio") { const v = document.createElement("div"); v.className = "col optvol"; v.innerHTML = [["volSfx", "Volume des effets"], ["volMus", "Volume de la musique"]].map(([k, l]) => `<label class="row sp"><span class="small">${l}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${S.opts[k] != null ? S.opts[k] : 100}"></label>`).join(""); col.insertBefore(v, anchor); } }
+  col.querySelectorAll("[data-vol]").forEach(i => i.oninput = () => { S.opts[i.dataset.vol] = +i.value; volApply(); if (i.dataset.vol === "volSfx") try { sfx("click"); } catch (e) { } save(); });
+}
+{ const om = SCREENS.options.mount; SCREENS.options.mount = function () { const r = om && om.apply(this, arguments); try { optionsSections(); } catch (e) { } return r; }; }
 /* PlayDrop : actif seulement dans la version publiée sur PlayDrop (window.CC_PD, posé par pd/mkpd.sh, qui charge aussi le SDK).
    – sauvegarde en ligne : la partie suit le joueur d'un appareil à l'autre (sdk.me.appData, code compressé CC1) ;
    – classements : profondeur de l'Abîme, niveau d'aventure, chapitres vaincus ;

@@ -703,3 +703,52 @@ body.immersion .maphud>.row:not(:first-child){display:none!important}
 <style>/* 11 déc. : barre de combat sur grand écran — les compétences d'abord, puis un filet de bronze et les actions secondaires (potion, déplacement, retarder, passer…) en plus discret */
 @media (min-width:701px) and (min-height:561px){#cbar .sk:not(.sec)+.sk.sec{margin-left:20px;position:relative}#cbar .sk:not(.sec)+.sk.sec::before{content:"";position:absolute;left:-12px;top:8%;bottom:8%;width:1px;background:linear-gradient(#0000,#8a6a3a 30%,#8a6a3a 70%,#0000)}#cbar .sk.sec{width:56px;min-height:46px;font-size:8px;border-color:#3a2c1c;background-color:#0e0a08}#cbar .sk.sec span{color:#b8a888}}</style>
 <style>body:has(#modal:not([hidden])) .calmret{opacity:0;pointer-events:none}</style>
+<style>/* ── revue Gemini (12 déc. 2026) : fer forgé, bronze terni, parchemin, cire et sang séché ── */
+:root{--fer:#120f0e;--fer2:#261f1c;--fer3:#3d312a;--bronze:#8c6d46;--bronze2:#c4a472;--parch:#d8c7ab;--parch2:#9b8b75;--cire:#7a1f1f;--sang:#9c2828}
+/* boutons : on sent le poids du métal au toucher */
+.btn:active:not(:disabled){transform:translateY(1px) scale(.985);box-shadow:inset 0 2px 6px #000d}
+/* interrupteurs → loquets de fer, sceau de cire quand l'option est active */
+input[type=checkbox]{border-radius:3px;width:46px;height:24px;background:linear-gradient(#1c1613,#0d0a09);border:1px solid #5a4630;box-shadow:inset 0 1px 4px #000d}
+input[type=checkbox]::after{border-radius:2px;width:14px;height:18px;top:2px;left:3px;background:linear-gradient(#9a8a74,#5e4f3e);box-shadow:0 1px 2px #000c,inset 0 1px 0 #ffffff30}
+input[type=checkbox]:checked{background:linear-gradient(#3a1010,#1e0808);border-color:var(--bronze)}
+input[type=checkbox]:checked::after{transform:translateX(23px);width:18px;height:18px;top:2px;left:2px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#e0604a,#9a1e16 55%,#5c0d09);box-shadow:0 0 0 1px #3a0806,0 1px 3px #000c}
+input[type=range]{accent-color:#a8783a;width:min(200px,45vw)}
+/* options en rubriques */
+.optsect{font-family:var(--f-head);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze2);margin:14px 0 2px;padding-bottom:4px;border-bottom:1px solid #4a3826}
+.optsect:first-child{margin-top:0}
+/* barre du haut : compteurs dans des pastilles cerclées de bronze ; écrans de consultation allégés sur téléphone */
+#hud .res{background:rgba(12,9,8,.88);border:1px solid #4a3928}
+@media (max-width:700px){body[data-scr=codex] #hud .res,body[data-scr=options] #hud .res{display:none}}
+/* plaque « Récompenses du jour » : sous la barre du haut, plus sur les noms des bâtiments */
+@media (max-width:700px) and (orientation:portrait){.calmret{bottom:auto;top:calc(env(safe-area-inset-top) + 60px)}}
+/* onglets et filtres sur téléphone : une seule rangée qui défile, boutons compacts */
+@media (max-width:700px){body:not(.ukoff) .chips:not(:has(>.btn:nth-child(9))){flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;row-gap:0}
+ body:not(.ukoff) .chips>.btn{min-height:36px;font-size:12px;padding-top:4px;padding-bottom:4px}}
+/* cartes alignées (Taverne, compagnie) : nom à hauteur fixe, boutons au pied */
+.reccard{display:flex;flex-direction:column}.reccard h3{min-height:2.5em;display:flex;align-items:center;justify-content:center;line-height:1.15}.reccard>.row:last-child{margin-top:auto}
+#view .grid>.card[data-go=hero] h3{min-height:1.25em;line-height:1.15}
+/* cinématique : bandeaux fondus, « Passer » à portée du pouce dans le bandeau du bas */
+.cinebar.t{background:linear-gradient(#000 55%,#0000)}.cinebar.b{background:linear-gradient(#0000,#000 45%)}
+.cineskip{top:auto;bottom:calc(env(safe-area-inset-bottom) + max(8px,4.5vh - 22px));right:14px;min-height:44px}
+/* combat : commandes du coin haut droit sur une plaque claire (icônes peintes sombres) */
+#cb-tr .btn{min-width:44px;min-height:40px;background:radial-gradient(circle at 50% 45%,#5a4630 0,#2a1f16 62%,#140e0a 100%);border-color:#8a6a3a}
+#cb-tr .btn span{color:var(--parch)}
+/* combat sur téléphone : potion et passer en petits boutons à côté des compétences */
+@media (orientation:portrait) and (max-width:700px){#cbar .sk.skq{display:flex;width:46px!important;min-width:46px;font-size:7.5px;padding:2px 1px}#cbar .sk.skq .ic,#cbar .sk.skq img{width:18px;height:18px}
+ #cbar .skills:has(.skq) .sk:not(.skq):not(.skx){width:calc((100vw - 150px)/5)}}
+/* sceau de cire (recrutement, forge, départ) */
+.waxseal{position:fixed;left:50%;top:42%;z-index:120;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-50%);animation:waxin .32s cubic-bezier(.2,1.6,.4,1) both,waxout .5s ease .6s forwards}
+.waxseal i{display:flex;width:78px;height:78px;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 38% 32%,#c8483a,#8a1a14 55%,#4a0806 100%);box-shadow:0 0 0 3px #5a0e0a,0 8px 22px #000c,inset 0 -4px 10px #0007,inset 0 3px 6px #ffffff22}
+.waxseal b{font-family:var(--f-head);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#f0d8b0;text-shadow:0 2px 4px #000}
+@keyframes waxin{from{opacity:0;transform:translate(-50%,-50%) scale(1.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes waxout{to{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
+/* transition « lanterne » entre deux écrans */
+.lanternfx{position:fixed;inset:0;z-index:85;pointer-events:none;background:radial-gradient(circle at 50% 50%,#0000 0,#000a 45%,#000 80%);animation:lantern .42s ease-out forwards}
+@keyframes lantern{0%{opacity:.95}100%{opacity:0}}
+/* écran-titre : pied de page posé sur un voile, sans mot orphelin */
+.tl-art~* .tiny.dim,#view .tiny.dim{text-wrap:balance}
+</style>
+<style>/* revue Gemini (suite) : bouton « Au Bastion » discret sur les cartes de héros ; bascule Royaume/Envers plus facile à toucher */
+#view .card [data-a=hubShow]{min-height:30px!important;padding:2px 10px!important;font-size:11px;border-image:none!important;border:1px solid #4a3826;border-radius:3px;background:#0e0a08cc}
+#view .card [data-a=hubShow] .tiny{font-size:10.5px;letter-spacing:.04em;text-transform:none}
+</style>

@@ -25,9 +25,9 @@ SCREENS.title = {
       ${has ? (() => { const d = load(); const ch = REGIONS.filter(r => d.prog && d.prog[r.id] && d.prog[r.id].clears).length, top = (d.heroes || []).slice().sort((a, b) => b.lvl - a.lvl)[0];
         return `<div class="panel" style="padding:8px 14px;margin-bottom:8px;max-width:340px;text-align:left"><div class="small"><b class="gold">${(() => { const n = REGIONS.filter(r => r.id !== "abime").length; return ch >= n ? "Histoire terminée" : "Chapitre " + roman(Math.min(n, ch + 1)); })()}</b> · ${(d.heroes || []).length} héros${top ? ` · ${esc(top.name.split(" ")[0])} niv ${top.lvl}` : ""}</div><div class="tiny dim">${d.run ? "Une expédition est en cours." : "Le Bastion vous attend."}</div></div>`; })() : ""}
       ${has ? `<button class="btn main glow" data-a="continue">${ico("castle")}Continuer</button>` : ""}
-      <button class="btn ${has ? "" : "main glow"}" data-a="newgame">${ico("plus")}Nouvelle partie</button>
-      ${typeof PD !== "undefined" && PD.on ? `<button class="btn ghost" data-a="pdBoards">${ico("trophy")}Classements</button>` : PWA.standalone ? "" : `<button class="btn ghost" data-a="install">${ico("install")}Installer l'appli</button>`}
-      <p class="tiny dim" style="margin-top:10px">${typeof PD !== "undefined" && PD.on ? "Partie sauvegardée en ligne sur PlayDrop" : "Jeu sauvegardé sur cet appareil · fonctionne hors connexion une fois installé"}</p>
+      <button class="btn ${has ? "" : "main glow"}" data-a="newgame">${ico("dagger")}Nouvelle partie</button>
+      ${typeof PD !== "undefined" && PD.on ? `<button class="btn ghost" data-a="pdBoards">${ico("trophy")}Classements</button>` : PWA.standalone ? "" : `<button class="btn ghost" data-a="install">${ico("seal")}Installer le jeu</button>`}
+      <p class="tiny dim" style="margin-top:10px">${typeof PD !== "undefined" && PD.on ? "Partie sauvegardée en ligne sur PlayDrop" : "Sauvegarde sur cet appareil · jouable hors ligne"}</p>
     </div></div>`;
   },
   mount: () => { audioInit(); },

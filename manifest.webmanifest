@@ -1,6 +1,6 @@
 {
-  "name": "Le Royaume des Cendres",
-  "short_name": "Royaume des Cendres",
+  "name": "Cinderealm",
+  "short_name": "Cinderealm",
   "description": "RPG tactique dark fantasy : menez vos héros dans l'ombre et brisez la Couronne.",
   "lang": "fr", "id": "./", "start_url": "./", "scope": "./",
   "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "orientation": "any",

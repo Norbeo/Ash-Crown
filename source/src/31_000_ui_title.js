@@ -20,7 +20,7 @@ SCREENS.title = {
   html: () => {
     const has = !!load();
     return `<div class="titlebox"><div class="tl-art"></div><div class="bootembers">${"<i></i>".repeat(14)}</div><div class="tl-a">
-      <div class="bootkick">Une épopée dark fantasy</div><div class="logo"><span class="lg-s">Le Royaume</span><br>des Cendres<small>LE DERNIER BASTION</small></div>
+      <div class="bootkick">Une épopée dark fantasy</div><div class="logo">Cinderealm<small>LE DERNIER BASTION</small></div>
       <p class="lore" style="max-width:460px;margin:6px 0 14px">Un royaume maudit. Une couronne brisée. Des héros perdus, et vous pour les mener dans l'ombre.</p></div><div class="tl-b">
       ${has ? (() => { const d = load(); const ch = REGIONS.filter(r => d.prog && d.prog[r.id] && d.prog[r.id].clears).length, top = (d.heroes || []).slice().sort((a, b) => b.lvl - a.lvl)[0];
         return `<div class="panel" style="padding:8px 14px;margin-bottom:8px;max-width:340px;text-align:left"><div class="small"><b class="gold">${(() => { const n = REGIONS.filter(r => r.id !== "abime").length; return ch >= n ? "Histoire terminée" : "Chapitre " + roman(Math.min(n, ch + 1)); })()}</b> · ${(d.heroes || []).length} héros${top ? ` · ${esc(top.name.split(" ")[0])} niv ${top.lvl}` : ""}</div><div class="tiny dim">${d.run ? "Une expédition est en cours." : "Le Bastion vous attend."}</div></div>`; })() : ""}

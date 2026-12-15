@@ -7,7 +7,7 @@ Méthode : upload-asset-from-url (https://norbeo.github.io/Ash-Crown/assets/<nom
 /tmp/claude-0/canva/raw/<nom>.png → `python3 cut.py <nom>` (ISNet, /tmp/claude-0/models/isnet.onnx) → redimensionner
 (hauteur 430) → source/assets/<nom>.webp → build.sh (planches mx_/px_) → publier.
 Références déjà importées : troll MAHcDElZhQM, tisseuse MAHcDO7tZw4, anguille MAHcDHWT5Nc, loup_gibet MAHcDI51i08, mante MAHcDJlpEa0, chimere MAHcDOpALxk.
-Par réveil (25 min) : 2 créatures. Fond gris moyen uni dans le prompt (détourage ISNet plus net que sur noir) ; page 1920×1080 dans DAHcKJo9J4U (« Export Royaume des Cendres 3 » depuis le 28 nov. ; DAHa2RggGxc plein à 101 pages) avec 2 images 960×960 côte à côte, export png 3840, découpe moitiés, `python3 cut.py <nom>` (LUM=1 si fond noir), hauteur = hauteur d'origine (min 330), ancienne image gardée dans /tmp/claude-0/capefill/recut_bak/.
+Par réveil (25 min) : 2 créatures. Fond gris moyen uni dans le prompt (détourage ISNet plus net que sur noir) ; page 1920×1080 dans DAHcKJo9J4U (document d'export n° 3 depuis le 28 nov. ; DAHa2RggGxc plein à 101 pages) avec 2 images 960×960 côte à côte, export png 3840, découpe moitiés, `python3 cut.py <nom>` (LUM=1 si fond noir), hauteur = hauteur d'origine (min 330), ancienne image gardée dans /tmp/claude-0/capefill/recut_bak/.
 Note : les compagnons et créatures du bestiaire sont dans les planches px_/mx_ (refaites par build.sh).
 
 - [x] pet_araignee_evo

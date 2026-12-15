@@ -1,8 +1,8 @@
-# Reprendre « Le Royaume des Cendres » dans une nouvelle conversation
+# Reprendre « Cinderealm » dans une nouvelle conversation
 
 ## 1. Message à coller au début de la conversation
 
-> Je travaille sur mon jeu **Le Royaume des Cendres** (dépôt GitHub `Norbeo/Ash-Crown`, jeu publié sur https://norbeo.github.io/Ash-Crown/ et sur l'artefact Claude 3TpnX8Uvf8GysDsHdz82PU).
+> Je travaille sur mon jeu **Cinderealm** (dépôt GitHub `Norbeo/Ash-Crown`, jeu publié sur https://norbeo.github.io/Ash-Crown/ et sur l'artefact Claude 3TpnX8Uvf8GysDsHdz82PU).
 > Attache le dépôt, clone-le dans `/home/claude/ash-crown`, puis lis **en entier** `CLAUDE.md` (surtout les sections « Reprise ») et `source/REPRISE.md` avant de toucher à quoi que ce soit. Réponds toujours en français.
 > Ce que je veux modifier : …
 

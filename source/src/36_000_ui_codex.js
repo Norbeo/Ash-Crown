@@ -57,7 +57,7 @@ SCREENS.options = {
     <div class="sep"></div>
     <div class="row">${PWA.standalone ? `<span class="tag good">Appli installée</span>` : `<button class="btn" data-a="install">${ico("install")}Installer sur l'appareil</button>`}<button class="btn ghost" data-a="exportSave">${ico("scroll")}Exporter la sauvegarde</button><button class="btn ghost" data-a="importSave">Importer</button><button class="btn ghost" data-a="bugReport">${ico("info")}Signaler un bogue</button></div>
     <div class="sep"></div><button class="btn ghost" data-a="toTitle">Écran-titre</button><button class="btn ghost" style="color:var(--bad)" data-a="wipeSave">Effacer la partie</button>
-  </div></div><p class="tiny dim" style="text-align:center;margin-top:10px">Le Royaume des Cendres · RPG tactique dark fantasy · sauvegarde locale automatique</p></div>`,
+  </div></div><p class="tiny dim" style="text-align:center;margin-top:10px">Cinderealm · RPG tactique dark fantasy · sauvegarde locale automatique</p></div>`,
   mount: () => document.querySelectorAll("[data-opt]").forEach(i => i.onchange = () => { S.opts[i.dataset.opt] = i.checked ? 1 : 0; if (i.dataset.opt === "hintsOn") S.opts.noHints = i.checked ? 0 : 1; if (i.dataset.opt === "sound") ambVolume(); if (i.dataset.opt === "music") musicMute(i.checked); save(); }),
 };
 ACT.optSpeed = v => { S.opts.speed = +v; save(); refresh(); };
@@ -86,7 +86,7 @@ ACT.exportSave = async () => {
     <div class="row" style="justify-content:flex-end;gap:6px;margin-top:8px">${navigator.share ? `<button class="btn" id="expsh">Partager</button>` : ""}<button class="btn main" id="expcp">Copier</button></div>
     <p class="tiny dim">Le jeu n'a pas de serveur : rien n'est envoyé nulle part, le code reste chez vous.</p>`, { mount: m => {
       m.querySelector("#expcp").onclick = () => { const t = m.querySelector("#expc"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => toast("Code copié.", "good")).catch(() => { try { document.execCommand("copy"); toast("Code copié.", "good"); } catch (e) { toast("Sélectionnez le texte et copiez-le.", ""); } }); };
-      const sh = m.querySelector("#expsh"); if (sh) sh.onclick = () => navigator.share({ title: "Le Royaume des Cendres — sauvegarde", text: code }).catch(() => { });
+      const sh = m.querySelector("#expsh"); if (sh) sh.onclick = () => navigator.share({ title: "Cinderealm — sauvegarde", text: code }).catch(() => { });
     } });
 };
 ACT.importSave = () => { modal(`<h2>Importer</h2><p class="small">Collez le code de sauvegarde (commençant par CC1:, ou l'ancien format).</p><textarea id="imp" style="width:100%;height:120px;background:#000;color:#c8b8a0;border:1px solid #3a2a22"></textarea><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn main" id="impgo">Charger</button></div>`, { mount: m => m.querySelector("#impgo").onclick = async () => { try { const s = await unpackSave(m.querySelector("#imp").value.trim()); S = migrate(s); save(); closeModal(); go("bastion"); toast("Sauvegarde chargée.", "good"); } catch (e) { toast("Code invalide.", "bad"); } } }); };

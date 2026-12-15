@@ -2,7 +2,7 @@ import json, sys
 V = sys.argv[1] if len(sys.argv) > 1 else "1.0.0"
 desc = """Un royaume maudit, une couronne brisée, et vous pour mener une poignée de héros dans l'ombre.
 
-**Couronne de Cendres** est un RPG tactique dark fantasy au tour par tour : quatre héros sur leurs rangs contre des horreurs peintes à la main.
+**Cinderealm** est un RPG tactique dark fantasy au tour par tour : quatre héros sur leurs rangs contre des horreurs peintes à la main.
 
 - **15 classes** et leurs évolutions, armures visibles sur 10 paliers, talents, ascension
 - **20 chapitres** d'histoire, des centaines de monstres, élites et gardiens à phases
@@ -12,7 +12,7 @@ desc = """Un royaume maudit, une couronne brisée, et vous pour mener une poign�
 
 Partie sauvegardée en ligne : reprenez-la sur votre téléphone ou votre ordinateur."""
 app = {
-  "name": "couronne-de-cendres", "displayName": "Couronne de Cendres",
+  "name": "couronne-de-cendres", "displayName": "Cinderealm",
   "subtitle": "RPG tactique dark fantasy au tour par tour",
   "description": desc,
   "controls": "Touchez ou cliquez une compétence, puis sa cible. Clavier : 1–6 compétences, Espace pour passer.",

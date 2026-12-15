@@ -1,4 +1,4 @@
-# Couronne de Cendres (Ash Crown)
+# Cinderealm
 
 RPG tactique dark fantasy médiéval, jouable dans le navigateur et installable sur téléphone (PWA).
 

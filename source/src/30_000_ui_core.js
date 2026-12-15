@@ -58,7 +58,7 @@ function renderHud() {
   if (!S || Sx.noHud) { hd.innerHTML = ""; hd.style.display = "none"; return; }
   hd.style.display = "";
   const RES_TIP = { coin: "or", shard: "eclat" }, r = (ic, v, c, t) => `<span class="res" data-tip="${RES_TIP[ic] || ""}">${ico(ic, c)}${fmt(v)}</span>`;
-  hd.innerHTML = `<span class="title">${Sx.title ? (typeof Sx.title === "function" ? Sx.title() : Sx.title) : "Le Royaume des Cendres"}</span>` +
+  hd.innerHTML = `<span class="title">${Sx.title ? (typeof Sx.title === "function" ? Sx.title() : Sx.title) : "Cinderealm"}</span>` +
     r("coin", S.gold, "#e8c060", "Or") + r("shard", S.shards, "#c090ff", "Éclats de couronne") +
     `<span class="res"><span data-tip="ferraille">${ico("iron", "#a8a8a8")}${S.mats.fer}</span><span class="dim">·</span><span data-tip="essence">${ico("essence", "#7ad0ff")}${S.mats.essence}</span>${S.mats.cendre ? `<span class="dim">·</span><span data-tip="cendre">${ico("ember", "#ff8a3a")}${S.mats.cendre}</span>` : ""}</span>`;
 }

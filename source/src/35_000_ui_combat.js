@@ -248,6 +248,7 @@ async function playEvents(ev) {
       case "act": {
         cur = e; const u = U(e.u); if (!u) break; const v = V(e.u); srcCol = skillColor(u, e.sk);
         if (e.anim === "idle" || e.anim === "move") { popText(e.u, e.sk, "#c8b8a0"); break; }
+        if (typeof animActFx === "function") animActFx(u, v, e);
         if (e.ult) { sfx("ult"); if (v && !S.opts.quick && !S.opts.calm) CB.cam = { x: v.x, y: v.y - 110 * CB.scale, z: .16, dur: 1.6, t: 1.6 }; await showBanner(e.sk, u.name, srcCol, 1000); CB.flash = .6; }
         const tgt = e.tgt ? V(e.tgt) : null;
         if (e.anim === "melee" || e.anim === "leap") {
@@ -397,7 +398,7 @@ function drawCombat(x, t, dt) {
     v.off = (v.off || 0) * Math.pow(.0005, dt); v.offy = (v.offy || 0) * Math.pow(.0005, dt); v.kick = (v.kick || 0) * Math.pow(.002, dt);
     if (v.pt > 0) { v.pt -= dt * (CB.speed || 1); if (v.pt <= 0) v.pose = "idle"; }
     v.flash = Math.max(0, (v.flash || 0) - dt * 4);
-    if (v.dying) v.a = Math.max(0, v.a - dt * 1.4);
+    if (v.dying) v.a = Math.max(0, v.a - dt * 1.0);
     const px = v.x + v.off + v.kick, py = v.y + (v.offy || 0) + (v.dying ? (1 - v.a) * 20 : 0);
     // ombre au sol
     x.fillStyle = "rgba(0,0,0,.45)"; x.beginPath(); x.ellipse(v.x, v.y, 38 * CB.scale * (u.sz || 1) * 1.1, 8 * CB.scale, 0, 0, 7); x.fill();
@@ -411,16 +412,10 @@ function drawCombat(x, t, dt) {
     if (pose === "idle" || v.top == null) { const bb = spriteBox(sp); if (bb) v.top = py - (sp.ay - bb.y) / (sp.hd || 1); } // haut réel de l'illustration (intentions, cible)
     if (CB.port && u.side === "e" && pose === "idle" && v.top != null && !v.dying) { const lim = hudFloor(v.x, 30 * CB.scale) + 8; if (v.top < lim && (v.fit || 1) > .72 && py - v.top > 20) { v.fit = Math.max(.72, (v.fit || 1) * Math.max(.6, (py - lim) / (py - v.top))); v.cache = {}; v.top = null; } }
     x.save(); x.globalAlpha = v.a;
-    const br = pose === "idle" ? 1 + Math.sin(t * 2.2 + (u.uid.length * 1.7)) * .012 : 1;
     x.translate(px, py); if (u.side === "e") x.scale(-1, 1); if (sp.hd && sp.hd !== 1) x.scale(1 / sp.hd, 1 / sp.hd);
     if (u.side === "e" && (MONSTERS[u.key].art === "spectre" || MONSTERS[u.key].art === "follet" || MONSTERS[u.key].art === "oeil" || MONSTERS[u.key].art === "liche" || MONSTERS[u.key].art === "mere_noyes")) x.translate(0, Math.sin(t * 2 + px) * 4);
-    // attaque : élan étiré + traînée de l'image ; coup reçu : silhouette blanche ; agonie : souffle lent
-    const k = v.pt > 0 ? Math.min(1, v.pt * 3) : 0;
-    if (pose === "strike" && k > 0) { x.save(); for (const [d, a] of [[-34, .16], [-18, .28]]) { x.globalAlpha = v.a * a * k; x.drawImage(sp, -sp.ax + d * CB.scale * (sp.hd || 1), -sp.ay); } x.restore(); x.scale(1 + .07 * k, 1 - .03 * k); }
-    if (pose === "agony") x.scale(1 + Math.sin(t * 1.6) * .008, 1 - Math.sin(t * 1.6) * .012);
-    x.scale(1, br);
-    x.drawImage(sp, -sp.ax, -sp.ay);
-    if (v.flash > 0) { x.globalAlpha = Math.min(1, v.flash) * .85 * v.a; x.drawImage(whiteOf(sp), -sp.ax, -sp.ay); }
+    if (v.pose !== v._lp) { v._lp = v.pose; v.ptMax = v.pt; }
+    drawUnitBody(x, u, v, sp, pose, t); // respiration, élan, recul, dissolution en cendres (35_010_anim_ui.js)
     x.restore();
     if (u.side === "h" && u.agony && !u.fallen) { x.save(); x.globalCompositeOperation = "lighter"; glow(x, v.x, v.y - 30 * CB.scale, 70 * CB.scale, "#c01a10", .18 + Math.sin(t * 3) * .06); x.restore(); }
     if (u.dead || u.fallen) continue;
@@ -546,6 +541,6 @@ function drawPetInCombat(x, t, dt) {
   CB.petCache = CB.petCache && CB.petCache.k === P.id + P.evo + CB.scale + CB.port ? CB.petCache : { k: P.id + P.evo + CB.scale + CB.port, cv: petSprite(P.id, { evo: P.evo }, 0, (CB.port ? CB.hScale * .72 : CB.scale * .9)), cva: petSprite(P.id, { evo: P.evo, atk: 1 }, .3, (CB.port ? CB.hScale * .72 : CB.scale * .9)) };
   let atk = 0, lunge = 0; if (CB.petAct) { CB.petAct.t += dt * (CB.speed || 1); atk = CB.petAct.t < .5 ? 1 : 0; lunge = CB.petAct.t < .6 ? Math.sin(Math.PI * CB.petAct.t / .6) : 0; if (CB.petAct.t > 1) CB.petAct = null; }
   const cv = atk ? CB.petCache.cva : CB.petCache.cv;
-  x.save(); x.translate(px + lunge * 150 * CB.scale, py + Math.sin(t * 2.5) * 1.5 - lunge * 18 * CB.scale); x.fillStyle = "rgba(0,0,0,.4)"; x.beginPath(); x.ellipse(0, 0, 34 * CB.scale, 6 * CB.scale, 0, 0, 7); x.fill(); x.drawImage(cv, -cv.ax, -cv.ay); x.restore();
+  x.save(); x.translate(px + lunge * 150 * CB.scale, py + Math.sin(t * 2.5) * 1.5 - lunge * 18 * CB.scale); x.fillStyle = "rgba(0,0,0,.4)"; x.beginPath(); x.ellipse(0, 0, 34 * CB.scale, 6 * CB.scale, 0, 0, 7); x.fill(); x.transform(1, 0, -lunge * .18, 1, 0, 0); x.scale(1 + lunge * .06, 1 + Math.sin(t * 2.3) * .018 - lunge * .04); x.drawImage(cv, -cv.ax, -cv.ay); x.restore();
   if (CB.petAct && CB.petAct.t < .9) { x.save(); x.font = "700 13px 'Grenze Gotisch', Cinzel, serif"; x.textAlign = "center"; x.lineWidth = 3; x.strokeStyle = "#000"; x.strokeText(CB.petAct.name, px, py - 90 * CB.scale); x.fillStyle = "#c8f0a0"; x.fillText(CB.petAct.name, px, py - 90 * CB.scale); x.restore(); }
 }

@@ -277,12 +277,13 @@ const hud = k => !S.opts.hud || S.opts.hud[k] !== 0;
 // mini-portrait : tête du sprite de combat, mise en cache en data URL
 // portrait recadré d'après art/faces.json (cadres calculés hors ligne + corrections à la main dans faces_fix.json)
 const FACE_URL = {};
+const FACE_PX = 128;
 function artFace(n, bg) {
   const F = typeof window !== "undefined" && window.ART_FACE ? window.ART_FACE[n] : null, im = F && artImg(n); if (!im) return null;
   if (FACE_URL[n]) return FACE_URL[n];
   try {
-    const W = im.naturalWidth || im.width, H = im.naturalHeight || im.height, s = F[2] * H, c = document.createElement("canvas"); c.width = c.height = 48;
-    const x = c.getContext("2d"); x.fillStyle = bg; x.fillRect(0, 0, 48, 48); if (/^(pet|hero)_/.test(n) && typeof ART_FLIP !== "undefined" && ART_FLIP.has(n)) { x.translate(48, 0); x.scale(-1, 1); } x.drawImage(im, F[0] * W - s / 2, F[1] * H - s / 2, s, s, 0, 0, 48, 48);
+    const W = im.naturalWidth || im.width, H = im.naturalHeight || im.height, s = F[2] * H, c = document.createElement("canvas"); c.width = c.height = FACE_PX;
+    const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.fillStyle = bg; x.fillRect(0, 0, FACE_PX, FACE_PX); if (/^(pet|hero)_/.test(n) && typeof ART_FLIP !== "undefined" && ART_FLIP.has(n)) { x.translate(FACE_PX, 0); x.scale(-1, 1); } x.drawImage(im, F[0] * W - s / 2, F[1] * H - s / 2, s, s, 0, 0, FACE_PX, FACE_PX);
     return FACE_URL[n] = c.toDataURL();
   } catch (e) { return null; }
 }
@@ -472,10 +473,10 @@ function bastionLife(x, L, t, dt) {
     const h = heroById(w.id); if (!h) continue; if (w.ty == null) { const q = spot(); w.tx = q.x; w.ty = q.y; }
     if (w.wait > 0) w.wait -= dt; else { const dx = w.tx - w.x, dy = w.ty - w.y, d = Math.hypot(dx, dy); if (d < 4) { w.wait = 2 + Math.random() * 6; const q = spot(); w.tx = q.x; w.ty = q.y; } else { const st = Math.min(d, w.v * dt * dep(w.y)); w.x += dx / d * st; w.y += dy / d * st; w.left = dx < -1 ? true : dx > 1 ? false : w.left; } }
     const sc = Math.round(sc0 * dep(w.y) * 20) / 20;
-    if (!w.sp || w.sp.blank || w.spSc !== sc) { try { w.sp = heroSprite(heroLook(h), {}, 0, sc); w.spSc = sc; } catch (e) { continue; } } const sp = w.sp; if (!sp || sp.blank || !sp.ax) continue;
+    if (!w.sp || w.sp.blank || w.spSc !== sc * SC.dpr) { try { w.sp = heroSprite(heroLook(h), {}, 0, sc * SC.dpr); w.spSc = sc * SC.dpr; } catch (e) { continue; } } const sp = w.sp; if (!sp || sp.blank || !sp.ax) continue;
     const moving = w.wait <= 0, bob = moving ? Math.abs(Math.sin(t * 7 + w.x * .05)) * 3 : 0, left = !!w.left;
     x.save(); x.fillStyle = "rgba(0,0,0,.4)"; x.beginPath(); x.ellipse(w.x, w.y, 16 * sc / .55, 4 * sc / .55, 0, 0, 7); x.fill();
-    x.translate(w.x, w.y - bob); if (left) x.scale(-1, 1); x.globalAlpha = .95; x.drawImage(sp, -sp.ax, -sp.ay); x.restore();
+    x.translate(w.x, w.y - bob); if (left) x.scale(-1, 1); x.globalAlpha = .95; x.scale(1 / SC.dpr, 1 / SC.dpr); x.drawImage(sp, -sp.ax, -sp.ay); x.restore();
   }
 }
 

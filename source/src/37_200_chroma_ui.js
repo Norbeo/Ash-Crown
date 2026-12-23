@@ -3,6 +3,8 @@
    deviennent l'accent (la tenue reste multicolore) ; la peau ne change pas ; les zones sombres sont teintées sans être
    éclaircies (pas de grain ni de halo autour du détourage). Calculé une fois par illustration et par tenue. */
 const CHROMA_CACHE = new Map();
+// illustrations en haute résolution : on ne garde que les 24 dernières tenues recolorées (mémoire des téléphones)
+CHROMA_CACHE.set = function (k, v) { Map.prototype.delete.call(this, k); Map.prototype.set.call(this, k, v); if (this.size > 24) Map.prototype.delete.call(this, this.keys().next().value); return this; };
 function chromaHue(d) { // teinte dominante des pixels saturés (hors peau)
   const H = new Float32Array(36);
   for (let i = 0; i < d.length; i += 16) { if (d[i + 3] < 160) continue;

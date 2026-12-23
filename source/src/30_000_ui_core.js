@@ -6,7 +6,7 @@ const ACT = {}; // actions déclenchées par data-a
 
 function sceneInit() {
   SC.cv = $("#scene"); SC.x = SC.cv.getContext("2d");
-  const rs = () => { SC.dpr = Math.min(2, window.devicePixelRatio || 1); SC.w = innerWidth; SC.h = innerHeight; SC.cv.width = Math.round(SC.w * SC.dpr); SC.cv.height = Math.round(SC.h * SC.dpr); SC.amb = null; if (UI.screen && SCREENS[UI.screen] && SCREENS[UI.screen].resize) SCREENS[UI.screen].resize(); };
+  const rs = () => { SC.dpr = sceneDpr(); SC.w = innerWidth; SC.h = innerHeight; SC.cv.width = Math.round(SC.w * SC.dpr); SC.cv.height = Math.round(SC.h * SC.dpr); SC.x.imageSmoothingQuality = "high"; SC.amb = null; if (UI.screen && SCREENS[UI.screen] && SCREENS[UI.screen].resize) SCREENS[UI.screen].resize(); };
   addEventListener("resize", rs); addEventListener("orientationchange", () => { setTimeout(rs, 250); setTimeout(rs, 700); }); rs();
   SC.cv.addEventListener("pointerdown", e => { if (SC.click) SC.click(e.clientX, e.clientY, e); });
   SC.cv.addEventListener("pointermove", e => { if (SC.hover) SC.hover(e.clientX, e.clientY); });
@@ -24,11 +24,11 @@ function sceneLift(x) { if (typeof S !== "undefined" && S && S.opts && S.opts.da
 function backdrop(id, opts = {}) {
   return (x, t, dt) => {
     const w = SC.w, h = SC.h;
-    const bw = Math.max(w, h * 16 / 9), bh = bw * 9 / 16;
+    const bw = Math.max(w + 18, h * 16 / 9), bh = bw * 9 / 16; // + 18 : le lent balancement du décor ne découvre plus le bord de l'écran
     const pim = opts.img && artImg(opts.img); // image de fond propre au format (portrait) : recouvre l'écran sans déformer
-    if (pim) { const s = Math.max(w / pim.width, h / pim.height), iw = pim.width * s, ih = pim.height * s; x.drawImage(pim, (w - iw) / 2 + Math.sin(t * .05) * 4, Math.min(0, (h - ih) * .2), iw, ih); }
+    if (pim) { const s = Math.max((w + 10) / pim.width, h / pim.height), iw = pim.width * s, ih = pim.height * s; x.drawImage(pim, (w - iw) / 2 + Math.sin(t * .05) * 4, Math.min(0, (h - ih) * .2), iw, ih); }
     else {
-    const bg = paintRegion(id, 1280, 720);
+    const bg = paintScene(id);
     const ox = (w - bw) / 2 + Math.sin(t * .05) * 8, oy = Math.min(0, (h - bh) * (opts.align || .7));
     const ps = w < h * .9 && opts.portShift ? h * opts.portShift : 0; // portrait : on remonte le fond pour montrer davantage la cour
     x.drawImage(bg, ox - ps * .9, oy - ps, bw + ps * 1.8, bh * Math.max(1, h / bh) + ps);
@@ -132,7 +132,7 @@ const capTxt = n => n === Infinity ? "∞" : n;
 function canvasSlotHD(id, w, h, k = 3) { return `<canvas data-cv="${id}" width="${w * k}" height="${h * k}" style="width:${w}px;height:${h}px" class="port"></canvas>`; } /* vignette nette sur écran haute densité */
 function canvasSlot(id, w, h) { return `<canvas data-cv="${id}" width="${w}" height="${h}" class="port"></canvas>`; }
 // les canvas sont remplis après insertion dans le DOM
-function fillCanvases(root, fn) { const r = ART_REPAINT.find(e => e[0] === root); if (r) r[1] = fn; else ART_REPAINT.push([root, fn]); root.querySelectorAll("canvas[data-cv]").forEach(c => { try { fn(c, c.dataset.cv); } catch (e) { console.error(e); } }); }
+function fillCanvases(root, fn) { root.querySelectorAll("canvas[data-cv]").forEach(cvSharp); const r = ART_REPAINT.find(e => e[0] === root); if (r) r[1] = fn; else ART_REPAINT.push([root, fn]); root.querySelectorAll("canvas[data-cv]").forEach(c => { try { fn(c, c.dataset.cv); } catch (e) { console.error(e); } }); }
 function paintHero(c, h, full) { const sz = c.width; const src = heroCanvas(h, sz, full); c.height = src.height; c.getContext("2d").drawImage(src, 0, 0); }
 // cadre d'une vignette : le sprite est recadré sur sa partie visible puis ajusté pour tenir entièrement (pieds en bas)
 function spriteBox(sp) {

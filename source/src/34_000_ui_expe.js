@@ -104,7 +104,7 @@ SCREENS.map = {
       ${runSynergies(run).length ? `<div class="row" style="gap:4px;margin-top:6px"><span class="tag gold" style="cursor:pointer" ${tipAttr(runSynergies(run).length + " synergies actives", runSynergies(run).map(k => SYNERGIES[k].n + " — " + SYNERGIES[k].d).join(" · "))}>${ico("link", "#e8c878")}${runSynergies(run).length} synergies</span></div>` : ""}
       ${run.weather || run.omen ? `<div class="row" style="gap:4px;margin-top:6px">${weatherTag(run)}${typeof omenTag === "function" ? omenTag(run) : ""}</div>` : ""}${typeof mapExtrasHTML === "function" ? mapExtrasHTML(run) : ""}
       ${run.relics.length ? `<div class="row" style="gap:4px;margin-top:6px">${run.relics.map(k => `<span class="tag" style="cursor:pointer" ${tipAttr(RELICS[k].n, RELICS[k].d)}>${icoOr("rel_" + k, RELICS[k].cursed ? "skull" : "gem", RELICS[k].cursed ? "#e05050" : ["#c8beaa", "#6ab0ff", "#c87aff"][RELICS[k].r])}${RELICS[k].n}${RELICS[k].cursed ? ' <span class="bad tiny">maudite</span>' : ""}</span>`).join("")}</div>` : ""}</div>
-      <div class="mapwrap" style="width:${W}px;height:${H}px;margin-top:8px"><canvas data-cv="mapbg" width="${Math.round(W * Math.min(2, devicePixelRatio || 1))}" height="${Math.round(H * Math.min(2, devicePixelRatio || 1))}" style="position:absolute;inset:0;width:${W}px;height:${H}px"></canvas>${nodes}${pawn && pawnArt ? `<img class="pawn" src="${pawnArt}" alt="" style="left:${pawn[0]}px;top:${pawn[1]}px">` : ""}</div>
+      <div class="mapwrap" style="width:${W}px;height:${H}px;margin-top:8px"><canvas data-cv="mapbg" width="${Math.round(W * Math.min(3, devicePixelRatio || 1))}" height="${Math.round(H * Math.min(3, devicePixelRatio || 1))}" style="position:absolute;inset:0;width:${W}px;height:${H}px"></canvas>${nodes}${pawn && pawnArt ? `<img class="pawn" src="${pawnArt}" alt="" style="left:${pawn[0]}px;top:${pawn[1]}px">` : ""}</div>
       <div class="row" style="justify-content:center;gap:6px;margin-top:6px;flex-wrap:nowrap">${party.map(h => { const mx = heroStats(h, relicHooks(run)).hp, hp = h.hp == null ? mx : h.hp, fallen = run.fallen.includes(h.id); return `<div class="panel" style="padding:4px;width:84px;text-align:center;${fallen ? "filter:grayscale(1) brightness(.5)" : ""}">${canvasSlot("mh:" + h.id, 64, 64)}<div class="tiny"><b>${esc(h.name.split(" ")[0])}</b></div><div class="bar" style="height:6px"><i style="width:${100 * hp / mx}%"></i></div><div class="tiny dim">${fallen ? "Tombé" : hp + "/" + mx}</div></div>`; }).join("")}</div>
       <p class="tiny dim" style="text-align:center">${run.region === "abime" ? "Chaque gardien vaincu ouvre un passage plus profond." : "Atteignez le gardien au bout du chemin."} Touchez une salle lumineuse pour avancer.</p></div>`;
   },
@@ -163,25 +163,25 @@ SCREENS.travel = {
   scene: a => {
     const run = S.run, party = runParty().filter(h => !run.fallen.includes(h.id));
     const W = SC.w, H = SC.h, port = W < H;
-    const sc = Math.min(H * (port ? .2 : .32) / 200, W / (port ? 6 : 9.5) / 70);
-    const frames = party.map(h => { const L = heroLook(h), hurt = h.hp != null && h.hp / heroStats(h).hp < .3; return WALK.map((p, j) => { const key = L.key + sc.toFixed(3) + j + (hurt ? "h" : ""); return WALK_CACHE[key] = WALK_CACHE[key] || heroSprite(L, Object.assign({}, p, hurt ? { lean: .3, head: .3 } : {}), 0, sc); }); });
-    const pet = run.pet ? [petSprite(run.pet, { evo: petEvolved(run.pet) }, 0, sc * .9), petSprite(run.pet, { evo: petEvolved(run.pet) }, .4, sc * .9)] : null;
+    const sc = Math.min(H * (port ? .2 : .32) / 200, W / (port ? 6 : 9.5) / 70), R = SC.dpr || 1; // sprites dessinés à la densité de l'écran (R), affichés à 1/R
+    const frames = party.map(h => { const L = heroLook(h), hurt = h.hp != null && h.hp / heroStats(h).hp < .3; return WALK.map((p, j) => { const key = L.key + (sc * R).toFixed(3) + j + (hurt ? "h" : ""); return WALK_CACHE[key] = WALK_CACHE[key] || heroSprite(L, Object.assign({}, p, hurt ? { lean: .3, head: .3 } : {}), 0, sc * R); }); });
+    const pet = run.pet ? [petSprite(run.pet, { evo: petEvolved(run.pet) }, 0, sc * .9 * R), petSprite(run.pet, { evo: petEvolved(run.pet) }, .4, sc * .9 * R)] : null;
     const t0 = SC.t, dur = a.node.type === "boss" ? 2.6 : 1.7;
     let doneOnce = false; UI.travelDone = () => { if (doneOnce) return; doneOnce = true; resolveNode(a.node); };
     let stepT = 0, walkFit = null;
     return (x, t, dt) => {
-      const k = (t - t0) / dur, bg = paintRegion(run.region, 1280, 720);
+      const k = (t - t0) / dur, bg = paintScene(run.region);
       const bw = Math.max(W, H * 16 / 9) * 1.25, bh = bw * 9 / 16, scroll = ((t - t0) * 70) % bw;
       for (const o of [0, 1]) x.drawImage(bg, -scroll + o * bw - (bw - W) / 2 * 0, Math.min(0, H - bh) * .6, bw, Math.max(bh, H));
       if (!SC.amb || SC.ambKind !== run.region) { SC.amb = makeAmbient(REGION_AMB[run.region] || "braises", 36, W, H); SC.ambKind = run.region; }
       drawAmbient(x, SC.amb, t, dt);
       // espacement d'après la largeur réelle des illustrations ; en portrait on réduit le groupe pour qu'il tienne sans se chevaucher
-      if (!walkFit || walkFit.W !== W) { let bw = 0; for (const fr of frames) { const b = spriteBox(fr[0]); bw = Math.max(bw, b ? b.w : 64 * sc); } const pw = pet ? ((spriteBox(pet[0]) || {}).w || 60 * sc) : 0;
+      if (!walkFit || walkFit.W !== W) { let bw = 0; for (const fr of frames) { const b = spriteBox(fr[0]); bw = Math.max(bw, b ? b.w / R : 64 * sc); } const pw = pet ? ((spriteBox(pet[0]) || {}).w / R || 60 * sc) : 0;
         const need = bw * .82 * (party.length - 1) + bw * .5 + (pet ? pw * .9 + bw * .2 : 0), avail = W * (port ? .9 : .7); walkFit = { W, ds: Math.min(1, avail / need), gap: bw * .82, pg: bw * .5 + pw * .5 }; }
       const ds = walkFit.ds, gy = H * (port ? .78 : .86), gap = Math.max(64 * sc * 1.15 * ds, walkFit.gap * ds), fi = Math.floor((t - t0) * 7);
       if (fi !== stepT && fi % 2 === 0) { stepT = fi; sfx("step"); }
       const front = W * (port ? .9 : .58) - (port ? walkFit.gap * .5 * ds : 0) + Math.min(1, k * 1.5) * 20 * ds;
-      const blit = (cv, px, py) => x.drawImage(cv, px - cv.ax * ds, py - cv.ay * ds, cv.width * ds, cv.height * ds);
+      const blit = (cv, px, py) => x.drawImage(cv, px - cv.ax * ds / R, py - cv.ay * ds / R, cv.width * ds / R, cv.height * ds / R);
       if (pet) { const cv = pet[fi % 2], px = front - gap * (party.length - 1) - walkFit.pg * ds, py = gy - Math.abs(Math.sin(t * 9)) * 4; x.fillStyle = "rgba(0,0,0,.4)"; x.beginPath(); x.ellipse(px, py + 4, 30 * sc * ds, 6 * sc * ds, 0, 0, 7); x.fill(); blit(cv, px, py); }
       party.forEach((h, i) => { const cv = frames[i][(fi + i) % 4]; const px = front - gap * i; x.fillStyle = "rgba(0,0,0,.45)"; x.beginPath(); x.ellipse(px, gy + 2, 34 * sc * ds, 7 * sc * ds, 0, 0, 7); x.fill(); blit(cv, px, gy); });
       // torche portée par le groupe

@@ -377,7 +377,7 @@ function drawCombat(x, t, dt) {
   CB.zones = []; x.save(); x.translate(sx, sy);
   if (CB.cam && CB.cam.t > 0) { const c = CB.cam; c.t -= dt; const p = 1 - Math.max(0, c.t) / c.dur, k = Math.sin(Math.min(1, p) * Math.PI); const z = 1 + c.z * k; x.translate(c.x, c.y); x.scale(z, z); x.translate(-c.x, -c.y); if (c.t <= 0) CB.cam = null; } // caméra : léger zoom sur l'ultime ou le coup fatal
   // décor
-  const reg = run ? run.region : "bourg"; const bg = paintRegion(reg, 1280, 720);
+  const reg = run ? run.region : "bourg"; const bg = paintScene(reg);
   const stH = CB.stageH || H * .7, bw = Math.max(W, stH * 16 / 9 * 1.1), bh = bw * 9 / 16;
   x.drawImage(bg, (W - bw) / 2, Math.min(0, stH - bh * .86), bw, bh);
   x.fillStyle = "#050304"; x.fillRect(0, stH - 2, W, H);
@@ -538,9 +538,9 @@ function drawPetInCombat(x, t, dt) {
   const back = B.heroes[B.heroes.length - 1]; const bv = back ? CB.vis[back.uid] : null; if (!bv) return;
   const gapL = Math.min(SC.w / 10, CB.stageH * .27); // paysage/ordi : une demi-place derrière le dernier héros ; portrait : colonne réservée
   const px = CB.port ? Math.max(30 * CB.scale, CB.petX || 40) : Math.max(46 * CB.scale, Math.min(bv.x - gapL * .78, SC.w / 2 - gapL * 4.4)), py = CB.port ? CB.ground - 4 : CB.ground + 4;
-  CB.petCache = CB.petCache && CB.petCache.k === P.id + P.evo + CB.scale + CB.port ? CB.petCache : { k: P.id + P.evo + CB.scale + CB.port, cv: petSprite(P.id, { evo: P.evo }, 0, (CB.port ? CB.hScale * .72 : CB.scale * .9)), cva: petSprite(P.id, { evo: P.evo, atk: 1 }, .3, (CB.port ? CB.hScale * .72 : CB.scale * .9)) };
+  CB.petCache = CB.petCache && CB.petCache.k === P.id + P.evo + CB.scale + CB.port + SC.dpr ? CB.petCache : { k: P.id + P.evo + CB.scale + CB.port + SC.dpr, cv: petSprite(P.id, { evo: P.evo }, 0, (CB.port ? CB.hScale * .72 : CB.scale * .9) * SC.dpr), cva: petSprite(P.id, { evo: P.evo, atk: 1 }, .3, (CB.port ? CB.hScale * .72 : CB.scale * .9) * SC.dpr) };
   let atk = 0, lunge = 0; if (CB.petAct) { CB.petAct.t += dt * (CB.speed || 1); atk = CB.petAct.t < .5 ? 1 : 0; lunge = CB.petAct.t < .6 ? Math.sin(Math.PI * CB.petAct.t / .6) : 0; if (CB.petAct.t > 1) CB.petAct = null; }
   const cv = atk ? CB.petCache.cva : CB.petCache.cv;
-  x.save(); x.translate(px + lunge * 150 * CB.scale, py + Math.sin(t * 2.5) * 1.5 - lunge * 18 * CB.scale); x.fillStyle = "rgba(0,0,0,.4)"; x.beginPath(); x.ellipse(0, 0, 34 * CB.scale, 6 * CB.scale, 0, 0, 7); x.fill(); x.transform(1, 0, -lunge * .18, 1, 0, 0); x.scale(1 + lunge * .06, 1 + Math.sin(t * 2.3) * .018 - lunge * .04); x.drawImage(cv, -cv.ax, -cv.ay); x.restore();
+  x.save(); x.translate(px + lunge * 150 * CB.scale, py + Math.sin(t * 2.5) * 1.5 - lunge * 18 * CB.scale); x.fillStyle = "rgba(0,0,0,.4)"; x.beginPath(); x.ellipse(0, 0, 34 * CB.scale, 6 * CB.scale, 0, 0, 7); x.fill(); x.transform(1, 0, -lunge * .18, 1, 0, 0); x.scale(1 + lunge * .06, 1 + Math.sin(t * 2.3) * .018 - lunge * .04); x.scale(1 / SC.dpr, 1 / SC.dpr); x.drawImage(cv, -cv.ax, -cv.ay); x.restore();
   if (CB.petAct && CB.petAct.t < .9) { x.save(); x.font = "700 13px 'Grenze Gotisch', Cinzel, serif"; x.textAlign = "center"; x.lineWidth = 3; x.strokeStyle = "#000"; x.strokeText(CB.petAct.name, px, py - 90 * CB.scale); x.fillStyle = "#c8f0a0"; x.fillText(CB.petAct.name, px, py - 90 * CB.scale); x.restore(); }
 }

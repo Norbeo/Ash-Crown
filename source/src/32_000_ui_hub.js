@@ -206,7 +206,7 @@ function itemArt(it) {
   const wim = it.kind === "wpn" ? artImg("wpn_" + CLASSES[it.cls].wpn) : null, tim = it.kind === "tr" ? artImg("tr_" + trArtKey(it.key)) : null;
   const key = (it.kind === "tr" ? "tr|" + it.key + "|" + it.rar : [it.kind, it.cls, it.tier, it.rar, it.evo || ""].join("|")) + (bust || wim || tim ? "|i" : "");
   if (ITEM_ART[key]) return ITEM_ART[key];
-  const W = 112;
+  const W = 160;
   let cv;
   try {
     if (wim) { // arme peinte : posée en diagonale, patine selon le palier, lueur selon la rareté

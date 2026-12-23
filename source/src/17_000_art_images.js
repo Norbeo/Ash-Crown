@@ -107,7 +107,7 @@ function imgSprite(im, o) {
   const sc = o.sc || 1, fh = (o.h || 210) * sc, maxW = (o.maxW || 260) * sc;
   let s = fh / (im.height * (1 - (o.top || 0))); if (im.width * s > maxW) s = maxW / im.width;
   const iw = im.width * s, ih = im.height * s, pad = Math.ceil(Math.max(iw, ih) * .35 + 30 * sc);
-  const W = Math.ceil(iw + pad * 2), H = Math.ceil(ih + pad + 24 * sc), cv = mkCanvas(W, H), x = cv.getContext("2d");
+  const W = Math.ceil(iw + pad * 2), H = Math.ceil(ih + pad + 24 * sc), cv = mkCanvas(W, H), x = cv.getContext("2d"); x.imageSmoothingQuality = "high";
   const ax = W / 2, ay = H - 22 * sc, p = o.pose || {};
   let rot = (p.lean || 0) * .32, dx = (p.hx || 0) * sc, dy = (p.hy || 0) * sc, sy = 1, sx = 1;
   if (p.atk) { rot += .1; dx += 12 * sc; }
@@ -145,7 +145,7 @@ function petImgSprite(id0, o, sc) {
 // fond de région peint : recadré en 16/9 (la ligne de sol reste dans le tiers bas)
 function regionArt(id, w, h) {
   const im = artImg("bg_" + id); if (!im) return null;
-  const cv = mkCanvas(w, h), x = cv.getContext("2d");
+  const cv = mkCanvas(w, h), x = cv.getContext("2d"); x.imageSmoothingQuality = "high";
   const s = Math.max(w / im.width, h / im.height); x.drawImage(im, (w - im.width * s) / 2, (h - im.height * s) / 2, im.width * s, im.height * s);
   // léger voile sombre pour que l'interface reste lisible
   x.fillStyle = lgrad(x, 0, 0, 0, h, [[0, "rgba(5,4,8,.25)"], [.6, "rgba(5,4,8,0)"], [1, "rgba(5,4,8,.35)"]]); x.fillRect(0, 0, w, h);

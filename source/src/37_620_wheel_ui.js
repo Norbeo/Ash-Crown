@@ -14,7 +14,7 @@ function wheelSVG() {
 }
 function wheelOpen() {
   const ok = wheelReady();
-  modal(`<h2>${ico("dice", "#ffb848")} Roue de la Taverne</h2>${wheelSVG()}<div id="whl-out" class="small" style="text-align:center;min-height:1.6em;margin:6px 0">${ok ? "Un tirage gratuit par jour. Que la fortune vous sourie." : "La roue a déjà tourné aujourd'hui. Revenez demain."}</div><div class="row" style="justify-content:center"><button class="btn ${ok ? "gold" : "ghost off"}" id="whl-go" ${ok ? "" : "disabled"}>${ok ? "Lancer la roue" : "Demain"}</button></div>`, { mount: m => { const b = m.querySelector("#whl-go"); if (b && ok) b.onclick = () => wheelGo(); } });
+  modal(`<h2>${ico("dice", "#ffb848")} Roue de la Taverne</h2>${wheelSVG()}<div id="whl-out" class="small" style="text-align:center;min-height:1.6em;margin:6px 0">${ok ? "Un tirage gratuit par jour. Que la fortune vous sourie." : "La roue a déjà tourné aujourd'hui."}</div><div class="row" style="justify-content:center"><button class="btn ${ok ? "gold" : "ghost off"}" id="whl-go" ${ok ? "" : "disabled"}>${ok ? "Lancer la roue" : "Demain"}</button></div>`, { mount: m => { const b = m.querySelector("#whl-go"); if (b && ok) b.onclick = () => wheelGo(); } });
 }
 function wheelGo() {
   if (UI._whlSpin || !wheelReady()) return; UI._whlSpin = 1;
@@ -28,7 +28,7 @@ function wheelGo() {
     UI._whlSpin = 0; sfx(R.rar >= 5 ? "win" : "coin"); buzz([20, 40, 60]);
     const g = $("#whl-rot"); if (g) { const tx = g.querySelectorAll("text")[R.idx]; if (tx) tx.classList.add("whl-win"); g.classList.add("done"); }
     const o = $("#whl-out");
-    if (o) { o.innerHTML = `La roue s'arrête sur <b class="gold">${R.n}</b>.${m5RewardHTML(R)}`; const b = $("#whl-go"); if (b) b.textContent = "Revenez demain"; }
+    if (o) { o.innerHTML = `La roue s'arrête sur <b class="gold">${R.n}</b>.${m5RewardHTML(R)}`; const b = $("#whl-go"); if (b) b.textContent = "Tirage du jour pris"; }
     else toast(`Roue de la Taverne : ${R.n}`, "good");
     if (R.it && R.it.rar >= 5 && typeof jackpot === "function") jackpot(R.it);
   };

@@ -828,6 +828,33 @@ body.coach1 #cb-skills{outline:none;box-shadow:none}
 #coach.act{pointer-events:none}#coach.act button,#coach.act .gl{pointer-events:auto}
 @media (max-width:360px){.xprs{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.rchip,.lootc,.nearc,.guidehot::before,.guidehot::after,.nextgoal.first,.xpt i,.lootc::after{animation:none!important}}
+
+/* ===== Bastion simplifié (24 déc.) ===== */
+.immlamp em{position:absolute;right:-3px;top:-3px;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:#c8321e;color:#fff;font:700 12px/19px var(--f-body);text-align:center;box-shadow:0 0 0 2px #120c08,0 0 12px #ff7a3a}
+.immlamp.has{animation:butp 2.4s ease-in-out infinite}@keyframes butp{50%{filter:brightness(1.3) drop-shadow(0 0 12px #ffb84a)}}
+.btake{padding:12px;border:1px solid #c89a48;border-radius:4px;background:radial-gradient(120% 140% at 50% 100%,#6a421a66,#0d0a08d0 70%);text-align:center;margin-bottom:8px}
+.btl{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-bottom:10px}.btl span{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#ffe9c0}
+.btake .btn.main{min-width:min(260px,100%);font-size:17px}.btnone{text-align:center;margin:6px 0 10px}
+.bth{text-align:center;margin:14px 0 6px;font-size:15px}
+.btiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.btile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:66px;padding:7px 4px;border:1px solid #5a4228;border-radius:4px;background:#0d0a08c0;color:#e8d8b8;font:600 12.5px/1.15 var(--f-body);text-align:center;cursor:pointer}
+.btile:active{transform:scale(.96)}@media (hover:hover){.btile:hover{border-color:#c89a48}}
+.sureb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:8px 11px;border:1px solid #6a4a22;border-radius:4px;background:#0d0a08c0;font-size:13px}.sureb>span:first-child{display:flex;align-items:center;gap:8px}
+.surep{display:flex;gap:4px;flex:none}.surep i{width:9px;height:9px;transform:rotate(45deg);border:1px solid #a07838;background:#1a120c}.surep i.on{background:#ffb848;box-shadow:0 0 6px #ffb84a}
+.lootc.rev{animation:revin .5s cubic-bezier(.2,1.3,.4,1) var(--d,0ms) both}@keyframes revin{from{opacity:0;transform:translateY(16px) scale(.94);filter:brightness(2.6)}to{opacity:1;transform:none;filter:none}}
+#modal .bldft{position:sticky;bottom:-10px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px -4px -10px;padding:10px 4px 14px;background:#17110e;box-shadow:0 18px 0 #17110e,0 -10px 14px -4px #000a;border-top:1px solid #5a4228}
+.bldft .bft{min-width:0;line-height:1.25}.bldft small{display:block;font-size:12px;color:#c8b898}.bldft .bfn{color:#e8a878}.bldft.ok b{color:#ffd27a}.bldft .btn{flex:none;white-space:nowrap}
+.gfirst{padding:8px 11px;border-left:3px solid #c89a48;background:#c89a4814}
+@media (max-width:700px){#modal .bldlore{display:none}#modal .panel .col>.row.sp{flex-wrap:nowrap;gap:8px}#modal .panel .col>.row.sp>:first-child{min-width:0;flex:1}#modal .panel .col>.row.sp>:last-child{flex:none}}
+.nextgoal small{white-space:normal!important}@media (max-width:700px){.nextgoal small{display:block!important}}
+.nextgoal small.good{color:#9ad07a}
+.nextgoal .ngq{align-self:stretch;justify-content:center;border:1px solid #b06a3a;border-radius:4px;background:linear-gradient(#7a1c14,#4a100c);color:#ffe9c0;padding:4px 10px;font-size:12.5px}
+@media (prefers-reduced-motion:reduce){.immlamp.has,.lootc.rev{animation:none!important}}
+.nextgoal .ngr{font-size:9.5px!important;letter-spacing:0!important;text-transform:none!important;color:#e8c8a0!important;max-width:74px;text-align:center;line-height:1.05}
+.xprs.one{grid-template-columns:1fr}
+@media (max-width:480px){body[data-scr=bastion] #hud .title{display:none}}
+#modal .btake+.nearc,#modal .nearc+.nearc{margin-top:6px}.near>.nearc+.nearc{margin-top:0!important}
+#view .stickgo{flex-wrap:nowrap;gap:8px;background:linear-gradient(#0f0b0900,#0f0b09 22%)!important;padding-top:22px}
 </style>
 </head><body>
 <canvas id="scene"></canvas>
@@ -7082,6 +7109,21 @@ const COMBAT_EVENTS = [
   if (B && B.round === 3 && !B.cevtDone && typeof document !== "undefined" && typeof cevtShow === "function" && !B.enemies.some(e => e.boss) && rnd() < .35) { B.cevtDone = 1; try { cevtShow(B, COMBAT_EVENTS[Math.floor(rnd() * COMBAT_EVENTS.length)]); } catch (e) { } }
   return r;
 }; }
+/* Butin assuré (24 déc.) : après SURE_N gardiens d'affilée sans objet Légendaire ou mieux, le suivant en donne un à coup sûr.
+   Le compteur se voit au bilan et sur la feuille « Butin » : le joueur sait toujours où il en est. */
+const SURE_N = 4;
+const sureLeft = () => Math.max(1, SURE_N - ((S && S.sure) || 0));
+{ const rw = rewardFor; rewardFor = function (run, node) { const R = rw.apply(this, arguments);
+    try { if (S && R && node && node.type === "boss") {
+        if (R.loot.some(it => it.rar >= 4)) S.sure = 0;
+        else if ((S.sure || 0) + 1 >= SURE_N) { R.loot.push(lootGear(runLevel(run, node) + 3, .1, null, 4)); R.sure = 1; S.sure = 0; }
+        else S.sure = (S.sure || 0) + 1; } } catch (e) { }
+    return R; }; }
+
+// Connexion : chaque jour joué avance d'une case ; un jour d'absence ne fait rien perdre
+loginTick = function () { const A = AD().login, d = adDay(); if (A.last === d) return; A.streak = (A.last ? A.streak : 0) % 7 + 1; A.last = d; };
+// Changement de saison : les récompenses déjà gagnées mais pas encore prises sont encaissées, jamais effacées
+{ const pa = passAdd; passAdd = function () { try { const P = AD().pass; if (P.s && P.s !== passSeason()) for (let l = 1; l <= Math.min(PASS_LV, passLvl()); l++) if (!P.got.includes(l)) passClaim(l); } catch (e) { } return pa.apply(this, arguments); }; }
 /* ═══════════════════════ Outils de dessin (effets de combat, lueurs, dégradés) ═══════════════════════
    Tout l'art du jeu est peint (assets/) ; il ne reste ici que les utilitaires des effets. */
 function hexRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -11501,7 +11543,7 @@ ACT.guideOff = () => { S.opts.noGuide = 1; save(); closeModal(); toast("Tutoriel
 { const ob9 = openBuilding; openBuilding = (k, tab) => { if (guideShow(k, () => ob9(k, tab))) return; return ob9(k, tab); }; }
 { const em0 = SCREENS.expe.mount; SCREENS.expe.mount = (...a) => { const r = em0 && em0(...a); if (!S.run) setTimeout(() => guideShow("porte"), 300); return r; }; }
 ACT.guideRead = k => modal(guideHTML(k, `<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-a="closeModal">Fermer</button></div>`));
-ACT.guideReset = () => { S.guideSeen = {}; S.opts.noGuide = 0; save(); toast("Les tutoriels se rouvriront à la prochaine entrée dans chaque bâtiment."); refresh(); };
+ACT.guideReset = () => { S.guideSeen = {}; S.opts.noGuide = 0; save(); toast("Le rôle de chaque bâtiment sera rappelé à la prochaine visite."); refresh(); };
 function guideCodexHTML() { const seen = S.guideSeen || {};
   return `<p class="small dim">Le rôle de chaque lieu du Bastion. Touchez une fiche pour la relire.</p><div class="grid" style="--min:240px">${Object.entries(GUIDE).map(([k, G]) => `<div class="card" data-a="guideRead" data-v="${k}"><b>${ico(G.ic, "#e8c878", 14)} ${G.n}</b><div class="tiny dim">${seen[k] ? "Lu" : "Pas encore lu"}</div></div>`).join("")}</div><div class="row" style="margin-top:10px"><button class="btn sm ghost" data-a="guideReset">${S.opts.noGuide ? "Réactiver les tutoriels" : "Revoir les tutoriels à la prochaine entrée"}</button></div>`; }
 { const ch3 = SCREENS.codex.html; SCREENS.codex.html = () => { let h = ch3(); const on = UI.codexTab === "guide";
@@ -11724,8 +11766,9 @@ ACT.closeModal = () => navClose();
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
 { const g0 = go; go = function () { MNAV.stack = []; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.280";
+const GAME_VERSION = "0.281";
 const CHANGELOG = [
+  { v: "0.281", d: "24 déc. 2026", add: ["Un seul bouton « Butin » au Bastion remplace les cinq menus : tout ce qui est prêt se prend d'un geste, et les objets se dévoilent un à un.", "« Renforcer la compagnie » : meilleur équipement, talents et arbre du Bastion en un geste, avec la puissance avant et après.", "Légendaire assuré : au plus tard au 4e gardien d'affilée sans objet Légendaire. Le compteur est visible.", "Bilan : le bouton principal mène à la suite (chapitre suivant, menace suivante ou repartir), et l'on voit ce que le prochain niveau débloque.", "Bâtiments : plus de fenêtre d'explication à l'entrée, amélioration résumée en une ligne."], fix: ["Un jour d'absence ne remet plus à zéro les récompenses quotidiennes, et un changement de saison n'efface plus les paliers gagnés.", "Texte superposé en bas des bâtiments, objectif coupé, bouton des défis qui ne menait nulle part."] },
   { v: "0.280", d: "23 déc. 2026", add: ["Premiers pas refaits : plus de longues fenêtres de texte, la Porte est montrée du doigt et le premier combat s'apprend en jouant (3 étapes). L'ultime, l'agonie et le moral s'expliquent la première fois qu'ils arrivent.", "Victoire en un écran : gains en jetons, barres d'expérience, et pour chaque objet le héros à qui il profite le plus, à équiper d'un toucher. La comparaison complète reste à un toucher.", "Bilan d'expédition : « Et maintenant ? » montre les progrès les plus proches (niveau, bâtiment, défi) ; les chiffres du combat sont repliés.", "Prochain objectif toujours visible au Bastion, même en mode Immersion.", "Combat sur téléphone : compétences plus grandes et lisibles, commandes du haut nommées."], fix: ["Fenêtres à moitié vides sur téléphone, bouton principal hors de l'écran, noms de compétences qui débordaient, messages posés sur l'objectif."] },
   { v: "0.279", d: "23 déc. 2026", add: ["Toutes les illustrations refaites en haute résolution : héros, monstres, compagnons, bâtiments, décors, portraits et icônes de compétences.", "Affichage net sur tous les écrans : décors, personnages, compagnon et vignettes dessinés à la vraie densité de l'écran."], fix: ["Un fin liseré apparaissait par moments sur le bord gauche du décor.", "Libellé du trait Hémophile sur la fiche du héros."] },
   { v: "0.278", d: "16 déc. 2026", add: ["Combat plus vivant : les personnages respirent, leurs tissus ondulent, chaque arme a son élan (lourde, rapide, tir, sort), les coups font reculer et les vaincus se dissolvent en cendres.", "Effets propres à chaque classe quand elle agit : lumière sacrée, flammes, âmes, runes, peste, feuilles, notes, sang, ombre.", "Le titre Cinderealm est le même sur l'écran de chargement et sur l'écran-titre."], fix: [] },
@@ -12367,8 +12410,8 @@ ACT.carnet = tab => { UI.carnetTab = tab || UI.carnetTab || "login"; const t = U
   const tabs = `<div class="tabs" style="flex-wrap:wrap">${CARNET_TABS.map(([k, ic, n]) => `<button class="btn sm ${t === k ? "on" : ""}" data-a="carnet" data-v="${k}">${ico(ic)}${n}</button>`).join("")}</div>`;
   let b = "";
   if (t === "login") { const L = A.login, ready = L.claimed !== L.last;
-    b = `<p class="lore">Revenez chaque jour : la récompense grandit jusqu'au septième jour, qui offre une pièce de panoplie Légendaire. Un jour manqué fait repartir du premier.</p><div class="grid" style="--min:96px">${[1, 2, 3, 4, 5, 6, 7].map(d => { const R = loginReward(d), cur = d === L.streak, past = d < L.streak || (cur && !ready);
-      return `<div class="card ${cur ? "sel" : ""}" style="text-align:center;cursor:default;${past ? "opacity:.55" : ""}"><b>Jour ${d}</b><div class="tiny">${fmt(R.gold)} or${R.shards ? ` · ${R.shards} éclats` : ""}${R.essence ? ` · ${R.essence} essence` : ""}</div>${R.set ? `<div class="tiny rar4">Pièce de panoplie</div>` : ""}${past ? `<div class="tiny good">✓</div>` : ""}</div>`; }).join("")}</div><div style="text-align:center;margin-top:10px"><button class="btn ${ready ? "gold" : "ghost off"}" data-a="loginClaim">${ready ? `Récupérer le jour ${L.streak}` : "Revenez demain"}</button></div>`; }
+    b = `<p class="lore">Chaque jour de jeu avance d'une case : la récompense grandit jusqu'au septième jour, qui offre une pièce de panoplie Légendaire. Un jour d'absence ne fait rien perdre : vous reprenez où vous en étiez.</p><div class="grid" style="--min:96px">${[1, 2, 3, 4, 5, 6, 7].map(d => { const R = loginReward(d), cur = d === L.streak, past = d < L.streak || (cur && !ready);
+      return `<div class="card ${cur ? "sel" : ""}" style="text-align:center;cursor:default;${past ? "opacity:.55" : ""}"><b>Jour ${d}</b><div class="tiny">${fmt(R.gold)} or${R.shards ? ` · ${R.shards} éclats` : ""}${R.essence ? ` · ${R.essence} essence` : ""}</div>${R.set ? `<div class="tiny rar4">Pièce de panoplie</div>` : ""}${past ? `<div class="tiny good">✓</div>` : ""}</div>`; }).join("")}</div><div style="text-align:center;margin-top:10px"><button class="btn ${ready ? "gold" : "ghost off"}" data-a="loginClaim">${ready ? `Récupérer le jour ${L.streak}` : "Déjà pris aujourd'hui"}</button></div>`; }
   if (t === "pass") { passAdd(0); const P = A.pass, lv = passLvl(), xp = P.xp % PASS_XP, end = (passSeason() + 1) * 4 * 7 - 3, left = Math.max(0, Math.ceil(end - Date.now() / 864e5));
     b = `<p class="lore">Saison en cours — encore ${left} jour${left > 1 ? "s" : ""}. Chaque combat, élite, gardien, défi et expédition fait avancer le passe. Tous les cinq paliers des gemmes taillées ; tous les dix, un coffre (Divin, Céleste, Primordial) ; au cinquantième, un objet Éternel.</p><div class="row sp"><b>Palier ${lv} / ${PASS_LV}</b><span class="tiny dim">${lv >= PASS_LV ? "Passe terminé !" : `${xp} / ${PASS_XP} vers le palier ${lv + 1}`}</span></div><div class="bar xp" style="margin:4px 0 10px"><i style="width:${lv >= PASS_LV ? 100 : xp}%"></i></div>
     <div class="grid" style="--min:120px">${Array.from({ length: PASS_LV }, (_, i) => i + 1).map(l => { const R = passReward(l), got = P.got.includes(l), ok = l <= lv;
@@ -12636,7 +12679,7 @@ function goalsAll() {
   const G = [], add = (cat, o) => G.push(Object.assign({ cat, st: "todo" }, o));
   const regs = REGIONS.filter(r => r.id !== "abime"), best4 = S.heroes.slice().sort((a, b) => b.lvl - a.lvl).slice(0, 4), avg = best4.length ? Math.round(best4.reduce((a, h) => a + h.lvl, 0) / best4.length) : 1;
   // ── Aujourd'hui ──
-  g2Safe(() => { const A = AD(); loginTick(); add("day", { ic: "daily", t: "Récompense de connexion", d: `Série de ${A.login.streak || 1} jour${(A.login.streak || 1) > 1 ? "s" : ""} (sur 7)`, st: A.login.claimed !== A.login.last ? "ready" : "done", a: "carnet", v: "login" }); });
+  g2Safe(() => { const A = AD(); loginTick(); add("day", { ic: "daily", t: "Récompense de connexion", d: `Jour ${A.login.streak || 1} sur 7`, st: A.login.claimed !== A.login.last ? "ready" : "done", a: "carnet", v: "login" }); });
   g2Safe(() => { const A = AD(), lv = passLvl(), free = []; for (let l = 1; l <= Math.min(PASS_LV, lv); l++) if (!A.pass.got.includes(l)) free.push(l);
     add("day", { ic: "star", t: "Passe de saison", d: `Palier ${Math.min(PASS_LV, lv)} / ${PASS_LV}${free.length ? ` — ${free.length} récompense${free.length > 1 ? "s" : ""} à prendre` : ""}`, st: free.length ? "ready" : lv >= PASS_LV ? "done" : "todo", a: "carnet", v: "pass", n: [Math.min(PASS_LV, lv), PASS_LV] }); });
   g2Safe(() => { for (const [i, c] of (S.daily.contracts || []).entries()) add("day", { ic: "scroll", t: `Défi du jour : ${c.n}`, d: `${Math.min(c.p, c.goal)} / ${c.goal} · ${c.gold} or`, st: c.claimed ? "done" : c.p >= c.goal ? "ready" : "todo", a: "goalDaily", v: "", n: [Math.min(c.p, c.goal), c.goal] }); });
@@ -12644,12 +12687,12 @@ function goalsAll() {
   g2Safe(() => { const b = bountyOf(); if (b) add("day", { ic: "skull", t: `Prime : ${MONSTERS[b.key] ? MONSTERS[b.key].n : b.title}`, d: `${b.title} · ${b.gold} or, ${b.shards} éclats`, st: b.done ? "done" : "todo", a: "bounty", v: "" }); });
   g2Safe(() => { tavContracts().list.forEach((C, i) => { const T = TAV_CONTRACTS.find(x => x.k === C.k) || {}; add("day", { ic: "tavern", t: `Contrat de la Taverne : ${T.d ? T.d(C.n) : T.n || C.k}`, d: `${Math.min(C.got, C.n)} / ${C.n} · ${C.gold} or`, st: C.done ? "done" : C.got >= C.n ? "ready" : "todo", a: "goalBld", v: "taverne:quest", n: [Math.min(C.got, C.n), C.n] }); }); });
   g2Safe(() => { if (typeof chestReady === "function") add("day", { ic: "chest", t: "Coffre du gardien", d: chestReady() ? "Prêt à ouvrir" : `Prêt dans ${typeof hmTxt === "function" ? hmTxt(chestLeft()) : "quelques heures"}`, st: chestReady() ? "ready" : "todo", a: "chestOpen", v: "" }); });
-  g2Safe(() => { if (typeof wheelReady === "function") add("day", { ic: "dice", t: "Roue de la Taverne", d: "Un tirage gratuit par jour.", st: wheelReady() ? "ready" : "done", a: "goalBld", v: "taverne:rec" }); });
+  g2Safe(() => { if (typeof wheelReady === "function") add("day", { ic: "dice", t: "Roue de la Taverne", d: "Un tirage gratuit par jour.", st: wheelReady() ? "ready" : "done", a: "wheel", v: "" }); });
   g2Safe(() => add("day", { ic: "furnace", t: "Dîme de la Fonderie", d: "Éclats, essence, fer et cendre, une fois par jour.", st: S.fondDay !== dayKey() ? "ready" : "done", a: "goalBld", v: "fonderie" }));
-  g2Safe(() => { const V = visitorToday(); if (V) add("day", { ic: "helm", t: `Visiteur : ${VISITORS[V.k] ? VISITORS[V.k].n : "inconnu"}`, d: "Des offres uniques, seulement aujourd'hui.", st: S.visitorSeen !== dayKey() ? "ready" : "done", a: "visitor", v: "" }); });
+  g2Safe(() => { const V = visitorToday(); if (V) add("day", { ic: "helm", t: `Visiteur : ${VISITORS[V.k] ? VISITORS[V.k].n : "inconnu"}`, d: "Des offres uniques, seulement aujourd'hui.", st: S.visitorSeen !== dayKey() ? "todo" : "done", a: "visitor", v: "" }); });
   g2Safe(() => { const inv = invasionRegion(); if (inv) add("day", { ic: "skull", t: `Invasion : ${regionById(inv).n}`, d: "Ce week-end : ennemis +25 %, or ×2, expérience ×1,5.", a: "goalGo", v: inv }); });
   g2Safe(() => { classWeek().list.forEach(Q => add("day", { ic: "crown", t: `Quête de la semaine : ${CLASSES[Q.cls].n}`, d: `Gardiens vaincus avec la classe : ${Math.min(Q.got, Q.n)} / ${Q.n} · ${Q.shards} éclats`, st: Q.done ? "done" : Q.got >= Q.n ? "ready" : "todo", a: "goalBld", v: "taverne:quest", n: [Math.min(Q.got, Q.n), Q.n] })); });
-  g2Safe(() => { const A = AD(); ordersTick(); A.orders.list.forEach(o => { const t = ORDER_T[o.i]; add("day", { ic: "anvil", t: `Commande : ${t.n || "commande du Bastion"}`, d: o.done ? "Livrée" : `${fmt(Math.min(orderHave(t), o.q))} / ${fmt(o.q)}`, st: o.done ? "done" : orderHave(t) >= o.q ? "ready" : "todo", a: "carnet", v: "orders" }); }); });
+  g2Safe(() => { const A = AD(); ordersTick(); A.orders.list.forEach(o => { const t = ORDER_T[o.i]; add("day", { ic: "anvil", t: `Commande : ${t.n || "commande du Bastion"}`, d: o.done ? "Livrée" : `${fmt(Math.min(orderHave(t), o.q))} / ${fmt(o.q)}`, st: o.done ? "done" : "todo", a: "carnet", v: "orders" }); }); });
   g2Safe(() => { huntTick(); const H = AD().hunt; if (H.list.length) add("day", { ic: "skull", t: "Contrat de chasse", d: H.list.map(c => `${Math.min(c.p, HUNT_T[c.i].g)}/${HUNT_T[c.i].g}`).join(" · "), st: H.chest ? "done" : huntDone() ? "ready" : "todo", a: "carnet", v: "hunt" }); });
   // ── Progression ──
   const next = regs.find(r => regionUnlocked(r.id) && !(S.prog[r.id] && S.prog[r.id].clears));
@@ -13956,7 +13999,7 @@ function wheelSVG() {
 }
 function wheelOpen() {
   const ok = wheelReady();
-  modal(`<h2>${ico("dice", "#ffb848")} Roue de la Taverne</h2>${wheelSVG()}<div id="whl-out" class="small" style="text-align:center;min-height:1.6em;margin:6px 0">${ok ? "Un tirage gratuit par jour. Que la fortune vous sourie." : "La roue a déjà tourné aujourd'hui. Revenez demain."}</div><div class="row" style="justify-content:center"><button class="btn ${ok ? "gold" : "ghost off"}" id="whl-go" ${ok ? "" : "disabled"}>${ok ? "Lancer la roue" : "Demain"}</button></div>`, { mount: m => { const b = m.querySelector("#whl-go"); if (b && ok) b.onclick = () => wheelGo(); } });
+  modal(`<h2>${ico("dice", "#ffb848")} Roue de la Taverne</h2>${wheelSVG()}<div id="whl-out" class="small" style="text-align:center;min-height:1.6em;margin:6px 0">${ok ? "Un tirage gratuit par jour. Que la fortune vous sourie." : "La roue a déjà tourné aujourd'hui."}</div><div class="row" style="justify-content:center"><button class="btn ${ok ? "gold" : "ghost off"}" id="whl-go" ${ok ? "" : "disabled"}>${ok ? "Lancer la roue" : "Demain"}</button></div>`, { mount: m => { const b = m.querySelector("#whl-go"); if (b && ok) b.onclick = () => wheelGo(); } });
 }
 function wheelGo() {
   if (UI._whlSpin || !wheelReady()) return; UI._whlSpin = 1;
@@ -13970,7 +14013,7 @@ function wheelGo() {
     UI._whlSpin = 0; sfx(R.rar >= 5 ? "win" : "coin"); buzz([20, 40, 60]);
     const g = $("#whl-rot"); if (g) { const tx = g.querySelectorAll("text")[R.idx]; if (tx) tx.classList.add("whl-win"); g.classList.add("done"); }
     const o = $("#whl-out");
-    if (o) { o.innerHTML = `La roue s'arrête sur <b class="gold">${R.n}</b>.${m5RewardHTML(R)}`; const b = $("#whl-go"); if (b) b.textContent = "Revenez demain"; }
+    if (o) { o.innerHTML = `La roue s'arrête sur <b class="gold">${R.n}</b>.${m5RewardHTML(R)}`; const b = $("#whl-go"); if (b) b.textContent = "Tirage du jour pris"; }
     else toast(`Roue de la Taverne : ${R.n}`, "good");
     if (R.it && R.it.rar >= 5 && typeof jackpot === "function") jackpot(R.it);
   };
@@ -14146,8 +14189,7 @@ function nearHTML() {
     return h.replace(/<b>Histoire\s*:\s*([a-zé])/, (m, c) => "<b>" + c.toUpperCase()).replace(/<b>Histoire\u00a0:\s*([a-zé])/, (m, c) => "<b>" + c.toUpperCase()); }; }
 { const as = anselmeSays; anselmeSays = function () { if ($("#nextgoal")) return; return as.apply(this, arguments); }; }
 { const bm = SCREENS.bastion.mount; SCREENS.bastion.mount = function () { const r = bm && bm.apply(this, arguments);
-    try { if (S && !S.run && S.stats && !S.stats.runs) { const p = document.querySelector('#view .hot[data-v="porte"]'); if (p) p.classList.add("guidehot"); }
-      const lp = document.querySelector(".immlamp"); if (lp && !lp.querySelector("small")) lp.insertAdjacentHTML("beforeend", "<small>Menus</small>"); } catch (e) { } return r; }; }
+    try { if (S && !S.run && S.stats && !S.stats.runs) { const p = document.querySelector('#view .hot[data-v="porte"]'); if (p) p.classList.add("guidehot"); } } catch (e) { } return r; }; }
 
 // ── 3 · premier combat : on apprend en jouant (3 étapes), le reste s'explique quand cela arrive ──
 COACH.length = 0;
@@ -14185,6 +14227,151 @@ ACT.coachTipOk = () => { const e = $("#coach"); if (e) e.remove(); };
     try { const N = { cbSpeed: "Vitesse", cbAuto: "Mode", cbLogShow: "Journal", cbFlee: "Fuir", cbHub: "Pause" };
       for (const b of document.querySelectorAll("#cb-tr button[data-a]")) if (N[b.dataset.a] && !b.querySelector("small")) b.insertAdjacentHTML("beforeend", `<small>${N[b.dataset.a]}</small>`); } catch (e) { } return r; }; }
 { const ss = selectSkill; selectSkill = function () { const r = ss.apply(this, arguments), d = $("#cb-desc"); if (d) d.innerHTML = frTypo(d.innerHTML); return r; }; }
+// ===== Bastion simplifié (24 déc. 2026) =====
+// 1 un seul bouton « Butin » à la place des menus · 2 tout prendre d'un geste, avec révélation · 3 bâtiments sans fenêtre d'explication
+// 4 objectif lisible en entier · 5 la suite logique au bilan · 6 prochain déblocage annoncé
+
+// ── 6 · ce que le prochain niveau d'un héros apporte ──
+function nextGain(h) {
+  const L = []; try { for (const [id, l] of heroSkillLocked(h)) if (l > h.lvl) L.push([l, `compétence « ${skillDef(h, id).n} »`]); } catch (e) { }
+  if (h.lvl < EVO_LVL) L.push([EVO_LVL, "choix de sa voie"]); if (h.lvl < APEX_LVL) L.push([APEX_LVL, "apogée"]);
+  const t = TIER_LVL.findIndex((l, i) => i > 0 && l > h.lvl); if (t > 0) L.push([TIER_LVL[t], `équipement de palier ${TIER_ROM[t] || roman(t)}`]);
+  L.sort((a, b) => a[0] - b[0]); return L[0] ? { lvl: L[0][0], t: L[0][1] } : null;
+}
+{ const ng = nearGoals; nearGoals = function (max = 3) { return ng.call(this, max + 3).filter(o => !["chestOpen", "wheel", "visitor"].includes(o.a)).slice(0, max).map(o => { if (o.g !== "xp") return o; const h = heroById(o.v), G = h && nextGain(h); return G && G.lvl - h.lvl <= 3 ? Object.assign({}, o, { d: `${G.lvl === h.lvl + 1 ? "Débloque" : `Niveau ${G.lvl}`} : ${G.t}` }) : o; }); }; }
+const sureHTML = () => { const l = sureLeft(); return `<div class="sureb"><span>${ico("gem", RARITY[4].c, 18)}<span><b class="rar4">Légendaire assuré</b> ${l === 1 ? "au prochain gardien" : `dans ${l} gardiens au plus`}</span></span><span class="surep">${Array.from({ length: SURE_N }, (_, i) => `<i class="${i < SURE_N - l ? "on" : ""}"></i>`).join("")}</span></div>`; };
+{ const nh = nearHTML; nearHTML = function () { const h = nh.apply(this, arguments), n = Object.values(S.prog || {}).some(p => p && p.clears); return h + (n ? sureHTML() : ""); }; }
+
+// ── 1 · la feuille « Butin » : ce qui est prêt, les défis du jour, puis les visites ──
+function butinReady() { // récompenses gratuites qui attendent un geste
+  const L = [], can = a => { const G = GATE_BY[a]; return !G || gateOpen(G); };
+  try { if (can("chestOpen") && chestReady()) L.push({ k: "chest", ic: "chest", n: "Coffre du gardien" }); } catch (e) { }
+  try { loginTick(); const A = AD(); if (A.login.claimed !== A.login.last) L.push({ k: "login", ic: "coin", n: "Récompense du jour" }); } catch (e) { }
+  try { const n = Array.from({ length: passLvl() }, (_, i) => i + 1).filter(l => !AD().pass.got.includes(l)).length; if (n) L.push({ k: "pass", ic: "star", n: `Saison ×${n}` }); } catch (e) { }
+  try { if (huntDone() && !AD().hunt.chest) L.push({ k: "hunt", ic: "skull", n: "Coffre du chasseur" }); } catch (e) { }
+  try { const G = goalsAll().filter(g => g.st === "ready" && g.cat === "day" && /^(Défi du jour|Contrat de la Taverne|Quête de la semaine|Dîme)/.test(g.t)); if (G.length) L.push({ k: "day", ic: "scroll", n: G.length > 1 ? `Défis et contrats ×${G.length}` : G[0].t.split(" : ")[0] }); } catch (e) { }
+  try { const n = Object.keys(COL_N).reduce((a, c) => a + colClaimable(c).length, 0); if (n) L.push({ k: "col", ic: "book", n: `Collections ×${n}` }); } catch (e) { }
+  return L;
+}
+function butinWheel() { try { return gateOpen(GATE_BY.carnet) && wheelReady(); } catch (e) { return false; } }
+const butinCount = () => butinReady().length + (butinWheel() ? 1 : 0) + (powerPending().n ? 1 : 0);
+const BUTIN_TILE = { goals: "Objectifs", dailyRun: "Expédition du jour", bounty: "Prime", merchant: "Marchand", visitor: "Visiteur", carnet: "Carnet", trophies: "Trophées" };
+function butinTiles() {
+  try { hubRailHTML(); } catch (e) { } const out = [], seen = new Set();
+  for (const k in RAIL_STORE) for (const b of RAIL_STORE[k]) { const a = (b.match(/data-a="([^"]*)"/) || [])[1]; if (!a || seen.has(a) || ["hubPanel", "chestOpen", "railGrp", "railMore"].includes(a)) continue; seen.add(a);
+    const G = GATE_BY[a]; if (G && !gateOpen(G)) continue; if (a === "dailyRun" && S.daily.done) continue;
+    const ic = (b.match(/<button[^>]*>([\s\S]*?)<span>/) || [])[1] || "", v = (b.match(/data-v="([^"]*)"/) || [])[1], n = BUTIN_TILE[a] || (b.match(/<span>([^<]*)<\/span>/) || [])[1] || a;
+    out.push(`<button class="btile" data-a="${a}"${v != null ? ` data-v="${v}"` : ""}>${ic}<span>${n}</span></button>`); }
+  return out.join("");
+}
+ACT.butin = () => {
+  const R = butinReady(), W = butinWheel(), P = powerPending(), all = goalsAll();
+  const day = all.filter(g => g.cat === "day" && g.st === "todo" && g.n && g.n[1] > 0 && /^(Défi|Contrat|Quête)/.test(g.t)).sort((a, b) => b.n[0] / b.n[1] - a.n[0] / a.n[1]).slice(0, 3);
+  let next = ""; try { if (gateOpen(GATE_BY.chestOpen) && !chestReady()) next = `Prochain coffre dans ${hmTxt(chestLeft())}.`; } catch (e) { }
+  modal(`<h2>${ico("chest", "#e8c878")} Butin</h2>
+    ${R.length ? `<div class="btake"><div class="btl">${R.map(x => `<span>${ico(x.ic, "#ffd27a", 17)}${x.n}</span>`).join("")}</div><button class="btn main" data-a="butinTake">Tout prendre</button></div>` : `<p class="small dim btnone">${next || "Tout est pris pour l'instant."}</p>`}
+    ${W ? `<button class="nearc ok" data-a="wheel">${ico("dice", "#ffb848", 22)}<span class="nct"><b>Roue de la Taverne</b><small>Votre tirage gratuit du jour.</small></span><span class="ncp">Tourner</span></button>` : ""}
+    ${P.n ? `<button class="nearc ok" data-a="powerAll">${ico("up", "#8ad06a", 22)}<span class="nct"><b>Renforcer la compagnie</b><small>${[P.gear ? `${P.gear} meilleur${P.gear > 1 ? "s" : ""} objet${P.gear > 1 ? "s" : ""} à porter` : "", P.tal ? `${P.tal} point${P.tal > 1 ? "s" : ""} de talent` : "", P.tree ? `${P.tree} point${P.tree > 1 ? "s" : ""} de Bastion` : ""].filter(Boolean).join(" · ")}</small></span><span class="ncp">Un geste</span></button>` : ""}
+    ${day.length ? `<h3 class="bth">Défis en cours</h3><div class="near">${day.map(g => `<div class="nearc" style="cursor:default">${ico(g.ic, "#ffd27a", 20)}<span class="nct"><b>${g.t.replace(/^[^:]*:\s*/, "")}</b><span class="xpt"><i style="--a:0%;--b:${Math.round(100 * g.n[0] / g.n[1])}%"></i></span></span><span class="ncp">${fmt(g.n[0])} / ${fmt(g.n[1])}</span></div>`).join("")}</div><p class="tiny dim" style="margin:5px 0 0;text-align:center">Payés d'office à votre retour au Bastion.</p>` : ""}
+    ${Object.values(S.prog || {}).some(p => p && p.clears) ? sureHTML() : ""}
+    <h3 class="bth">À visiter</h3><div class="btiles">${butinTiles()}</div>`);
+};
+ACT.immLamp = ACT.butin; ACT.goalDaily = ACT.butin;
+
+// ── 2 · tout prendre : chaque gain est additionné, les objets se dévoilent du plus humble au plus beau ──
+function butinTakeAll() {
+  const b0 = { gold: S.gold, shards: S.shards || 0, tomes: S.tomes || 0, ptomes: S.ptomes || 0, mats: Object.assign({}, S.mats), gems: Object.values(S.gems || {}).reduce((a, b) => a + b, 0) }, had = new Set(S.inv.map(i => i.id)), auto = S.opts.autoClaim;
+  let chest = null; try { const G = GATE_BY.chestOpen; if ((!G || gateOpen(G)) && chestReady()) chest = chestOpen(); } catch (e) { }
+  S.opts.autoClaim = 1; try { autoClaimAll(); carnetClaimAll(); } finally { if (auto === undefined) delete S.opts.autoClaim; else S.opts.autoClaim = auto; }
+  const d = (a, b) => Math.max(0, Math.round((a || 0) - (b || 0)));
+  return { gold: d(S.gold, b0.gold), shards: d(S.shards, b0.shards), tomes: d(S.tomes, b0.tomes), ptomes: d(S.ptomes, b0.ptomes), fer: d(S.mats.fer, b0.mats.fer), essence: d(S.mats.essence, b0.mats.essence), cendre: d(S.mats.cendre, b0.mats.cendre),
+    gems: d(Object.values(S.gems || {}).reduce((a, b) => a + b, 0), b0.gems), items: S.inv.filter(i => !had.has(i.id)).sort((a, b) => a.rar - b.rar), chest };
+}
+ACT.butinTake = () => {
+  const R = butinTakeAll(); save(); renderHud(); butinBadge(); const chips = [], chip = (ic, c, v, n) => { if (v) chips.push(`<span class="rchip" style="--d:${chips.length * 70}ms">${ico(ic, c, 20)}<b data-count="${v}">+${fmt(v)}</b><small>${n}</small></span>`); };
+  chip("coin", "#e8c060", R.gold, "or"); chip("shard", "#c090ff", R.shards, R.shards > 1 ? "éclats" : "éclat"); chip("book", "#9ad0ff", R.tomes, R.tomes > 1 ? "tomes" : "tome"); chip("paw", "#c8a070", R.ptomes, "tomes de compagnon"); chip("gem", "#ff9ab0", R.gems, R.gems > 1 ? "gemmes" : "gemme"); chip("iron", "#a8a8a8", R.fer, "ferraille"); chip("essence", "#8ab8ff", R.essence, "essence"); chip("ember", "#ff8a4a", R.cendre, "cendre");
+  const slow = S.opts.quick ? 0 : 1, best = {}; // meilleur porteur de chaque objet
+  for (const it of R.items) { const L = S.heroes.filter(h => canEquip(h, it)).map(h => ({ h, D: gearDelta(h, it) })).sort((a, b) => b.D.score - a.D.score)[0]; if (L && L.D.score > 0) best[it.id] = L.h; }
+  modal(`<h2>${ico("chest", "#e8c878")} ${R.chest && R.chest.tenth ? "Dixième coffre !" : "Votre butin"}</h2>${chips.length ? `<div class="rchips">${chips.join("")}</div>` : ""}
+    ${R.items.map((i, k) => { const D = slow * (450 + k * 380), h = best[i.id]; return `<div class="lootc rev r${i.rar}" style="--rc:${RARITY[i.rar].c};--d:${D}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0"><b class="rar${i.rar}">${gearName(i)}</b><div class="tiny dim">${RARITY[i.rar].n}${i.cls ? " · " + CLASSES[i.cls].n : ""} — ${itemLine(i)}</div>${h ? `<div style="margin-top:6px"><button class="btn sm gold" data-a="butinEquip" data-v="${i.id}:${h.id}">${ico("up", "#8ad06a", 12)}Équiper ${esc(h.name.split(" ")[0])}</button></div>` : ""}</div></div>`; }).join("")}
+    <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false });
+  countUp($("#modal")); sfx("open"); if (R.gold) setTimeout(() => sfx("coin"), 260);
+  R.items.forEach((i, k) => { if (i.rar >= 3) setTimeout(() => { if (!$("#modal").hidden) { sfx(i.rar >= 5 ? "level" : "win"); buzz(i.rar >= 5 ? [30, 40, 80] : [20]); } }, slow * (450 + k * 380) + 120); });
+};
+ACT.butinEquip = (v, el) => { const [iid, hid] = v.split(":"), it = S.inv.find(i => i.id === iid), h = heroById(hid); if (!it || !h || !canEquip(h, it)) return; let sl; if (it.kind === "tr" && h.gear.tr1 && h.gear.tr2) sl = h.gear.tr1.rar <= h.gear.tr2.rar ? "tr1" : "tr2"; const old = h.gear[sl || it.kind]; if (old && old.lock) return toast("L'objet porté est verrouillé.", "bad"); if (equip(h, it, sl) === false) return toast("Ce héros porte déjà ce bibelot.", "bad"); sfx("forge"); save(); const b = document.querySelector(`#modal [data-a="butinEquip"][data-v="${v}"]`); if (b) b.outerHTML = `<span class="small good">✓ Équipé sur ${esc(h.name.split(" ")[0])}</span>`; };
+// le bouton lui-même : un coffre, un nombre quand quelque chose attend
+function butinBadge() { const b = document.querySelector(".immlamp"); if (!b) return; const n = butinCount(); b.classList.toggle("has", n > 0); let i = b.querySelector("em"); if (n && !i) { i = document.createElement("em"); b.appendChild(i); } if (i) { if (n) i.textContent = n; else i.remove(); } }
+{ const bh = SCREENS.bastion.html; SCREENS.bastion.html = function () { if (immersOn()) UI.hubOpen = false; return bh.apply(this, arguments).replace(/<button class="immlamp"[\s\S]*?<\/button>/, () => S.stats && S.stats.runs ? `<button class="immlamp" data-a="butin" title="Butin et défis du jour">${ico("chest", "#ffcf6a", 30)}<small>Butin</small></button>` : ""); }; }
+{ const bm = SCREENS.bastion.mount; SCREENS.bastion.mount = function () { const r = bm && bm.apply(this, arguments); try { butinBadge(); clearInterval(UI._butT); UI._butT = setInterval(() => { if (UI.screen === "bastion") butinBadge(); else clearInterval(UI._butT); }, 30000); } catch (e) { } return r; }; }
+{ const cm = closeModal; closeModal = function () { const r = cm.apply(this, arguments); if (UI.screen === "bastion") setTimeout(() => { try { butinBadge(); } catch (e) { } }, 0); return r; }; }
+
+// ── 2 bis · « Renforcer la compagnie » : équipement, talents et arbre du Bastion en un geste, puis la puissance avant → après ──
+const TAL_ROLE = { tank: ["def", "def", "off", "vol"], soin: ["mas", "mas", "def", "vol"], soutien: ["vol", "mas", "off", "def"], dps: ["off", "off", "omb", "def"] };
+function powerPending() {
+  let gear = 0, tal = 0, tree = 0;
+  for (const h of S.heroes) { tal += Math.max(0, talentPoints(h) - talentSpent(h));
+    for (const kind of ["wpn", "arm", "tr"]) { const L = kind === "tr" ? ["tr1", "tr2"] : [kind]; if (L.every(s => h.gear[s] && h.gear[s].lock)) continue;
+      if (S.inv.some(it => it.kind === kind && canEquip(h, it) && !(kind === "tr" && L.some(s => h.gear[s] && h.gear[s].key === it.key)) && bestScore(h, it) > 1 && (kind !== "tr" || L.some(s => !h.gear[s]) || bestScore(h, it) > Math.min(...L.map(s => bestScore(h, h.gear[s])))))) gear++; } }
+  try { if (gateOpen(GATE_BY.btreeAdd)) tree = btreeFree(); } catch (e) { }
+  return { gear, tal, tree, n: gear + tal + tree };
+}
+function powerAll() {
+  const P0 = S.heroes.map(h => [h, heroPower(h)]);
+  for (const h of S.heroes) { const W = TAL_ROLE[CLASSES[h.cls].role] || TAL_ROLE.dps; let n = talentSpent(h), g = 0; while (talentPoints(h) > talentSpent(h) && g++ < 2000) if (!talentAdd(h, W[n++ % W.length])) break; }
+  try { if (gateOpen(GATE_BY.btreeAdd)) { const K = ["vigueur", "or", "xp", "potion", "lueur"]; let g = 0; while (btreeFree() > 0 && g++ < 500) { const k = K.filter(x => btree(x) < BTREE[x].max).sort((a, b) => btree(a) - btree(b))[0]; if (!k || !btreeAdd(k)) break; } } } catch (e) { }
+  const E = autoEquipAll(0);
+  return { items: E.length, L: P0.map(([h, a]) => ({ h, a, b: heroPower(h) })).filter(x => x.b !== x.a).sort((x, y) => (y.b - y.a) - (x.b - x.a)) };
+}
+ACT.powerAll = () => {
+  const R = powerAll(); save(); renderHud(); const mx = Math.max(1, ...R.L.map(x => x.b));
+  modal(`<h2>${ico("up", "#8ad06a")} Compagnie renforcée</h2>${R.L.length ? `<div class="xprs one">${R.L.slice(0, 12).map(({ h, a, b }) => `<div class="xpr">${canvasSlot("xp:" + h.id, 40, 40)}<div class="xpb"><div class="row sp" style="flex-wrap:nowrap"><b>${esc(h.name.split(" ")[0])}</b><span class="tiny">Puissance ${fmt(a)} → <b class="${b >= a ? "good" : "bad"}">${fmt(b)}</b></span></div><div class="xpt"><i style="--a:${(100 * a / mx).toFixed(1)}%;--b:${(100 * b / mx).toFixed(1)}%"></i></div></div></div>`).join("")}</div>` : `<p class="small dim">Vos héros sont déjà au mieux.</p>`}
+    <p class="tiny dim" style="text-align:center">Meilleur équipement porté (objets verrouillés gardés), talents répartis selon le rôle de chacun.</p>
+    <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false, mount: xpPaint });
+  sfx("level"); buzz([20, 40, 60]);
+};
+
+// ── 3 · bâtiments : l'explication tient dans la page à la première visite, l'amélioration sur une ligne ──
+guideShow = () => false;
+function bldFooterLine(k) {
+  const c = bldCost(k), l = S.bld[k]; if (!c) return `<div class="bldft"><b>${bldName(k)}</b><span class="small good">Niveau maximal</span></div>`;
+  const adv = bldAdvOk(k), pay = canPay(c), gain = { taverne: "plus de recrues, mieux aguerries", forge: `palier ${roman(l + 1)}, améliorations jusqu'à +${(l + 1) * 2}`, chapelle: "une potion de plus par expédition", academie: `compétences jusqu'au rang ${l + 1}`, menagerie: "plus de compagnons", fonderie: `${fmt(fonderieRateAt(l + 1))} or par heure` }[k] || "";
+  const need = !adv ? `Niveau d'aventure ${bldAdvReq(k)} requis` : !pay ? (S.gold < c.gold ? `Il manque ${fmt(c.gold - S.gold)} or` : `Il manque ${c.shards - (S.shards || 0)} éclats`) : "";
+  return `<div class="bldft ${adv && pay ? "ok" : ""}"><div class="bft"><b>Niveau ${l} → ${l + 1}</b><small>${gain}</small>${need ? `<small class="bfn">${need}</small>` : ""}</div><button class="btn sm ${adv && pay ? "gold" : "ghost off"}" data-a="upBld" data-v="${k}">${fmt(c.gold)} ${ico("coin", "#e8c060", 14)}${c.shards ? ` ${c.shards} ${ico("shard", "#c090ff", 14)}` : ""}</button></div>`;
+}
+{ const bf = bldFooter; bldFooter = function (k) { let s = ""; try { s = bf.apply(this, arguments).replace(/<div class="sep"><\/div><div class="row sp"><div><b>[\s\S]*$/, ""); } catch (e) { }
+    return `${s.trim() ? `<details class="lmore"><summary>Bonus du bâtiment</summary>${s}</details>` : ""}${bldFooterLine(k)}`; }; }
+{ const ob = openBuilding; openBuilding = function (k) { const r = ob.apply(this, arguments);
+    try { const box = $("#modal .box"); if (!box || $("#modal").hidden || UI.bldOpen !== k) return r; const lore = box.querySelector("p.lore"); S.guideSeen = S.guideSeen || {};
+      if (GUIDE_FIRST[k] && lore && (!S.guideSeen[k] || UI._gFirst === k)) { S.guideSeen[k] = 1; UI._gFirst = k; lore.className = "small gfirst"; lore.innerHTML = frTypo(GUIDE_FIRST[k].join(" ")); } else if (lore) lore.classList.add("bldlore");
+      const foot = box.querySelector(".bldft"), det = foot && foot.previousElementSibling && foot.previousElementSibling.matches("details.lmore") ? foot.previousElementSibling : foot;
+      const fold = (el, t) => { if (!el || !det) return; const d = document.createElement("details"); d.className = "lmore bfold"; d.innerHTML = `<summary>${t}</summary>`; el.before(d); d.appendChild(el); det.before(d); };
+      const panel = re => [...box.querySelectorAll(".panel")].find(p => p.querySelector("h3") && re.test(p.querySelector("h3").textContent));
+      if (k === "fonderie") fold(panel(/Marché des éclats/), "Marché des éclats");
+      if (k === "menagerie") { const c = box.querySelector("[data-pcoll]"); if (c && det) det.before(c); }
+      if (k === "taverne" && !wheelReady()) { const b = box.querySelector('[data-a="wheel"]'), c = b && b.closest(".card"); if (c) c.remove(); }
+    } catch (e) { console.warn("bâtiment", e); } return r; }; }
+{ const g0 = go; go = function () { UI._gFirst = null; return g0.apply(this, arguments); }; }
+
+// ── 4 · objectif : le lieu en grand, la force du groupe en dessous, « Partir » en vrai bouton ──
+{ const nh = nextGoalHTML; nextGoalHTML = function () { let h = nh.apply(this, arguments); if (!h || /nextgoal first/.test(h)) return h;
+    try { const g = nextGoal(); if (g && g.a === "goalGo" && g.hot) { const R = regionById(g.v), rl = recLevel(R.id, 0), T = S.heroes.map(x => x.lvl).sort((a, b) => b - a).slice(0, 4), av = Math.round(T.reduce((a, b) => a + b, 0) / Math.max(1, T.length)), ok = av >= rl;
+        h = h.replace(/<i>[^<]*<\/i><b>[\s\S]*?<\/b>(<small>[\s\S]*?<\/small>)?/, () => `<i>${R.sub || "Prochain objectif"}</i><b>${R.n}</b><small class="${ok ? "good" : ""}">${ok ? "Gardien à votre portée" : `Vos héros : niv. ${av} · conseillé ${rl}`}</small>`); } } catch (e) { }
+    return h; }; }
+
+// ── 5 · bilan : le bouton principal est la suite logique ──
+{ const rh = SCREENS.results.html; SCREENS.results.html = function (res) { let s = rh.apply(this, arguments);
+    try { s = s.replace(/(data-a="quickStart"[^>]*>[\s\S]*?Repartir)[^<]*(<\/button>)/, "$1$2"); if (!res || res.outcome === "wipe" || UI._wasFlash || S.run) return s; const T = S.heroes.map(x => x.lvl).sort((a, b) => b - a).slice(0, 4), av = T.reduce((a, b) => a + b, 0) / Math.max(1, T.length);
+      const nx = REGIONS.find(r => r.id !== "abime" && regionUnlocked(r.id) && !(S.prog[r.id] && S.prog[r.id].clears)); let b = "";
+      if (res.outcome === "victory" && nx && nx.id !== res.region && av >= recLevel(nx.id, 0) - 2) b = `<button class="btn main" data-a="goalGo" data-v="${nx.id}">${ico("map")}Chapitre suivant</button>`;
+      else if (res.outcome === "victory" && res.threatUp && av >= recLevel(res.threatUp.region, res.threatUp.t) - 3) b = `<button class="btn main" data-a="goalGo" data-v="${res.threatUp.region}:${res.threatUp.t}">${ico("skull")}Menace ${THREAT_N[res.threatUp.t]}</button>`;
+      const again = /<button class="btn" data-a="quickStart"[^>]*>[\s\S]*?<\/button>/;
+      if (b) s = s.replace(again, ""); else if (again.test(s)) s = s.replace(again, m => { b = `<button class="btn main" data-a="quickStart">${ico("map")}Repartir</button>`; return ""; });
+      if (b) s = s.replace(/<button class="btn main" data-go="bastion">([\s\S]*?)<\/button>/, (m, x) => `<button class="btn" data-go="bastion">${x}</button>${b}`); } catch (e) { } return s; }; }
+
+// Objectifs : les talents de toute la compagnie tiennent sur une ligne
+{ const ga = goalsAll; goalsAll = function () { const G = ga.apply(this, arguments), T = G.filter(g => g.a === "goalTalent"); if (T.length < 2) return G; const n = S.heroes.reduce((a, h) => a + Math.max(0, talentPoints(h) - talentSpent(h)), 0), i = G.indexOf(T[0]); const L = G.filter(g => g.a !== "goalTalent"); L.splice(i, 0, Object.assign({}, T[0], { t: `${n} points de talent à dépenser`, d: "Répartis d'un geste selon le rôle de chacun.", a: "powerAll", v: "" })); return L; }; }
+// « Repartir » dit où il mène quand ce n'est pas la destination de l'objectif
+{ const nh = nextGoalHTML; nextGoalHTML = function () { const h = nh.apply(this, arguments); try { const g = nextGoal(), P = S.lastExpe; if (h && g && (!P || (/Gardien à votre portée/.test(h) && String(g.v) !== P.region))) return h.replace(/data-a="quickStart"[^>]*>/, m => `data-a="${g.a}" data-v="${esc(String(g.v == null ? "" : g.v))}">`).replace("<b>Repartir</b>", `<b>${g.a === "goalGo" ? "Partir" : "Voir"}</b>`); if (!h || !P || !g || String(g.v).split(":")[0] === P.region) return h; return h.replace("<b>Repartir</b></span>", `<b>Rejouer</b><i class="ngr">${esc(regionById(P.region).n.replace(/^(Le|La|Les) /, ""))}</i></span>`); } catch (e) { return h; } }; }
 /* PlayDrop : actif seulement dans la version publiée sur PlayDrop (window.CC_PD, posé par pd/mkpd.sh, qui charge aussi le SDK).
    – sauvegarde en ligne : la partie suit le joueur d'un appareil à l'autre (sdk.me.appData, code compressé CC1) ;
    – classements : profondeur de l'Abîme, niveau d'aventure, chapitres vaincus ;

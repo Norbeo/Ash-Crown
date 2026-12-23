@@ -77,7 +77,7 @@ ACT.guideOff = () => { S.opts.noGuide = 1; save(); closeModal(); toast("Tutoriel
 { const ob9 = openBuilding; openBuilding = (k, tab) => { if (guideShow(k, () => ob9(k, tab))) return; return ob9(k, tab); }; }
 { const em0 = SCREENS.expe.mount; SCREENS.expe.mount = (...a) => { const r = em0 && em0(...a); if (!S.run) setTimeout(() => guideShow("porte"), 300); return r; }; }
 ACT.guideRead = k => modal(guideHTML(k, `<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-a="closeModal">Fermer</button></div>`));
-ACT.guideReset = () => { S.guideSeen = {}; S.opts.noGuide = 0; save(); toast("Les tutoriels se rouvriront à la prochaine entrée dans chaque bâtiment."); refresh(); };
+ACT.guideReset = () => { S.guideSeen = {}; S.opts.noGuide = 0; save(); toast("Le rôle de chaque bâtiment sera rappelé à la prochaine visite."); refresh(); };
 function guideCodexHTML() { const seen = S.guideSeen || {};
   return `<p class="small dim">Le rôle de chaque lieu du Bastion. Touchez une fiche pour la relire.</p><div class="grid" style="--min:240px">${Object.entries(GUIDE).map(([k, G]) => `<div class="card" data-a="guideRead" data-v="${k}"><b>${ico(G.ic, "#e8c878", 14)} ${G.n}</b><div class="tiny dim">${seen[k] ? "Lu" : "Pas encore lu"}</div></div>`).join("")}</div><div class="row" style="margin-top:10px"><button class="btn sm ghost" data-a="guideReset">${S.opts.noGuide ? "Réactiver les tutoriels" : "Revoir les tutoriels à la prochaine entrée"}</button></div>`; }
 { const ch3 = SCREENS.codex.html; SCREENS.codex.html = () => { let h = ch3(); const on = UI.codexTab === "guide";

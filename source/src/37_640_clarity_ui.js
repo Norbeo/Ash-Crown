@@ -83,8 +83,7 @@ function nearHTML() {
     return h.replace(/<b>Histoire\s*:\s*([a-zé])/, (m, c) => "<b>" + c.toUpperCase()).replace(/<b>Histoire\u00a0:\s*([a-zé])/, (m, c) => "<b>" + c.toUpperCase()); }; }
 { const as = anselmeSays; anselmeSays = function () { if ($("#nextgoal")) return; return as.apply(this, arguments); }; }
 { const bm = SCREENS.bastion.mount; SCREENS.bastion.mount = function () { const r = bm && bm.apply(this, arguments);
-    try { if (S && !S.run && S.stats && !S.stats.runs) { const p = document.querySelector('#view .hot[data-v="porte"]'); if (p) p.classList.add("guidehot"); }
-      const lp = document.querySelector(".immlamp"); if (lp && !lp.querySelector("small")) lp.insertAdjacentHTML("beforeend", "<small>Menus</small>"); } catch (e) { } return r; }; }
+    try { if (S && !S.run && S.stats && !S.stats.runs) { const p = document.querySelector('#view .hot[data-v="porte"]'); if (p) p.classList.add("guidehot"); } } catch (e) { } return r; }; }
 
 // ── 3 · premier combat : on apprend en jouant (3 étapes), le reste s'explique quand cela arrive ──
 COACH.length = 0;

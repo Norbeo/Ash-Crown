@@ -85,5 +85,5 @@ ACT.ngStart = () => {
   newGame(NG.pet, { hardcore: NG.hard, diff: NG.diff, classes: NG.cls, heroes: NG.heroes });
   save(); sfx("bell"); musicPlay("bastion");
   go("bastion");
-  setTimeout(() => modal(`<h2>${ico("castle")} Le Dernier Bastion</h2><p class="lore">Les murs tiennent encore. Pour combien de temps ?</p><p>Votre objectif : franchir la <b>Porte</b> pour mener des expéditions, rapporter or et équipement, puis faire grandir le Bastion.</p><ul class="small"><li><b>Combat</b> : chaque héros agit selon sa vitesse. Sa <b>position</b> (rangs 1 à 4) décide de ses compétences.</li><li>Les ennemis montrent leur <b>intention</b> au-dessus de leur tête : anticipez !</li><li>Un héros à 0 PV est <b>à l'agonie</b> : soignez-le vite.</li><li>Au niveau ${EVO_LVL}, chaque héros peut <b>évoluer</b> vers l'une de ses deux voies.</li></ul><div class="row" style="justify-content:flex-end"><button class="btn main" data-a="closeModal">Compris</button></div>`), 500);
+  S.guideSeen = S.guideSeen || {}; S.guideSeen.porte = 1; // plus de fenêtre d'accueil : l'objectif du Bastion montre la Porte, le premier combat s'apprend en jouant
 };

@@ -490,7 +490,7 @@ body:not(.ukoff) #coach{border-style:solid;border-color:transparent;border-width
 body:not(.ukoff) #coach b.gold{font-family:var(--f-head);font-size:17px}
 </style>
 
-<style>@media (max-width:700px){body:not(.ukoff) #modal .box.frame{min-height:min(78vh,640px)}}</style>
+
 <style>
 /* 21 nov. : ergonomie */
 #modal .tabs.fsub{margin-top:-2px;padding-left:10px;border-left:2px solid #c9a24a55}
@@ -657,7 +657,7 @@ h2{font-size:1.15em}
 </style>
 <style>
 /* mode Immersion (27 nov.) */
-body.immersion:not(.uiopen) .hubrail,body.immersion:not(.uiopen) #nextgoal,body.immersion .hrail>i,body.immersion #nav .badge{display:none!important}
+body.immersion:not(.uiopen) .hubrail,body.immersion .hrail>i,body.immersion #nav .badge{display:none!important}
 body.immersion.uiopen .hubrail,body.immersion.uiopen #nextgoal{animation:calmin .4s ease-out both}
 .immlamp{position:fixed;left:14px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px);z-index:8;width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;
  background:radial-gradient(circle,#ffb04a33 0,#0000 65%);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 8px #ff9a3a88);animation:lamp 3.2s ease-in-out infinite}
@@ -756,4 +756,65 @@ input[type=range]{accent-color:#a8783a;width:min(200px,45vw)}
 #boot .gtitle,.titlebox .gtitle{font-family:"Cinzel",serif!important;font-weight:900!important;font-size:clamp(40px,11vw,80px)!important;line-height:.95!important;letter-spacing:.04em!important;color:#f2cf8a!important;margin:8px 0 0!important;text-transform:none!important;text-shadow:0 2px 0 #3a1a08,0 4px 8px #000,0 0 26px #ff7a2aaa,0 0 60px #ff5a1a55;animation:logo 4s ease-in-out infinite}
 #boot .gtitle small,.titlebox .gtitle small{display:block;font-family:var(--f-body)!important;font-style:italic;font-weight:600;font-size:.3em!important;letter-spacing:.3em!important;text-transform:uppercase;color:#c8a070!important;text-shadow:0 0 10px #000;margin-top:8px!important}
 @media (max-height:560px){#boot .gtitle,.titlebox .gtitle{font-size:clamp(26px,9vh,48px)!important}}
+</style>
+<style>
+/* ===== Clarté (23 déc.) ===== */
+:root{--title:"Cinzel",serif}
+#modal .stickgo,#modal .box>.row:last-child:has(>.btn.main,>.btn.gold){box-shadow:0 18px 0 #17110e}
+body[data-scr=bastion]:has(#nextgoal) #toasts{bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 84px)!important}
+body[data-scr=map] #toasts{bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 150px)!important}
+@media (max-width:700px){.hubrail .hrail>span{font-size:9.5px!important;letter-spacing:0!important}}
+.stickgo{position:sticky;bottom:-10px;z-index:4;justify-content:flex-end;margin:10px -4px -10px;padding:16px 4px 12px;background:linear-gradient(#17110e00,#17110e 34%)}
+#modal .box>.row:last-child:has(>.btn.main,>.btn.gold):not(.stickgo){position:sticky;bottom:-10px;z-index:4;margin-bottom:-10px;padding:14px 0 12px;background:linear-gradient(#17110e00,#17110e 34%)}
+#view .stickgo{bottom:0;background:linear-gradient(#0b080600,#0b0806f2 38%)}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 8px}
+.rchip{display:flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid #6a4e2e;border-radius:4px;background:#0c0908b0;animation:popin .4s cubic-bezier(.2,1.5,.4,1) var(--d,0ms) both}
+.rchip b{font-size:17px;color:#ffe2a0;font-variant-numeric:tabular-nums}.rchip small{font-size:11.5px;color:#b8a88c}
+@keyframes popin{from{opacity:0;transform:translateY(8px) scale(.85)}to{opacity:1;transform:none}}
+.xprs{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:4px 0 8px}
+.xpr{display:flex;align-items:center;gap:8px;min-width:0}.xpr canvas{width:40px;height:40px;flex:none;border-radius:4px}.xpb{flex:1;min-width:0}.xpb b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xpb .tiny{white-space:nowrap}
+.xpt{display:block;height:7px;border-radius:4px;background:#00000080;border:1px solid #4a3826;overflow:hidden;margin-top:3px}
+.xpt i{display:block;height:100%;width:var(--b);background:linear-gradient(90deg,#8a5a1e,#ffcf6a);animation:xpfill 1s cubic-bezier(.2,.8,.3,1) .35s both}
+@keyframes xpfill{from{width:var(--a)}to{width:var(--b)}}
+.xpr.up canvas{box-shadow:0 0 0 2px #ffcf6a,0 0 16px #ffb04a}.xpr.up .xpt i{background:linear-gradient(90deg,#ffb04a,#fff0c0)}
+.lootc{display:flex;gap:10px;align-items:flex-start;padding:9px;margin:6px 0;border:1px solid color-mix(in srgb,var(--rc) 45%,#2a1e16);border-left:3px solid var(--rc);border-radius:4px;background:linear-gradient(100deg,color-mix(in srgb,var(--rc) 16%,#0c0908),#0c0908 60%);position:relative;overflow:hidden;animation:popin .45s cubic-bezier(.2,1.3,.4,1) var(--d,0ms) both}
+.lootc:not(.r0):not(.r1)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#0000 38%,color-mix(in srgb,var(--rc) 55%,#fff) 50%,#0000 62%);transform:translateX(-120%);opacity:.55;animation:gleam 1.1s ease-out calc(var(--d,0ms) + 300ms) 1 both}
+@keyframes gleam{to{transform:translateX(120%)}}
+.ladv{margin-top:7px}.lbest{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border:0!important;background:none!important;padding:0!important;margin:0!important}.lbest .eqcmp{width:100%}.lbest .eqcmp:empty{display:none}.lwhy{display:flex;gap:4px;flex-wrap:wrap}
+.lmore{margin-top:6px}.lmore>summary{cursor:pointer;font-size:12.5px;color:#c8b088;padding:7px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#6a5236}
+.lmore.bilan>summary{text-align:center;font-size:14px;padding:12px 0}
+.nearh{text-align:center;margin:14px 0 6px}
+.near{display:flex;flex-direction:column;gap:6px}
+.nearc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 11px;border:1px solid #5a4228;border-radius:4px;background:#0d0a08c0;color:var(--txt);font-family:var(--f-body);cursor:pointer;animation:popin .4s var(--d,0ms) both}
+.nearc:active{transform:scale(.985)}.nearc .nct{flex:1;min-width:0;display:block}.nearc b{display:block;font-size:14px;color:#ffe9c0}.nearc small{font-size:12px;color:#b8a88c}.nearc .ncp{font-weight:700;color:#e8c878;font-size:13px;font-variant-numeric:tabular-nums}
+.nearc.ok{border-color:#c89a48;box-shadow:inset 0 0 18px #c89a4822}.nearc.ok .ncp{color:#1a100a;background:#e8c060;border-radius:3px;padding:3px 8px}
+body:has(#modal:not([hidden])) .bosskill{display:none}
+/* objectif : à côté de la lanterne */
+.nextgoal .ngk img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid #8a6a3a}
+body.immersion .nextgoal{left:76px;right:8px;width:auto;max-width:460px;transform:none;bottom:8px}
+body.immersion .nextgoal b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nextgoal.first small{display:block!important;white-space:normal}.nextgoal.first{animation:ngpulse 1.8s ease-in-out infinite}
+@keyframes ngpulse{50%{filter:brightness(1.35) drop-shadow(0 0 12px #ffb04a)}}
+.immlamp small{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font:600 10.5px var(--f-body);color:#ecd9b0;text-shadow:0 1px 3px #000,0 0 6px #000}
+.guidehot::before{content:"";position:absolute;inset:-4% -6%;border-radius:12px;background:radial-gradient(closest-side,#ffb84a55,#ffb84a00);animation:ghp 1.5s ease-in-out infinite;pointer-events:none}
+.guidehot::after{content:"";position:absolute;left:50%;top:-58px;width:0;height:0;border:13px solid transparent;border-top:18px solid #ffcf6a;border-bottom:0;transform:translateX(-50%);filter:drop-shadow(0 2px 4px #000) drop-shadow(0 0 8px #ff9a3a);animation:gha .8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes ghp{50%{opacity:.35;transform:scale(1.08)}}@keyframes gha{to{top:-44px}}
+/* combat : commandes nommées */
+#cb-tr .btn:has(small){flex-direction:column;gap:0;min-width:52px;padding:3px 4px!important;line-height:1.05}#cb-tr .btn small{font:600 10px var(--f-body);letter-spacing:0;text-transform:none;color:#d8c8a8}
+#cb-tr .btn:has(small) span:not(.ic){font-size:11px}
+#cbar .sk{overflow:hidden}#cbar .sk>span:not(.ic):not(.rk):not(.cd){max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+@media (orientation:portrait) and (max-width:700px){
+ #cbar #cb-skills.skills{flex-wrap:wrap;gap:5px;justify-content:center}
+ #cbar #cb-skills .sk:not(.skq):not(.skx):not(.skmore),#cbar.more #cb-skills .sk.skx.ult{width:calc((100vw - 42px)/4)!important;max-width:none!important;min-height:64px;font-size:11px;line-height:1.1;padding:4px 3px}
+ #cbar #cb-skills.hasult .sk:not(.skq):not(.skx):not(.skmore){width:calc((100vw - 48px)/5)!important;font-size:10px}
+ #cbar #cb-skills .sk .ic.skic{width:32px;height:32px}
+ #cbar #cb-skills .sk.skq,#cbar #cb-skills .sk.skmore,#cbar.more #cb-skills .sk.skx:not(.ult){flex-direction:row;gap:6px;width:calc((100vw - 38px)/3)!important;max-width:none!important;min-height:42px;font-size:12px;padding:2px 6px}
+ #cbar #cb-skills .sk.skq .ic,#cbar #cb-skills .sk.skmore .ic,#cbar.more #cb-skills .sk.skx:not(.ult) .ic{width:22px;height:22px}}
+body.coach1 #cb-skills{outline:none;box-shadow:none}
+#coach.at-hero{top:auto;bottom:calc(env(safe-area-inset-bottom) + 212px)}
+@media (orientation:landscape){#coach.at-hero{left:max(12px,4vw);transform:none;bottom:auto;top:16%;width:min(330px,40vw)}}
+@media (orientation:portrait) and (max-width:700px){#cb-tl{margin-top:22px}}
+#coach.act{pointer-events:none}#coach.act button,#coach.act .gl{pointer-events:auto}
+@media (max-width:360px){.xprs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rchip,.lootc,.nearc,.guidehot::before,.guidehot::after,.nextgoal.first,.xpt i,.lootc::after{animation:none!important}}
 </style>

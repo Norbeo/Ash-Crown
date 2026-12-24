@@ -13,8 +13,10 @@
 - Publication : GitHub Pages uniquement (plus d'artefact Claude, Morphy en pause).
 - Vanilla JS + Canvas 2D, PWA. Code dans `source/src/` (`NN_XXX_nom.js`, concaténé par ordre de nom : 00–08 logique testable sous node, 10–39 rendu et interface). `test/dups.js` refuse une fonction déclarée deux fois : envelopper ou modifier l'original.
 
-### En attente
-- Monstres refaits avec Canva. **Rien n'est intégré sans l'accord de l'utilisateur.**
+- Poses de combat animées (v0.286) : héros, monstres et compagnons, sans illustration de plus.
+
+### Monstres refaits avec Canva
+- **Rien n'est intégré sans l'accord de l'utilisateur.**
   - Planche A (MAHeoy5yEKU, page 81 de `DAHcKJo9J4U`) : 8 monstres intégrés ; L'Enfant de la Graine garde son image actuelle.
   - Planche B (MAHepCh7cbA, page 82) : 7 monstres intégrés le 24 déc. (v0.286). Horloger fou et Père des corbeaux gardés tels quels.
   - Chaîne : `greycut.py` → `mkmon.py` → `cx1.py` (voir CLAUDE.md).

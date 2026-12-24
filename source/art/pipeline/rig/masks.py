@@ -4,7 +4,7 @@ sys.path.insert(0, '/tmp/sam/repo'); sys.path.insert(0, os.path.dirname(os.path.
 import torch; torch.set_num_threads(2)
 from PIL import Image, ImageOps
 from mobile_sam import sam_model_registry, SamPredictor
-from points import expand, rmax, LIM, CAP, BOX, OUT, COL
+from points import expand, rmax, LIM, CAP, STAFF, BOX, POLY, OUT, COL
 A = '/home/claude/ash-crown/source/assets/hero_'; O = '/tmp/work/rig/mask/'; os.makedirs(O, exist_ok=True)
 flip = set(l.strip() for l in open('/home/claude/ash-crown/source/art/flip.txt') if l.strip() and l[0] != '#')
 P = SamPredictor(sam_model_registry['vit_t'](checkpoint='/tmp/sam/mobile_sam.pt').eval()); R = expand(); pat = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -44,7 +44,11 @@ for k in sorted(R):
             if re.search(rx, k):
                 for u0, u1, r in L: lim[(u >= u0) & (u < u1)] = r*s
                 break
+        if k in STAFF: lim[yy > (STAFF[k][1]+6)*s] = 0
         mm = mm & (dl < lim)
+        if k in STAFF and i == 0: q = STAFF[k]; mm |= (seg((H, W), np.array(q[:2], np.float32)*s, np.array(q[2:4], np.float32)*s) < (q[4] if len(q) > 4 else 2.3)*s) & (al > 60)
+        for rx, n, only, pg in POLY:
+            if n == i and re.search(rx, k): pm = cv2.fillPoly(np.zeros((H, W), np.uint8), [np.array([(x*s, y*s) for x, y in pg], np.int32)], 1); mm = ((mm & (cv2.dilate(pm, np.ones((9, 9), np.uint8)) > 0) if only else mm) | (pm > 0)) & (al > 20)
         if i == 0:
             f = re.search(r'_t(\d+)$', k); f = int(f.group(1)) if f else 6; f = (f-1)/4 if f <= 5 else (f-6)/4
             for rx, a0, a1, r in CAP:
@@ -54,7 +58,8 @@ for k in sorted(R):
         for rx, d0, fn, how in COL:
             if re.search(rx, k):
                 c = rgb.astype(np.float32); ok = fn(c[..., 0], c[..., 1], c[..., 2]) & (al > 12)
-                if how == 'seul': mm = cv2.dilate((ok & (dl < d0*s)).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+                if how == 'clair': mm &= (u < .3) | (cv2.dilate(ok.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0)
+                elif how == 'seul': mm = cv2.dilate((ok & (dl < d0*s)).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
                 else: mm |= ok & (np.hypot(xx-t[0], yy-t[1]) < d0*s) & (u > .3)
         for rx, (x0, y0, x1, y1) in OUT:
             if re.search(rx, k): mm &= ~((xx >= x0*s) & (xx <= x1*s) & (yy >= y0*s) & (yy <= y1*s))

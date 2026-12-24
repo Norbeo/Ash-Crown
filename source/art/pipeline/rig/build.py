@@ -2,7 +2,7 @@
 Repère du JSON : 1 = hauteur de l'illustration, origine en haut à gauche de l'image affichée (regard à droite)."""
 import os, sys, json, re, cv2, numpy as np
 from PIL import Image, ImageOps, ImageFilter
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from points import expand, HANDS, SHIELD, FRONT, pick
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from points import expand, arms, CAPE, HANDS, SHIELD, FRONT, pick
 S = '/home/claude/ash-crown/source/'; M = '/tmp/work/rig/mask/'; HM = 420; AW = 2048
 flip = set(l.strip() for l in open(S + 'art/flip.txt') if l.strip() and l[0] != '#')
 def tidy(k, ms):  # ce qui n'est plus relié au corps une fois l'arme retirée, ou n'est qu'un filet collé à elle, fait partie de l'arme
@@ -21,19 +21,28 @@ def tidy(k, ms):  # ce qui n'est plus relié au corps une fois l'arme retirée, 
         d = [cv2.distanceTransform((m < 110).astype(np.uint8), cv2.DIST_L2, 3) for m in ms]; own = np.argmin(d, 0)
         for i, m in enumerate(ms): m[rest & (own == i)] = 255
     return ms
-R = expand(); al = sorted(f[5:-5] for f in os.listdir(S + 'assets') if f.startswith('hero_')); n3 = lambda p: [round(v / 300, 4) for v in p]
+R = expand(); B = arms(); HA = 300; al = sorted(f[5:-5] for f in os.listdir(S + 'assets') if f.startswith('hero_')); n3 = lambda p: [round(v / 300, 4) for v in p]
 J, items = {}, []
 for k in al:
     e = {}
-    wl = R.get(k, []); ms = tidy(k, [np.array(Image.open(f'{M}{k}_{i}.png').convert('L')) for i in range(len(wl))]) if wl else []
-    for i, w in enumerate(wl):
-        m = Image.fromarray(ms[i]); m = m.resize((round(m.width * HM / m.height), HM), Image.LANCZOS).filter(ImageFilter.GaussianBlur(.5)); a = np.array(m); ys, xs = np.where(a > 24)
-        if len(ys) < 40: continue
+    wl = R.get(k, []); bl = B.get(k, []) if os.path.exists(f'{M}{k}_b0.png') else []; rd = lambda n: np.array(Image.open(f'{M}{k}_{n}.png').convert('L'))
+    ms = tidy(k, [rd(i) for i in range(len(wl))] + [rd(f'b{i}') for i in range(len(bl))]) if wl else []
+    def part(m, h):
+        m = Image.fromarray(m); m = m.resize((round(m.width * h / m.height), h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(.5)); a = np.array(m); ys, xs = np.where(a > 24)
+        if len(ys) < 40: return None
         x0, x1, y0, y1 = max(0, xs.min() - 2), xs.max() + 3, max(0, ys.min() - 2), ys.max() + 3
-        c = m.crop((x0, y0, min(m.width, x1), min(HM, y1))); d = dict(g=n3(w['g']), t=n3(w['t']), o=[round(x0 / HM, 4), round(y0 / HM, 4)], s=[round(c.width / HM, 4), round(c.height / HM, 4)]); e.setdefault('w', []).append(d); items.append((c, d))
+        c = m.crop((x0, y0, min(m.width, x1), min(h, y1))); return c, dict(o=[round(x0 / h, 4), round(y0 / h, 4)], s=[round(c.width / h, 4), round(c.height / h, 4)])
+    for i, w in enumerate(wl):
+        q = part(ms[i], HM)
+        if not q: continue
+        d = dict(g=n3(w['g']), t=n3(w['t']), **q[1]); e.setdefault('w', []).append(d); items.append((q[0], d))
+        if i < len(bl):  # bras articulé : épaule (h), coude (e)
+            q = part(ms[len(wl) + i], HA)
+            if q: d['b'] = dict(h=n3(bl[i][0]), e=n3(bl[i][1]), **q[1]); items.append((q[0], d['b']))
     for key, tab in (('h', HANDS), ('sh', SHIELD), ('f', FRONT)):
         v = pick(tab, k)
         if v: e[key] = [n3(p) for p in v] if key == 'h' else n3(v)
+    if k in CAPE: e['c'] = n3(CAPE[k])
     J[k] = e
 items.sort(key=lambda t: -t[0].height); x = y = rh = 0; pos = []
 for c, d in items:

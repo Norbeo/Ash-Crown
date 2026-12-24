@@ -131,6 +131,12 @@ function heroArt(L) { return artImg(heroArtName(L)) || (L.evo && L.tier >= 6 ? a
 function heroShownName(L) { const n = heroArtName(L); return artImg(n) ? n : "hero_" + L.cls + "_t" + clamp(L.tier || 1, 1, 5); }
 // 7 déc. : ART_META = haut de la tête mesuré au centre du corps → toutes les têtes au même niveau ; plafond pour qu'une arme levée ne dépasse pas trop (image entière ≤ 182 / (1 − 0,25) ≈ 243)
 const HERO_TOP_MAX = .25;
+// charge et décode hors du fil principal les images dont on va avoir besoin tout de suite ; n'attend jamais plus de ms
+function artDecode(names, ms = 700) {
+  if (typeof Image === "undefined") return Promise.resolve(); const t0 = Date.now();
+  const one = n => new Promise(ok => { if (!ART_SET.has(n)) return ok(); const go = () => { const im = artImg(n); if (im) im.decode ? im.decode().then(ok, ok) : ok(); else if (Date.now() - t0 > ms) ok(); else setTimeout(go, 40); }; go(); });
+  return Promise.race([Promise.all([...new Set(names)].map(one)), new Promise(ok => setTimeout(ok, ms))]);
+}
 function heroImgSprite(L, pose, sc, o = {}) {
   let im = heroArt(L); if (!im) return null;
   // 6 déc. : nom de l'image réellement affichée (repli sur le palier V tant que l'armure de voie n'est pas chargée) → bonne hauteur de tête et bon centrage

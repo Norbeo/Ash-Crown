@@ -176,7 +176,7 @@ function genEncounter0(run, node, rng = RNG) {
     // même règle que les gardiens : tant que l'élite du chapitre n'est pas vaincue, c'est elle ; ensuite, au hasard parmi les élites déjà vaincues
     const ref = rng.pick(R.elite), last = (S.lastElite || (S.lastElite = {}))[R.id], won = Object.keys(S.beatenElites || {}).filter(k => MONSTERS[k] && MONSTERS[k].elite);
     const own = R.elite.filter(k => !(S.beatenElites || {})[k]), cand = won.filter(k => k !== last);
-    let ek = run.region !== "abime" && own.length ? rng.pick(own) : cand.length ? rng.pick(cand) : won.length ? rng.pick(won) : ref; const bk = typeof bountyKey === "function" ? bountyKey() : null; if (bk && bk !== last && rng() < .5) ek = bk; S.lastElite[R.id] = ek; // prime : l'élite recherchée se montre souvent
+    let ek = run.region !== "abime" && own.length ? rng.pick(own) : cand.length ? rng.pick(cand) : won.length ? rng.pick(won) : ref; const bk = typeof bountyKey === "function" ? bountyKey() : null; if (bk && bk !== last && ((S.beatenElites || {})[bk] || R.elite.includes(bk)) && rng() < .5) ek = bk; S.lastElite[R.id] = ek; // prime : l'élite recherchée se montre souvent
     out.push({ key: ek, lvl: lvl + 1, f: monNorm(ek, ref), named: run.region !== "abime" && !R.elite.includes(ek) ? 1 : 0 }); ranks += MONSTERS[ek].sz || 1; n = Math.min(n, 3);
     if (node.nestOn) { const e2 = rng.pick(won.filter(k => k !== ek).concat(R.elite.filter(k => k !== ek)).concat([ek])); out.push({ key: e2, lvl: lvl + 1, f: monNorm(e2, ref), named: !R.elite.includes(e2) ? 1 : 0 }); ranks += MONSTERS[e2].sz || 1; n = Math.min(n, 3); } // nid d'élites : deux élites
   }

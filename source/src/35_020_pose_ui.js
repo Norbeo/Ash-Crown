@@ -15,18 +15,19 @@ const POSE_KEYS = ["a", "hx", "hy", "a2", "hx2", "hy2", "lean", "cr", "lu", "tw"
 // ── Façon de se battre selon l'arme ──
 const POSE_STYLE = [[/^hero_berserker_ecorcheur/, "deux"], [/^hero_berserker/, "hache"], [/^hero_chasseur/, "estoc"], [/^hero_exorciste_penitent/, "croix"], [/^hero_exorciste/, "baton"],
   [/^hero_gardien_runes_forge/, "hache"], [/^hero_gardien/, "masse"], [/^hero_hallebardier_garde/, "lance"], [/^hero_hallebardier/, "hampe"], [/^hero_medecin_peste_chirurgien/, "masse"], [/^hero_medecin/, "chaine"],
-  [/^hero_necromancien/, "faux"], [/^hero_ombre/, "dagues"], [/^hero_pretresse/, "baton"], [/^hero_pyromancien_archimage/, "torche"], [/^hero_revenant_spectre/, "masse"], [/^hero_revenant/, "epee"],
+  [/^hero_necromancien_liche/, "fauxl"], [/^hero_necromancien/, "faux"], [/^hero_ombre/, "dagues"], [/^hero_pretresse/, "baton"], [/^hero_pyromancien_archimage/, "torche"], [/^hero_revenant_spectre/, "masse"], [/^hero_revenant/, "epee"],
   [/^hero_sorciere/, "faucille"], [/^hero_templier_inquisiteur/, "epee"], [/^hero_templier/, "masse"], [/^hero_arbaletriere/, "tir"], [/^hero_pyromancien/, "main"], [/^hero_menestrel/, "luth"]];
 // w = armer, s = frapper, g = se défendre, c = incanter. a = angle de l'arme (0 devant, -90 en l'air, 90 vers le sol) ;
 // h = déplacement de la main [avant, haut] ; lean = buste ; cr = genoux fléchis ; lu = pas en avant ; f = main libre ; b = bouclier
 const POSE_SET = {
   masse: { w: { a: -122, k: [-.5, .5], q: -1, lean: -.18, cr: .04, lu: -.06 }, s: { a: 4, k: [.94, -.3], lean: .27, cr: .07, lu: .16, b: [-.02, -.05] }, g: { a: -72, k: [.42, -.3], lean: -.05, cr: .07, lu: .03, b: [.07, .05] }, c: { a: -88, k: [.1, .95], lean: -.07, up: .02 } },
-  epee: { w: { a: -132, h: [-.05, .08], lean: -.2, cr: .04, lu: -.06 }, s: { a: 8, h: [.09, .02], lean: .32, cr: .08, lu: .17 }, g: { a: -100, h: [.08, .06], lean: -.08, cr: .07, lu: .02 }, c: { a: -88, h: [.02, .12], lean: -.06, up: .02 } },
-  hache: { w: { a: -56, h: [-.05, .09], lean: -.24, cr: .04, lu: -.07 }, s: { a: 34, h: [.13, .03], lean: .36, cr: .09, lu: .17 }, g: { a: -34, h: [.03, .07], lean: -.09, cr: .08, lu: .02 }, c: { a: -44, h: [0, .1], lean: -.14, up: .02 } },
+  epee: { w: { a: -122, h: [-.055, .025], lean: -.24, cr: .04, lu: -.06 }, s: { a: 8, h: [.09, .02], lean: .32, cr: .08, lu: .17 }, g: { a: -100, h: [.08, .06], lean: -.08, cr: .07, lu: .02 }, c: { a: -88, h: [.02, .12], lean: -.06, up: .02 } },
+  hache: { w: { a: -40, h: [-.06, .055], lean: -.26, cr: .04, lu: -.07 }, s: { a: 34, h: [.13, .03], lean: .36, cr: .09, lu: .17 }, g: { a: -34, h: [.03, .07], lean: -.09, cr: .08, lu: .02 }, c: { a: -44, h: [0, .1], lean: -.14, up: .02 } },
   croix: { w: { a: -152, h: [-.05, .06], lean: -.2, cr: .04, lu: -.06 }, s: { a: -104, h: [.07, -.01], lean: .42, cr: .09, lu: .18 }, g: { a: -100, h: [.07, .04], lean: -.08, cr: .07, lu: .02 }, c: { a: -104, h: [.03, .08], lean: -.06, up: .02 } },
-  hampe: { w: { a: 26, h: [-.05, .03], lean: -.15, cr: .06, lu: -.08 }, s: { a: 2, h: [.12, .04], lean: .2, cr: .08, lu: .2 }, g: { a: 6, h: [.02, .05], lean: -.09, cr: .08, lu: .02 }, c: { a: -8, h: [0, .08], lean: -.08, up: .02 } },
+  hampe: { w: { a: 26, h: [-.05, .03], lean: -.15, cr: .06, lu: -.08 }, s: { a: 8, h: [.085, .015], lean: .24, cr: .08, lu: .21 }, g: { a: 6, h: [.02, .05], lean: -.09, cr: .08, lu: .02 }, c: { a: -8, h: [0, .08], lean: -.08, up: .02 } },
   lance: { w: { a: -22, h: [-.05, .05], lean: -.13, cr: .06, lu: -.08 }, s: { a: 4, h: [.1, .03], lean: .24, cr: .08, lu: .21 }, g: { a: -66, h: [.03, .02], lean: -.05, cr: .08, lu: .03, b: [.08, .05] }, c: { a: -96, h: [.02, .1], lean: -.05, up: .02 } },
   faux: { rel: 1, w: { a: -28, h: [-.04, .07], lean: -.16, cr: .03, lu: -.05, f: [-.03, .05] }, s: { a: 66, h: [.14, 0], lean: .28, cr: .07, lu: .13, f: [-.05, -.03] }, g: { a: 20, h: [.06, .03], lean: -.09, cr: .06, f: [.03, .05], b: [.06, .05] }, c: { a: 7, h: [.03, .1], lean: -.06, up: .02, f: [.06, .1] } },
+  fauxl: { rel: 1, w: { a: -24, h: [-.03, .03], lean: -.18, cr: .04, lu: -.05 }, s: { a: 56, h: [.07, 0], lean: .3, cr: .07, lu: .16 }, g: { a: 14, h: [.03, .02], lean: -.09, cr: .06 }, c: { a: 5, h: [.01, .05], lean: -.08, up: .025 } },
   baton: { w: { a: -112, h: [-.03, .08], lean: -.13, cr: .03, lu: -.04, f: [-.02, .04] }, s: { a: -28, h: [.1, .02], lean: .26, cr: .06, lu: .12, f: [.02, .02] }, g: { a: -68, h: [.07, .02], lean: -.09, cr: .06, f: [.02, .03] }, c: { a: -78, h: [.05, .13], lean: -.05, up: .025, f: [.05, .07] } },
   torche: { w: { a: -116, h: [-.04, .07], lean: -.15, cr: .03, lu: -.05 }, s: { a: -34, h: [.03, -.01], lean: .3, cr: .07, lu: .17 }, g: { a: -76, h: [.02, .03], lean: -.1, cr: .06 }, c: { a: -84, h: [.02, .11], lean: -.05, up: .025 } },
   faucille: { rel: 1, w: { a: -20, k: [-.6, .12], q: -1, lean: -.15, cr: .03, lu: -.05, f: [.03, .03] }, s: { a: 98, k: [.95, -.28], lean: .26, cr: .07, lu: .15, f: [-.02, 0] }, g: { a: 42, k: [.5, -.12], lean: -.1, cr: .06, f: [.03, .04] }, c: { a: 12, k: [.15, .9], lean: -.05, up: .02, f: [.05, .08] } },
@@ -36,7 +37,7 @@ const POSE_SET = {
   dagues: { w: { a: -48, k: [.55, .1], a2: -128, k2: [-.52, .46], q2: -1, lean: -.14, cr: .1, lu: -.07 }, s: { a: 112, k: [-.05, -.78], a2: 8, k2: [.95, -.3], lean: .26, cr: .1, lu: .2 }, s2: { a: -4, k: [.98, -.08], a2: 138, k2: [-.3, -.75], lean: .3, cr: .11, lu: .22 }, g: { a: -64, k: [.5, -.1], a2: -40, k2: [.62, -.34], lean: -.1, cr: .09, lu: -.02 }, c: { a: -58, k: [.55, .55], a2: -124, k2: [-.55, .5], q2: -1, lean: -.05, up: .02 } },
   tir: { w: { lean: -.04, cr: .05, lu: .02, f: [.03, .04] }, s: { lean: -.12, cr: .04, lu: -.06, f: [-.06, .03] }, g: { lean: -.1, cr: .08, lu: -.03, f: [-.02, .05] }, c: { lean: -.05, up: .015, f: [.02, .035] } },
   main: { w: { lean: -.12, cr: .04, lu: -.05, f: [-.07, .06] }, s: { lean: .2, cr: .05, lu: .13, f: [.1, .04] }, g: { lean: -.12, cr: .06, f: [.01, .1] }, c: { lean: -.06, up: .02, f: [.07, .12] } },
-  luth: { w: { lean: -.12, cr: .04, lu: -.05, f: [-.03, .05] }, s: { lean: .24, cr: .06, lu: .14, f: [.09, .04] }, g: { lean: -.12, cr: .07, f: [.01, .06] }, c: { lean: -.05, up: .02, f: [.03, .07] } },
+  luth: { w: { lean: -.14, cr: .05, lu: -.05, f: [-.008, .018] }, s: { lean: .2, cr: .07, lu: .14, f: [.02, .02] }, g: { lean: -.12, cr: .08, f: [.004, .018] }, c: { lean: -.09, up: .025, f: [.008, .024] } },
   bete: { w: { lean: -.15, cr: .07, lu: -.07, f: [-.05, .05] }, s: { lean: .28, cr: .05, lu: .18, f: [.1, -.02] }, g: { lean: -.1, cr: .08, lu: -.02, f: [.02, .05] }, c: { lean: -.09, up: .03, f: [.03, .09] } },
 };
 // ailes et flottement : [côtés (2 = les deux, 1 = derrière seulement), vitesse, ampleur, flottement]
@@ -77,13 +78,14 @@ function poseGL() {
 function poseRig(sp) {
   const R = sp && sp.rig; if (!R || !R.im) return null;
   const D = RIG[R.nm.replace(/^hero_/, "")], at = D && D.w ? artImg("rig_atlas") : 1; if (!at) return null; // masques pas encore arrivés
-  const H = Math.min(1100, Math.round(R.ih)), W = Math.round(H * R.iw / R.ih), key = R.nm + "|" + (R.key || "") + "|" + Math.round(H / 24);
+  const H = Math.min(1100, Math.round(R.ih)), W = Math.round(H * R.iw / R.ih), pre = R.nm + "|" + (R.key || "") + "|" + (R.hue || "") + "|", key = pre + Math.round(H / 24);
   let r = POSE.rigs.get(key); if (r) { r.use = POSE.n; return r; }
+  for (const q of POSE.rigs.values()) if (q.pre === pre && q.H > H * .9 && q.H < H * 1.6) { q.use = POSE.n; return q; } // découpe déjà prête à une taille voisine (la barre du bas a changé de hauteur, ou préparée sur la carte)
   if (POSE.built === POSE.n) return null; POSE.built = POSE.n; // une découpe par image affichée : pas d'à-coup au début du combat
   const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high";
   x.save(); if (R.flip) { x.translate(W, 0); x.scale(-1, 1); } x.drawImage(R.im, 0, 0, W, H); x.restore();
   if (R.hue) { const k = document.createElement("canvas"); k.width = W; k.height = H; k.getContext("2d").drawImage(c, 0, 0); x.globalCompositeOperation = "color"; x.fillStyle = R.hue; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "destination-in"; x.drawImage(k, 0, 0); x.globalCompositeOperation = "source-over"; }
-  const cuts = [];
+  const cuts = [], hid = [];
   try { if (D && D.w) {
     // couches à détacher : chaque arme, et le bras qui la tient quand il pend le long du corps
     for (const w of D.w) { w.k = "w"; cuts.push({ w, d: w, g: w.g, t: w.t }); if (w.b) cuts.push({ w, d: w.b, g: w.b.h, t: w.g, arm: 1 }); }
@@ -102,8 +104,15 @@ function poseRig(sp) {
       const wd = c.arm ? 1 : Math.max(1, Math.round(H / 330)); for (const [dx, dy] of [[1, 0], [0, 1]]) { const p = m.slice(); for (let j = wd; j < c.bh - wd; j++) for (let i = wd; i < c.bw - wd; i++) { const q = j * c.bw + i; let v = p[q]; for (let k = 1; k <= wd; k++) v = Math.max(v, p[q + k * (dx + dy * c.bw)], p[q - k * (dx + dy * c.bw)]); m[q] = v; } }
       for (let j = 0; j < c.bh; j++) for (let i = 0; i < c.bw; i++) { const q = j * c.bw + i, e = (j + c.y0) * W + i + c.x0; if (m[q] > all[e]) all[e] = m[q]; }
     }
+    // manche caché sous les mains : on le prolonge à partir du morceau visible entre elles
+    if (D.h && /^hero_(berserker_(t|chef)|hallebardier_(t|lansq)|exorciste_penitent)/.test(R.nm)) for (const c of cuts) if (!c.arm) {
+      const [p, q] = D.h, a = Math.atan2(q[1] - p[1], q[0] - p[0]), L = .03 * H, L2 = .06 * H, w = .018 * H, k = document.createElement("canvas"); k.width = Math.ceil(L * 2); k.height = Math.ceil(w * 2); const kx = k.getContext("2d"); kx.translate(L, w); kx.rotate(-a); kx.drawImage(c.k, c.x0 - (p[0] + q[0]) / 2 * H, c.y0 - (p[1] + q[1]) / 2 * H);
+      const x = c.k.getContext("2d"); x.globalCompositeOperation = "destination-over"; for (const h of [p, q]) { x.save(); x.translate(h[0] * H - c.x0, h[1] * H - c.y0); x.rotate(a); x.drawImage(k, -L2, -w, L2 * 2, w * 2); x.restore(); } x.globalCompositeOperation = "source-over"; }
+    // restes à effacer (bas d'un manche qui passe derrière la robe) : repeints comme le reste, mais pas redessinés
+    for (const [x0, y0, x1, y1, hw] of D.x || []) { const c = { hide: 1, w: {}, d: {}, g: [x0, y0], t: [x1, y1] }; c.x0 = Math.max(0, Math.floor((Math.min(x0, x1) - hw) * H) - 2); c.y0 = Math.max(0, Math.floor((y0 - hw) * H) - 2); c.bw = Math.min(W, Math.ceil((Math.max(x0, x1) + hw) * H) + 3) - c.x0; c.bh = Math.min(H, Math.ceil((y1 + hw) * H) + 3) - c.y0; c.m = new Uint8Array(c.bw * c.bh);
+      const ux = (x1 - x0) * H, uy = (y1 - y0) * H, l2 = ux * ux + uy * uy; for (let j = 0; j < c.bh; j++) for (let i = 0; i < c.bw; i++) { const dx = i + c.x0 - x0 * H, dy = j + c.y0 - y0 * H, k = clamp((dx * ux + dy * uy) / l2, 0, 1); if (Math.hypot(dx - ux * k, dy - uy * k) < hw * H) { const z = (j + c.y0) * W + i + c.x0; if (src[z * 4 + 3] > 2) { c.m[j * c.bw + i] = 255; all[z] = 255; } } } hid.push(c); }
     // derrière chaque pièce, on prolonge ce qu'il y a de part et d'autre
-    for (const c of cuts) {
+    for (const c of [...cuts, ...hid]) {
       const dx = c.t[0] - c.g[0], dy = c.t[1] - c.g[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl, tilt = !c.arm && Math.abs(ux) > .5, nx = tilt ? 0 : -uy, ny = tilt ? 1 : ux, far = Math.round(H * (tilt ? .16 : .11)), free = 14, run = Math.max(3, Math.round(H / 80));
       const drape = c.arm ? /^hero_(templier|gardien|chasseur|medecin|revenant)/.test(R.nm) : /^hero_(gardien_runes_(t|thane)|chasseur)/.test(R.nm) || c.w === D.w[0] && !!D.c, edge = c.w === D.w[0] && D.c, wx = c.arm ? ux * .35 : 0; // cape ou manteau qui descend derrière le bras
       let ld = 0; const look = (i, j, g, X, Y, F) => { let a = 0, f1 = 0; for (let q = 1; q < F; q++) { const u = Math.round(i + X * q * g), v = Math.round(j + Y * q * g); if (u < 0 || v < 0 || u >= W || v >= H) { ld = q; return -1; } const z = v * W + u; if (all[z] < free) { if (++a === 2) f1 = z; if (a > run) { ld = q; return !c.arm && src[z * 4 + 3] < 128 && src[f1 * 4 + 3] > 128 ? f1 : z; } } else a = 0; } ld = F; return -1; }; // une bande de tissu étroite compte aussi
@@ -123,11 +132,11 @@ function poseRig(sp) {
     // filets restés seuls au bord de l'ancien emplacement
     const thin = (e, k) => s[(e - k) * 4 + 3] < 40 && s[(e + k) * 4 + 3] < 40, by = (e, k) => all[e - k] > 150 || all[e + k] > 150; for (const c of cuts) for (let j = Math.max(2 * rw, c.y0 - 4); j < Math.min(H - 2 * rw, c.y0 + c.bh + 4); j++) for (let i = Math.max(2 * rw, c.x0 - 4); i < Math.min(W - 2 * rw, c.x0 + c.bw + 4); i++) { const e = j * W + i; if (s[e * 4 + 3] && (thin(e, rw) || thin(e, rw * W)) && (by(e, rw) || by(e, rw * W) || by(e, 2 * rw))) s[e * 4 + 3] = 0; }
     // miettes : petits îlots détachés du corps au bord de l'ancien emplacement
-    const seen = new Uint8Array(W * H), pile = new Int32Array(W * H), few = H * H / 2200;
-    for (const c of cuts) for (let j = Math.max(1, c.y0 - 4); j < Math.min(H - 1, c.y0 + c.bh + 4); j++) for (let i = Math.max(1, c.x0 - 4); i < Math.min(W - 1, c.x0 + c.bw + 4); i++) {
-      const e0 = j * W + i; if (seen[e0] || s[e0 * 4 + 3] < 24) continue; let n = 1, touch = 0, big = 0; pile[0] = e0; seen[e0] = 1;
-      for (let q = 0; q < n && !big; q++) { const e = pile[q]; if (all[e] > 60) touch = 1; for (let k = 0; k < 4; k++) { const z = e + (k ? k > 1 ? k > 2 ? -W : W : -1 : 1); if (z < 0 || z >= seen.length) continue; if (seen[z] === 2) big = 1; else if (!seen[z] && s[z * 4 + 3] >= 24) { seen[z] = 1; pile[n++] = z; } else if (all[z] > 60) touch = 1; } if (n >= few) big = 1; }
-      if (big) for (let q = 0; q < n; q++) seen[pile[q]] = 2; else if (touch) for (let q = 0; q < n; q++) s[pile[q] * 4 + 3] = 0;
+    const seen = new Uint8Array(W * H), pile = new Int32Array(W * H), few = H * H / 2200, rd = Math.round(H * .05);
+    for (const c of cuts) for (let j = Math.max(1, c.y0 - rd); j < Math.min(H - 1, c.y0 + c.bh + rd); j++) for (let i = Math.max(1, c.x0 - rd); i < Math.min(W - 1, c.x0 + c.bw + rd); i++) {
+      const e0 = j * W + i; if (seen[e0] || s[e0 * 4 + 3] < 5) continue; let n = 1, touch = 0, big = 0; pile[0] = e0; seen[e0] = 1;
+      for (let q = 0; q < n && !big; q++) { const e = pile[q]; if (all[e] > 60) touch = 1; for (let k = 0; k < 4; k++) { const z = e + (k ? k > 1 ? k > 2 ? -W : W : -1 : 1); if (z < 0 || z >= seen.length) continue; if (seen[z] === 2) big = 1; else if (!seen[z] && s[z * 4 + 3] >= 5) { seen[z] = 1; pile[n++] = z; } else if (all[z] > 60) touch = 1; } if (n >= few) big = 1; }
+      if (big) for (let q = 0; q < n; q++) seen[pile[q]] = 2; else if (touch || n < few / 5) for (let q = 0; q < n; q++) s[pile[q] * 4 + 3] = 0;
     }
     // là où la cape réapparaît sous l'arme, elle repart en biais et non en marche d'escalier
     for (const c of cuts) if (!c.arm && Math.abs(c.t[0] - c.g[0]) < .35 * Math.abs(c.t[1] - c.g[1])) for (const sg of [1, -1]) {
@@ -147,7 +156,7 @@ function poseRig(sp) {
   const g = POSE.g, tex = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tex); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
   g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, T);
   const as = W / H, cx = R.cx * as, top = 1 - Math.min(.45, ART_META[R.nm] || 0), P = p => p ? [p[0] - cx, 1 - p[1]] : null; // repère du personnage
-  r = { tex, W, H, tw, as, cx, top, style: poseStyle(R.nm), hand: D && D.h ? D.h.map(P) : null, shield: P(D && D.sh), free: P(D && D.f), use: POSE.n,
+  r = { pre, tex, W, H, tw, as, cx, top, style: poseStyle(R.nm), hand: D && D.h ? D.h.map(P) : null, shield: P(D && D.sh), free: P(D && D.f), use: POSE.n,
     ws: cuts.filter(e => !e.arm).map(e => { const a = cuts.find(q => q.arm && q.w === e.w), box = q => [q.x0 / H - cx, 1 - q.y0 / H, (q.x0 + q.bw) / H - cx, 1 - (q.y0 + q.bh) / H], uv = q => [q.tx / tw, 0, (q.tx + q.bw) / tw, q.bh / H], o = { g: P(e.w.g), t: P(e.w.t), r: Math.atan2(e.w.t[1] - e.w.g[1], e.w.t[0] - e.w.g[0]) * 57.29578, box: box(e), uv: uv(e), b: null };
       if (a) { const h = P(a.d.h), k = P(a.d.e), l1 = Math.hypot(k[0] - h[0], k[1] - h[1]), l2 = Math.hypot(o.g[0] - k[0], o.g[1] - k[1]); const cr = ((k[0] - h[0]) * (o.g[1] - h[1]) - (k[1] - h[1]) * (o.g[0] - h[0])) / Math.hypot(o.g[0] - h[0], o.g[1] - h[1]); o.b = { q0: cr < -.03 ? -1 : 1, h, e: k, l1, l2, L: (l1 + l2) * .985, box: box(a), uv: uv(a) }; } return o; }) };
   r.fly = POSE_FLY[R.nm.replace(/^mon_/, "")] || null;
@@ -156,6 +165,19 @@ function poseRig(sp) {
   if (POSE.rigs.size > 16) { let old = null; for (const [k, v] of POSE.rigs) if (!old || v.use < old[1].use) old = [k, v]; if (old && old[1] !== r) { g.deleteTexture(old[1].tex); POSE.rigs.delete(old[0]); } }
   return r;
 }
+
+// Les découpes se préparent sur la carte, une par une et pendant les temps morts : le combat démarre sans à-coup.
+function poseWarm() {
+  clearTimeout(POSE.wt); POSE.wt = setTimeout(() => (window.requestIdleCallback || (f => f()))(() => {
+    if (UI.screen !== "map" || !S.run || S.opts.noPose || document.hidden) return; if (!poseGL()) return;
+    if (UI.walking || UI.resolving) return poseWarm();
+    const W = SC.w, H = SC.h, port = W < H * .85, bar = CB.barH || (port ? H * .34 : H * .2), st = H - bar; // mêmes proportions que cbLayout
+    const sc = port ? Math.min(st * .42 * .68 / 200, W / 4.1 / 82, W / 5.2 / 70) : Math.min(st * .475 / 200, Math.min(W / 10, st * .27) / 84), R = SC.dpr || 1;
+    for (const h of runParty()) { const L = heroLook(h), sp = heroSprite(L, heroPoseFor(h, "idle"), 0, sc * R * 1.04); if (sp.blank) { if ((POSE.wn = (POSE.wn || 0) + 1) < 40) poseWarm(); return; } const n = POSE.rigs.size; POSE.built = -1; if (!poseRig(sp)) { if ((POSE.wn = (POSE.wn || 0) + 1) < 40) poseWarm(); return; } if (POSE.rigs.size !== n) return poseWarm(); }
+    POSE.wn = 0;
+  }, { timeout: 1200 }), 260);
+}
+{ const _m = SCREENS.map.mount; SCREENS.map.mount = function (a) { const r = _m.call(this, a); try { poseWarm(); } catch (e) { } return r; }; }
 
 // ── Pose voulue à cet instant ──
 function poseTarget(u, v, rig, pose, t) {
@@ -282,7 +304,7 @@ function poseDraw(g, e, CW, CH) {
   g.bindTexture(g.TEXTURE_2D, rig.tex); g.bufferData(g.ARRAY_BUFFER, e.V.subarray(0, e.n), g.DYNAMIC_DRAW);
   const die = v.dying ? clamp(1 - v.a, 0, 1) : 0;
   if (e.pose === "agony") g.uniform4f(POSE.u.c, .275, .03, .03, .38); else g.uniform4f(POSE.u.c, .64, .08, .08, e.pose === "hurt" ? .16 : 0);
-  g.uniform1f(POSE.u.f, Math.min(1, v.flash || 0) * .85); g.uniform2f(POSE.u.d, die > 0 ? 1.05 - die * 1.25 - .08 : 9, die > .55 ? 1 - (die - .55) / .45 : 1);
+  g.uniform1f(POSE.u.f, Math.min(1, v.flash || 0) * .7); g.uniform2f(POSE.u.d, die > 0 ? 1.05 - die * 1.25 - .08 : 9, die > .55 ? 1 - (die - .55) / .45 : 1);
   g.drawElements(g.TRIANGLES, e.ni, g.UNSIGNED_SHORT, 0);
   for (const r of e.rib) { g.bindTexture(g.TEXTURE_2D, poseTrailTex(g)); g.bufferData(g.ARRAY_BUFFER, r.V, g.DYNAMIC_DRAW); g.uniform4f(POSE.u.c, r.c[0], r.c[1], r.c[2], .4); g.uniform1f(POSE.u.f, 0); g.uniform2f(POSE.u.d, 9, r.a); g.drawArrays(g.TRIANGLE_STRIP, 0, r.V.length / 5); }
 }
@@ -295,7 +317,8 @@ function poseTrail(e) {
   if (!S0Calm()) for (let q = 0; q < e.tips.length; q++) {
     const L = []; let i0 = T.length - 1; while (i0 >= 0 && T[i0] && T[i0][q]) i0--;
     for (let i = i0 + 1; i < T.length; i++) { const b = T[i][q]; if (i === i0 + 1) { L.push(b); continue; } const a = T[i - 1][q], da = Math.atan2(Math.sin(b[2] - a[2]), Math.cos(b[2] - a[2])), n = Math.max(1, Math.min(14, Math.ceil(Math.abs(da) / .09))); for (let k = 1; k <= n; k++) { const f = k / n; L.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + da * f, a[3]]); } }
-    let sweep = 0, cut = L.length - 1; while (cut > 0 && sweep < 1.05) { sweep += Math.abs(L[cut][2] - L[cut - 1][2]); cut--; } L.splice(0, cut); if (L.length < 3) continue; // un quart de tour suffit if (sweep < .12) continue;
+    let sweep = 0, cut = L.length - 1; while (cut > 0 && sweep < 1.05) { sweep += Math.abs(L[cut][2] - L[cut - 1][2]); cut--; } L.splice(0, cut); if (L.length < 3) continue; // un quart de tour suffit
+    if (sweep < .12) continue;
     const V = new Float32Array(L.length * 10); let n = 0;
     L.forEach((p, i) => { const cs = Math.cos(p[2]), sn = Math.sin(p[2]), f = i / (L.length - 1); for (const [r, w] of [[.55, 0], [1.03, 1]]) { const x = (p[0] + cs * p[3] * r) * ih, y = (-p[1] + sn * p[3] * r) * ih; if (x < B[0]) B[0] = x; if (x > B[2]) B[2] = x; if (y < B[1]) B[1] = y; if (y > B[3]) B[3] = y; V[n++] = x; V[n++] = y; V[n++] = f; V[n++] = w; V[n++] = 0; } });
     e.rib.push({ V, c: hexRgb(skillColor(u, "")).map(k => k / 255), a: Math.min(1, sweep * 1.6) });

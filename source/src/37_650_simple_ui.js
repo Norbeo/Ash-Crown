@@ -121,7 +121,8 @@ function bldFooterLine(k) {
     return `${s.trim() ? `<details class="lmore"><summary>Bonus du bâtiment</summary>${s}</details>` : ""}${bldFooterLine(k)}`; }; }
 { const ob = openBuilding; openBuilding = function (k) { const r = ob.apply(this, arguments);
     try { const box = $("#modal .box"); if (!box || $("#modal").hidden || UI.bldOpen !== k) return r; const lore = box.querySelector("p.lore"); S.guideSeen = S.guideSeen || {};
-      if (GUIDE_FIRST[k] && lore && (!S.guideSeen[k] || UI._gFirst === k)) { S.guideSeen[k] = 1; UI._gFirst = k; lore.className = "small gfirst"; lore.innerHTML = frTypo(GUIDE_FIRST[k].join(" ")); } else if (lore) lore.classList.add("bldlore");
+      const tb = [...box.querySelectorAll(".tabs .on,.tabs .gold,.chips .on,.chips .gold")].map(e => e.textContent.replace(/[\d\s()/]/g, "")).join(); // le mot d'accueil ne suit pas d'un onglet à l'autre
+      if (GUIDE_FIRST[k] && lore && (!S.guideSeen[k] || UI._gFirst === k && UI._gTab === tb)) { S.guideSeen[k] = 1; UI._gFirst = k; UI._gTab = tb; lore.className = "small gfirst"; lore.innerHTML = frTypo(GUIDE_FIRST[k].join(" ")); } else if (lore) lore.classList.add("bldlore");
       const foot = box.querySelector(".bldft"), det = foot && foot.previousElementSibling && foot.previousElementSibling.matches("details.lmore") ? foot.previousElementSibling : foot;
       const fold = (el, t) => { if (!el || !det) return; const d = document.createElement("details"); d.className = "lmore bfold"; d.innerHTML = `<summary>${t}</summary>`; el.before(d); d.appendChild(el); det.before(d); };
       const panel = re => [...box.querySelectorAll(".panel")].find(p => p.querySelector("h3") && re.test(p.querySelector("h3").textContent));

@@ -2,7 +2,7 @@
 Repère du JSON : 1 = hauteur de l'illustration, origine en haut à gauche de l'image affichée (regard à droite)."""
 import os, sys, json, re, cv2, numpy as np
 from PIL import Image, ImageOps, ImageFilter
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from points import expand, arms, CAPE, HANDS, SHIELD, FRONT, pick
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from points import expand, arms, CAPE, HIDE, HANDS, SHIELD, FRONT, pick
 S = '/home/claude/ash-crown/source/'; M = '/tmp/work/rig/mask/'; HM = 420; AW = 2048
 flip = set(l.strip() for l in open(S + 'art/flip.txt') if l.strip() and l[0] != '#')
 def tidy(k, ms):  # ce qui n'est plus relié au corps une fois l'arme retirée, ou n'est qu'un filet collé à elle, fait partie de l'arme
@@ -17,6 +17,7 @@ def tidy(k, ms):  # ce qui n'est plus relié au corps une fois l'arme retirée, 
         big = 1 + np.argmax(st[1:, 4])
         for i in range(1, n):
             if i != big and st[i, 4] < .03 * al0.sum() and (near & (lab == i)).any(): rest |= lab == i
+    if k.startswith('hallebardier_garde'): rest[int(H * .4):, :int(20 * q)] = False  # la cape qui dépasse derrière la lance reste sur le dos
     if rest.any():
         d = [cv2.distanceTransform((m < 110).astype(np.uint8), cv2.DIST_L2, 3) for m in ms]; own = np.argmin(d, 0)
         for i, m in enumerate(ms): m[rest & (own == i)] = 255
@@ -43,6 +44,7 @@ for k in al:
         v = pick(tab, k)
         if v: e[key] = [n3(p) for p in v] if key == 'h' else n3(v)
     if k in CAPE: e['c'] = n3(CAPE[k])
+    if k in HIDE: e['x'] = [n3(l) for l in HIDE[k]]
     J[k] = e
 items.sort(key=lambda t: -t[0].height); x = y = rh = 0; pos = []
 for c, d in items:

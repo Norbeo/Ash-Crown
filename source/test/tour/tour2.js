@@ -21,15 +21,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       window.__log = [];
       setInterval(() => {
         try {
-          const cine = document.getElementById('cine'); if (cine && !cine.hidden && cine.offsetParent !== null) { const b = cine.querySelector('button,[data-a]'); if (b) b.click(); else cine.click(); return; }
+          const cine = document.getElementById('cine'); if (cine && !cine.hidden) { const b = cine.querySelector('button,[data-a]'); if (b) b.click(); else cine.click(); return; }
           const coach = document.querySelector('[data-a="coachSkip"],[data-a="guideOff"]'); if (coach) { coach.click(); return; }
-          if (S.run && !S.run.autoMap) { S.run.autoMap = 1; if (typeof autoMapLoop === 'function') autoMapLoop(); }
-          if (UI.screen === 'combat' && typeof CB !== 'undefined' && !CB.auto && typeof ACT.cbAuto === 'function') ACT.cbAuto();
+          { const g = document.querySelector('#bossintro,.bintro'); if (g) { g.click(); return; } const m = document.getElementById('modal'); if (m && !m.hidden) { const e = ['.relc[data-a]', '.choice:not(.off)', '[data-a=leaveShop]', '.btn.main:not(.off)', '.btn.gold:not(.off)', '[data-a=closeModal]'].map(q => [...m.querySelectorAll(q)].find(e => e.offsetParent)).find(Boolean); if (e) { e.click(); return; } } }
+          if (UI.screen === 'results') { window.__log.push('bilan'); go('bastion'); return; }
+          if (UI.screen === 'map') { const e = document.querySelector('.node.av'); if (e) { e.click(); return; } } // la carte automatique n'existe qu'à partir du 2e cycle : le pilote touche lui-même les salles
+          if (UI.screen === 'combat' && CB.B) { CB.speed = 4; S.opts.speed = 4; S.opts.quick = 1; const t = document.querySelector('#coach [data-a=coachTipOk]'); if (t) { t.click(); return; } if (CB.resolve && CB.actor && !CB.busy) choose(autoChoice(CB.actor)); }
           if (UI.screen === 'map' && !$('#modal').hidden && !UI.autoLoop) { const b = $('#modal .box button.primary, #modal .box [data-a]'); if (b) b.click(); }
           if (UI.screen === 'results') { const b = document.querySelector('#view [data-a]'); if (b) { window.__log.push('bilan'); b.click(); } }
           if (UI.screen !== window.__last) { window.__log.push(UI.screen); window.__last = UI.screen; }
         } catch (e) { window.__log.push('pilote ' + e.message); }
-      }, 700);
+      }, 300);
     });
     let n = 0;
     for (let t = 0; t < 26; t++) { // ~6 min max

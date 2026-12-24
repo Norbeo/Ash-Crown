@@ -99,7 +99,7 @@ function drawUnitBody(x, u, v, sp, pose, t) {
   if (o.trail > .05 && !S.opts.calm) { // traînée de l'élan
     for (const [d, a] of [[-34, .16], [-18, .28]]) { x.globalAlpha = base * a * o.trail; x.drawImage(sp, -sp.ax + d * CB.scale * (sp.hd || 1), -sp.ay); }
   }
-  warpDraw(x, sp, o, t, ph, die, base, v.flash || 0);
+  warpDraw(x, sp, o, t, ph, die, base, (v.flash || 0) * .75);
 }
 
 // Cendres et braises qui s'envolent de la ligne de dissolution

@@ -23,7 +23,7 @@ function glAutoScan() { if (!S || !S.opts || S.opts.noHints || S.opts.noGlAuto) 
     const r = el.getBoundingClientRect(); if (!r.width || r.top < 40 || r.bottom > innerHeight - 90) continue;
     S.glSeen[k] = 1; try { save(); } catch (e) { } tipShow(el); el.classList.add("glnew"); setTimeout(() => { el.classList.remove("glnew"); if (TIP.src === el || (TIP.src && !TIP.src.isConnected)) tipHide(); }, 4200); return; } }
 function glAutoKick() { try { if (TIP.src && !TIP.src.isConnected) tipHide(); } catch (e) { } clearTimeout(GL_AUTO.t); GL_AUTO.t = setTimeout(glAutoScan, 900); }
-if (HASWIN) addEventListener("load", () => { try { const mo = new MutationObserver(glAutoKick); const v = $("#view"), m = $("#modal"); if (v) mo.observe(v, { childList: true }); if (m) mo.observe(m, { childList: true, attributes: true, attributeFilter: ["hidden"] }); } catch (e) { } });
+if (HASWIN) addEventListener("DOMContentLoaded", () => { try { const mo = new MutationObserver(glAutoKick); const v = $("#view"), m = $("#modal"); if (v) mo.observe(v, { childList: true }); if (m) mo.observe(m, { childList: true, attributes: true, attributeFilter: ["hidden"] }); } catch (e) { } });
 
 // 3 · « Pourquoi j'ai perdu ? » : quelques causes lisibles sous le bilan d'une déroute
 { const er0 = endRun; endRun = function (outcome) { const run = S.run; let ctx = null;

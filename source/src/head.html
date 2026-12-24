@@ -674,7 +674,7 @@ body.uiopen .immlamp{filter:drop-shadow(0 0 14px #ffcf6a)}
 /* combat épuré (27 nov.) */
 body.immersion #cb-hud{display:none!important}
 body.immersion #cb-skills,body.immersion #cb-tr,body.immersion #cb-tl{transition:opacity .35s,transform .35s}
-body.immersion.cbwait #cb-skills{opacity:0;transform:translateY(14px);pointer-events:none}
+body.immersion.cbwait #cb-skills{pointer-events:none}
 body.immersion.cbwait #cb-tr,body.immersion.cbwait #cb-tl{opacity:.25}
 </style>
 <style>body.immersion #cbchal{animation:chalfade 6s ease forwards}@keyframes chalfade{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}</style>
@@ -920,4 +920,25 @@ body.coach1 #cb-skills{outline:none;box-shadow:none}
 .ngq.heal{background:linear-gradient(#3a5a26,#1e3014)!important;border-color:#7ab05a!important}.ngq.heal b{color:#e6ffd0!important}
 body.immersion .maphud>.row.expr{display:flex!important}@media (orientation:landscape){.maphud>.row.expr{overflow-x:auto;flex:0 1 auto!important;min-width:0}}
 @media (max-height:500px){.relt em{display:none}.relt{padding:1px 5px!important}}
+</style>
+<style>/* v0.288 : barre de combat stable, compétences en veilleuse pendant le tour des autres */
+#cb-skills{transition:opacity .25s,filter .25s}#cbar.cbrest #cb-skills{opacity:.34;filter:saturate(.35);pointer-events:none}
+#cbar[style*="min-height"]{justify-content:flex-end}#cbar[style*="min-height"] .skdesc{flex:1 1 auto}
+.cbr-w{font-size:14px;margin-bottom:2px}.cbr-l{font-size:13px;line-height:1.35;color:#cdbfa6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbr-l:not(:last-child){opacity:.6}
+@media (orientation:landscape) and (max-height:560px){#cbar[style*="min-height"]{justify-content:center}#cbar[style*="min-height"] .skdesc{flex:1 1 0}.cbr-l:not(:last-child){display:none}}
+.cbchal i:empty{display:none}
+@media (max-width:700px) and (orientation:portrait){.cbchal{right:auto;left:8px;top:calc(env(safe-area-inset-top) + 121px)}}
+/* v0.288 : cartes allégées (toute la carte ouvre la fiche), suite des listes */
+.atmore{display:flex;justify-content:center;gap:10px;border:0!important;border-image:none!important;background:none!important;padding:8px 0!important;margin:4px 0!important;cursor:default}
+.card:has(>.cardi){position:relative;cursor:pointer}.cardi{position:absolute;top:9px;right:10px;opacity:.75;line-height:0;pointer-events:none}
+.petc{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}.petc>h3{margin:2px 0 0;line-height:1.12}.petl{font-size:13px;color:#cdbfa6}.petl b{font-weight:700}.petc>p{margin:0;min-height:32px}.petc>.bar{width:78%;height:5px;margin:2px 0}.peta{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;min-height:34px;font-size:13px}
+.reccard>.row:last-child .btn{flex:1}
+@media (max-width:700px){.petbox .grid>.petc>p{display:none}.petbox .grid>.petc{gap:2px}.petbox .grid>.petc .peta .btn{min-width:86px}
+ .petbox .chips>.btn,.box .chips>.btn{align-self:stretch!important;height:auto!important}.reccard>.row:last-child .btn{font-size:13px!important}}
+.peta .btn{white-space:nowrap}
+@media (max-width:480px){body[data-scr=heroes] #hud .title,body[data-scr=hero] #hud .title,body[data-scr=expe] #hud .title{display:none}body[data-scr=heroes] #hud,body[data-scr=expe] #hud{justify-content:flex-start}}
+@media (max-width:700px){body .chips.chips:has(>[data-a=goals]){grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important}body .chips.chips:has(>[data-a=goals])>.btn{font-size:12.5px!important;letter-spacing:0!important;min-height:36px}.petbox .grid>.petc .peta .btn{font-size:11px;padding-left:2px;padding-right:2px}}
+body[data-scr=codex] #view>.wrap{background:linear-gradient(#0a0706d0,#0a0706b0);box-shadow:0 0 30px 14px #0a0706b0}
+.cbr-l.w{white-space:normal!important;opacity:1!important}
+.cbover{opacity:0!important;pointer-events:none!important;transition:opacity .35s}
 </style>

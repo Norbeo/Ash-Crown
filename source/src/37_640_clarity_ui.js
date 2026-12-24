@@ -3,7 +3,7 @@
 // 4 objectif toujours visible · 5 commandes de combat nommées · 6 typographie (« ? » jamais seul à la ligne)
 
 // ── 6 · espaces insécables devant ? ! : ; % » (dans le texte seulement, jamais dans les balises) ──
-function frTypo(h) { return typeof h !== "string" ? h : h.replace(/>[^<]+/g, t => t.replace(/ ([?!:;%»›])/g, "\u00a0$1").replace(/« /g, "«\u00a0")); }
+function frTypo(h) { return typeof h !== "string" ? h : h.replace(/>[^<]+/g, t => t.replace(/ ([?!:;%»›])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(×\s?\d+)\.(\d)/g, "$1,$2").replace(/(\d)\.(\d+)(?=[ \u00a0]?%)/g, "$1,$2")); }
 { const m0 = modal; modal = function (html, o) { return m0.call(this, frTypo(html), o); }; }
 for (const k in SCREENS) if (SCREENS[k] && SCREENS[k].html) { const h0 = SCREENS[k].html; SCREENS[k].html = function () { return frTypo(h0.apply(this, arguments)); }; }
 

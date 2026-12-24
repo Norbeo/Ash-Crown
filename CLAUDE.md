@@ -285,6 +285,20 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Ordre d'affichage : premier rang devant, attaquant devant tout le monde (`units.sort` dans drawCombat). Arrêt à l'impact : `CB.slow`.
 - Poses dessinées par Canva (écarté pour l'instant) : 225 illustrations de héros × 2 poses = 450 images, soit environ 90 planches de 5 et 90 « Go », avec des armures qui varient d'une pose à l'autre.
 
+- Contrôle complet (v0.288) : `node test/tour/all.js <dossier> classe1,classe2` = planche des 15 images d'une classe (repos, armer, frapper). À lancer après tout changement de masque ou de geste. Points corrigés à la main dans `points.py` : `HANDS` (place réelle des deux mains : un point au-delà de la main laisse un trou dans le manche), `HIDE` (reste de manche à effacer du corps : faux du Nécromancien → `x` dans `rig.json`). `poseRig` prolonge le manche sous les mains (berserker, hallebardier, pénitent). Style `fauxl` = Liche.
+- `poseWarm` (35_020) : découpes préparées sur la carte pendant les temps morts, réutilisées si la taille est voisine (0,9 à 1,6×). `artDecode` (17_000) : monstres et décor décodés avant l'entrée en combat.
+- `art/meta.json` : une faux, une couronne ou une bannière au-dessus de la tête trompe `headtop.py` → personnage trop petit. Vérifier Liche, Maître des tombes, Confesseur, Chef de guerre et corriger à la main.
+
+## Combat stable et cartes allégées (24 déc. 2026, v0.288)
+- `src/37_700_stage_ui.js` : la barre du bas garde sa hauteur (`cbKeep`, `CB.keepBy` par taille d'écran, ne fait que grandir ; pas en automatique). `cbBar(null)` ne vide plus les compétences : classe `cbrest` (veilleuse) + `cbRestHTML` (qui agit, trois dernières actions tirées de `CB.log`). Toujours passer par `cbBar`, ne jamais remettre `innerHTML = ""` sur `#cb-skills`.
+- Textes flottants (35_000, « textes flottants ») : placement sans chevauchement à chaque image ; `popText` ignore un mot déjà affiché sur la même cible et garde quatre textes au plus par combattant.
+- `#cbchal` (défi) : à gauche sous le moral en portrait, compté par `hudFloor`.
+- Cartes de compagnon (`.petc`) et de recrue (`.reccard`) : toute la carte ouvre la fiche (`data-a` sur la carte, `.cardi` = petit « i »), un seul bouton d'action. « Rendre sa liberté » est dans la fiche du compagnon.
+- `atPager` (37_340) : début de liste + « Voir la suite » / « Tout afficher » (plus de sections nommées « A → B »).
+- Mot d'accueil d'un bâtiment (`gfirst`) : seulement sur l'onglet d'arrivée.
+- Prime du jour : élite déjà vaincue, sinon celle du chapitre I ; elle ne remplace jamais l'élite d'un chapitre par une inconnue.
+- Tests visuels : `test/tour/avance.js <dossier> t|p [sauvegarde]` = tous les écrans d'une partie avancée + relevé automatique (texte coupé, débordement, bouton trop petit) ; `tour2.js` touche lui-même les salles.
+
 ## Haute résolution (23 déc. 2026, v0.279)
 - Cause de la pixellisation : images réduites à 430–470 px de haut, décors dessinés en 1280 × 720 puis étirés, densité plafonnée à 2, sprites du Bastion / de la marche / du compagnon et vignettes dessinés sans la densité.
 - 716 images refaites (héros 800 px, monstres 800, gardiens 1280, compagnons ×1,7, bâtiments 1008, décors 2912 × 1632, événements 1680, planches de compétences ×1,6) : couleurs reprises des originaux Canva, découpe (alpha) du jeu gardée. Outils : `art/pipeline/hd/` (`match.py` retrouve chaque image dans les pages exportées, `hd.py <motif>` reconstruit, `sr.py` agrandit avec Real-ESRGAN `realesr-general-x4v3.pth`, à retélécharger depuis GitHub + torch CPU).

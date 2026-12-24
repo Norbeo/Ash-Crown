@@ -1,24 +1,23 @@
 /* Onglets et pages automatiques : toute fenêtre ou page des Archives trop longue est découpée.
    - plusieurs titres (h2/h3) de premier niveau → une barre d'onglets, une seule section visible ;
-   - longue grille/liste (plus de AT_PAGE éléments) → pages 1, 2, 3…
+   - longue grille ou liste → le début, puis « Voir la suite ».
    L'onglet et la page choisis sont mémorisés par écran (UI.atTab / UI.atPg). */
 const AT_MIN_H = 1250, AT_PAGE = 24;
 UI.atTab = UI.atTab || {}; UI.atPg = UI.atPg || {};
 function atLabel(t) { t = t.replace(/\s+/g, " ").trim(); if (!/^Chapitre/.test(t)) t = t.split(/ — | – | \(/)[0].trim(); const m = t.match(/^Chapitre ([IVXLC]+)\s*[—-]\s*(.*)$/); if (m) return m[1] + " · " + m[2].replace(/^(Le |La |Les |L')/, "").slice(0, 16); return t.length > 34 ? t.slice(0, 33) + "…" : t; }
 function atItemName(c) { const h = c.querySelector("h3, h4, b, strong"); let t = (h || c).textContent.replace(/\s+/g, " ").trim(); t = t.split(/ — | – | · | \(/)[0]; return t.length > 20 ? t.slice(0, 19) + "…" : t; }
-function atPager(list, key) { // longue liste → sections repliables (une ouverte par défaut), au lieu de pages numérotées
-  const items = [...list.children].filter(c => !c.classList.contains("atfold")); const lh = list.scrollHeight || list.offsetHeight;
+// longue liste : le début est affiché, le reste s'ouvre avec « Voir la suite » (retenu par écran)
+function atPager(list, key) {
+  const items = [...list.children].filter(c => !c.classList.contains("atfold")), lh = list.scrollHeight || list.offsetHeight;
   if (items.length <= 6 || lh < AT_MIN_H) return;
-  const PG = Math.max(6, Math.min(40, Math.round(items.length * 1000 / lh))); if (items.length <= PG) return;
-  const n = Math.ceil(items.length / PG), per = Math.ceil(items.length / n); const open = UI.atPg[key] = Array.isArray(UI.atPg[key]) ? UI.atPg[key] : [0];
-  list.classList.add("atpager-done");
-  for (let g = 0; g < n; g++) {
-    const grp = items.slice(g * per, (g + 1) * per); if (!grp.length) continue; const hd = document.createElement("button"); hd.className = "atfold"; hd.type = "button";
-    const a = atItemName(grp[0]), z = atItemName(grp[grp.length - 1]);
-    const set = () => { const on = open.includes(g); hd.classList.toggle("on", on); hd.innerHTML = `<span class="atchev">${on ? "▾" : "▸"}</span><span class="atlab">${esc(a)}${grp.length > 1 ? ` <span class="dim">→</span> ${esc(z)}` : ""}</span><span class="atn">${grp.length}</span>`; grp.forEach(c => c.classList.toggle("athid", !on)); };
-    hd.onclick = e => { e.stopPropagation(); const k = open.indexOf(g); if (k >= 0) open.splice(k, 1); else open.push(g); set(); };
-    list.insertBefore(hd, grp[0]); set();
-  }
+  const PG = Math.max(6, Math.min(40, Math.round(items.length * 1150 / lh))); if (items.length <= PG + 2) return;
+  list.classList.add("atpager-done"); let n = typeof UI.atPg[key] === "number" ? UI.atPg[key] : 1;
+  const more = document.createElement("div"); more.className = "atfold atmore"; list.appendChild(more);
+  const btn = (t, f, c) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn sm " + c; b.innerHTML = t; b.onclick = e => { e.stopPropagation(); f(); UI.atPg[key] = n; set(); }; more.appendChild(b); };
+  const set = () => { const vis = n * PG + 2 >= items.length ? items.length : n * PG, left = items.length - vis; items.forEach((c, i) => c.classList.toggle("athid", i >= vis)); more.innerHTML = "";
+    if (left) { btn(`Voir la suite <span class="dim">· ${left}</span>`, () => n++, ""); if (left > PG * 1.5) btn("Tout afficher", () => { n = 999; }, "ghost"); }
+    else btn("Replier la liste", () => { n = 1; setTimeout(() => list.scrollIntoView({ block: "start" }), 0); }, "ghost"); };
+  set();
 }
 function atBigLists(root, key) { if (root.querySelector(".tabs:not(.autotabs):not(.atpager)") && root.id === "modal") return; let k = 0; for (const el of root.querySelectorAll(".grid, .col")) { if (el.classList.contains("atpager-done") || el.parentElement.closest(".grid, .col")) continue; if (el.children.length > 6) atPager(el, key + "#" + (k++)); } }
 function autoTabs(root, key) {

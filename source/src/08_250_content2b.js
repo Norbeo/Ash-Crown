@@ -12,7 +12,7 @@ Object.assign(OMENS, {
   cloche: { n: "Glas lointain", ic: "bell", d: "Héros +5 % de dégâts ; ennemis +10 % de PV.", hdmg: .05, ehp: .1 },
 });
 Object.assign(CHALLENGES, {
-  eclair: { n: "Éclair", d: "Gagner en 6 tours ou moins.", ok: B => B.round <= 6 },
+  eclair: { n: "À vive allure", d: "Gagner en 6 tours ou moins.", ok: B => B.round <= 6 },
   intact: { n: "Intacts", d: "Gagner sans qu'aucun héros ne tombe.", ok: B => !(B.fallen || []).length },
   precis: { n: "Lames précises", d: "Porter au moins 8 coups critiques.", ok: B => (B.crits || 0) >= 8 },
 });

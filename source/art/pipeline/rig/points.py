@@ -64,7 +64,8 @@ a('berserker_ecorcheur_t7', [(138,157),(152,182),(162,218)], [(24,156),(43,203),
 a('ombre_ombre_sang', [(108,146),(113,168),(103,190)], [(5,148),(7,168),(18,187)]); a('ombre_ombre_sang_t7', [(110,146),(114,168),(104,190)], [(5,148),(8,168),(19,187)])
 a('ombre_ombre_sang_t8', [(112,146),(117,168),(107,190)], [(8,148),(9,170),(20,192)]); a('ombre_ombre_sang_t9', [(113,146),(119,168),(108,192)], [(8,148),(10,172),(24,196)]); a('ombre_ombre_sang_t10', [(130,146),(134,168),(120,196)], [(9,148),(11,176),(26,206)])
 a('ombre_assassin_t10', [(128,148),(134,180),(118,218)], [(20,148),(12,180),(30,218)])
-a('hallebardier_lansquenet', [(79,160),(41,122),(105,186),(140,247),(135,238),(153,261)]); a('hallebardier_lansquenet_t7', [(79,160),(41,122),(105,186),(138,219),(154,268)]); a('hallebardier_lansquenet_t8', [(79,160),(41,122),(105,186),(140,254),(134,246),(153,273)])
+a('hallebardier_lansquenet_t9', [(62,153),(40,132),(100,191),(125,217),(150,244),(118,240),(148,290)]); a('hallebardier_lansquenet', [(79,160),(41,122),(105,186),(140,247),(135,238),(153,261)]); a('hallebardier_lansquenet_t7', [(79,160),(41,122),(105,186),(138,219),(154,268)]); a('hallebardier_lansquenet_t8', [(79,160),(41,122),(105,186),(140,254),(134,246),(153,273)])
+a('revenant_spectre_t8', [(31,159),(46,170),(80,206),(134,270)]); a('revenant_spectre_t9', [(33,163),(48,175),(82,211),(133,273)])
 a('templier_inquisiteur_t9', [(83,142),(98,163),(135,222),(183,297)])
 a('ombre_t5', [(121,140),(131,161),(147,187)], [(8,135),(7,158),(11,180)])
 a('ombre_assassin', [(115,147),(121,166),(130,186)], [(14,141),(8,166),(1,193)])
@@ -90,7 +91,11 @@ BOX = [(r'^sorciere_t[345]', (22,143,35.5,205)), (r'^sorciere_(t[2345]|dru|sor)'
 # lueurs : couleur à prendre autour de l'arme (motif, distance à la ligne, test sur r, v, b, 'seul' = rien d'autre que cette couleur)
 COL = [(r'^templier_t[45]', 34, lambda r, g, b: (g > b*1.3) & (r < g*2) & (r > 55), 'plus'), (r'^ombre_assassin_t[789]', 60, lambda r, g, b: np.minimum(np.minimum(r, g), b) > 78, 'clair'), (r'^gardien_runes_forge', 66, lambda r, g, b: (b > r*1.18+12) & (b > 70) | (np.minimum(np.minimum(r, g), b) > 175), 'plus'), (r'^ombre_assassin_t10', 24, lambda r, g, b: (b > g*1.35+15) & (b > 80) | (np.minimum(r, b) > 170), 'seul')]
 # contours tracés à la main : (motif, n° de l'arme, seul = rien hors du contour, points) — couperet déchiqueté de l'Écorcheur, griffes de l'Assassin
-POLY = [(r'^medecin_peste_chirurgien_t8', 0, 1, [(8,145),(30,145),(38,160),(56,196),(87,259),(84,261),(76,250),(73,264),(54,236),(36,208),(20,180),(8,172)]), (r'^medecin_peste_chirurgien_t9', 0, 1, [(8,145),(30,145),(39,160),(60,196),(95,257),(92,259),(84,249),(83,265),(60,232),(40,206),(22,181),(8,172)]),
+POLY = [(r'^berserker_t4$', 0, 0, [(136,112),(172,112),(166,124),(166,152),(143,152),(146,124)]),
+  (r'^revenant_spectre_t8', 0, 0, [(13,140),(24,141),(41,158),(55,157),(57,163),(47,172),(38,188),(31,186),(36,172),(28,171),(22,157),(13,150)]),
+  (r'^revenant_spectre_t9', 0, 0, [(17,143),(28,145),(44,163),(57,163),(59,169),(49,177),(40,192),(34,189),(38,177),(30,174),(25,161),(17,152)]),
+  (r'^templier_inquisiteur_t10', 0, 1, [(73,152),(86,147),(100,140),(108,138),(109,145),(104,152),(128,205),(157,270),(163,300),(150,292),(138,274),(111,224),(88,168),(75,160)]), (r'^hallebardier_lansquenet_t7', 0, 0, [(119,214),(136,235),(150,240),(161,273),(140,270),(120,250)]),
+  (r'^medecin_peste_chirurgien_t8', 0, 1, [(8,145),(30,145),(38,160),(56,196),(87,259),(84,261),(76,250),(73,264),(54,236),(36,208),(20,180),(8,172)]), (r'^medecin_peste_chirurgien_t9', 0, 1, [(8,145),(30,145),(39,160),(60,196),(95,257),(92,259),(84,249),(83,265),(60,232),(40,206),(22,181),(8,172)]),
   (r'^ombre_ombre_sang$', 0, 1, [(104,137),(113,137),(115,150),(115.5,162),(112,173),(104,183),(98,188),(105,175),(109,163),(106.5,152),(101,147)]), (r'^ombre_ombre_sang_t7', 0, 1, [(106.5,137),(115.5,137),(117.5,150),(118,162),(114.5,173),(106.5,183),(100.5,188),(107.5,175),(111.5,163),(109,152),(103.5,147)]), (r'^ombre_ombre_sang_t8', 0, 1, [(109,137),(118,137),(120,150),(120.5,162),(117,173),(109,183),(103,188),(110,175),(114,163),(111.5,152),(106,147)]), (r'^ombre_ombre_sang_t9', 0, 1, [(110,137),(119,137),(121,150),(121.5,162),(118,173),(110,183),(104,188),(111,175),(115,163),(112.5,152),(107,147)]),
   (r'^ombre_assassin_t9', 1, 1, [(0,95),(27,100),(20,128),(33,138),(26,150),(10,186),(0,186)]), (r'^ombre_assassin_t9', 0, 1, [(118,98),(126,106),(149,138),(147,162),(139,166),(143,190),(136,190),(113,147),(122,136)]),
   (r'^ombre_assassin_t10', 1, 0, [(0,95),(27,100),(21,130),(18,150),(0,168)]), (r'^ombre_assassin_t10', 0, 0, [(119,90),(128,98),(147,160),(144,174),(128,150),(122,136)]),
@@ -98,7 +103,7 @@ POLY = [(r'^medecin_peste_chirurgien_t8', 0, 1, [(8,145),(30,145),(38,160),(56,1
   (r'^berserker_ecorcheur_t[89]', 1, 1, [(0,150),(30,158),(34,166),(76,229),(92,240),(70,262),(50,262),(50,240),(38,226),(33,213),(26,208),(6,205),(0,186)]),
   (r'^berserker_ecorcheur_t10', 1, 1, [(0,152),(26,156),(31,172),(73,231),(88,246),(84,262),(56,262),(45,241),(33,224),(24,206),(8,207),(0,200)])]
 # rectangles à exclure
-OUT = [(r'^sorciere_t[45]', (43,115,75,139))]
+OUT = [(r'^berserker_t2$', (98,145,134,220)), (r'^revenant_spectre_t[89]', (112,271,165,300)), (r'^sorciere_t[45]', (43,115,75,139))]
 import re
 def expand():
     """paliers intermédiaires : interpolation entre les images annotées (t1-t3-t5, VI-X)"""
@@ -116,8 +121,8 @@ def expand():
     return R
 
 # mains sur l'arme à deux mains (les bras suivent), bouclier et main libre : premier préfixe qui correspond ; (palier bas, palier haut)
-HANDS = [('berserker_ecorcheur', None), ('berserker', ((30,137),(90,136)), ((35,154),(108,153))), ('exorciste_penitent', ((53,91),(75,141)), ((50,116),(80,161))), ('gardien_runes_forge', ((45,135),(80,150)), ((40,157),(75,174))),
-  ('hallebardier_garde', None), ('hallebardier', ((40,110),(105,178)), ((36,114),(100,192))), ('revenant_spectre', None), ('revenant', ((90,128),(98,118)), ((93,140),(104,124)))]
+HANDS = [('berserker_ecorcheur', None), ('berserker_t', ((30,134),(87,134)), ((31,139),(93,141))), ('berserker_chef_guerre_t10', ((47,153),(102,153)), ((47,153),(102,153))), ('berserker', ((28,138),(84,138)), ((30,153),(88,153))), ('exorciste_penitent', ((53,91),(75,141)), ((50,116),(80,161))), ('gardien_runes_forge', ((45,135),(80,150)), ((40,157),(75,174))),
+  ('hallebardier_garde', None), ('hallebardier_lansquenet_t10', ((37, 135), (85, 179)), ((37, 135), (85, 179))), ('hallebardier_lansquenet_t9', ((35, 130), (82, 173)), ((35, 130), (82, 173))), ('hallebardier_lansquenet_t8', ((37, 118), (86, 166)), ((37, 118), (86, 166))), ('hallebardier_lansquenet_t7', ((38, 118), (88, 165)), ((38, 118), (88, 165))), ('hallebardier_lansquenet', ((38, 117), (89, 163)), ((38, 117), (89, 163))), ('hallebardier_t2', ((38, 115), (93, 160)), ((38, 115), (93, 160))), ('hallebardier_t3', ((38, 115), (88, 162)), ((38, 115), (88, 162))), ('hallebardier_t4', ((33, 125), (84, 170)), ((33, 125), (84, 170))), ('hallebardier', ((38,114),(90,160)), ((37,127),(87,175))), ('revenant_spectre', None), ('revenant', ((90,128),(98,118)), ((93,140),(104,124)))]
 SHIELD = [('templier_inquisiteur', None), ('templier_bastion', (148,145), (155,150)), ('templier', (154,145), (168,143)), ('gardien_runes_forge', None), ('gardien_runes_thane', (122,160), (125,165)), ('gardien', (121,145), (130,145)),
   ('hallebardier_garde', (87,165), (96,175)), ('necromancien_maitre', (122,165), (135,172)), ('revenant_spectre', (116,150), (136,155))]
 FRONT = [('arbaletriere_chasseresse', (106,60), (110,75)), ('arbaletriere', (105,95), (110,112)), ('pyromancien_archimage', (97,106), (92,129)), ('pyromancien', (115,92), (122,95)), ('necromancien_liche', None), ('necromancien_maitre', None), ('necromancien', (132,110), (142,112)),
@@ -142,7 +147,8 @@ def arms():
             for t in (7, 8, 9): R.setdefault(k+f'_t{t}', mix(ARMS[k], ARMS[k+'_t10'], (t-6)/4))
     return R
 # bord de la cape caché par le bras de devant (Lame d'ombre) : du dessous de l'épaule à l'endroit où il réapparaît
-CAPE = {'ombre_t3': (103,75,145,198), 'ombre_t4': (103,75,143,194), 'ombre_t5': (104,75,141,190), 'ombre_assassin': (100,75,123,188), 'ombre_assassin_t7': (97,75,118,190), 'ombre_assassin_t8': (97,75,121,200), 'ombre_assassin_t9': (104,75,131,205), 'ombre_assassin_t10': (108,75,138,205),
+CAPE = {'gardien_runes_forge_tonnerre': (127,150,133,243), 'gardien_runes_forge_tonnerre_t7': (124,150,131,240), 'gardien_runes_forge_tonnerre_t8': (124,150,131,240), 'gardien_runes_forge_tonnerre_t9': (124,150,131,240), 'gardien_runes_forge_tonnerre_t10': (125,155,132,250), 'berserker_chef_guerre_t10': (163,110,181,205),
+  'ombre_t3': (103,75,145,198), 'ombre_t4': (103,75,143,194), 'ombre_t5': (104,75,141,190), 'ombre_assassin': (100,75,123,188), 'ombre_assassin_t7': (97,75,118,190), 'ombre_assassin_t8': (97,75,121,200), 'ombre_assassin_t9': (104,75,131,205), 'ombre_assassin_t10': (108,75,138,205),
   'ombre_ombre_sang': (90,75,110,182), 'ombre_ombre_sang_t7': (92,75,112,182), 'ombre_ombre_sang_t8': (94,75,119,180), 'ombre_ombre_sang_t9': (96,75,121,182), 'ombre_ombre_sang_t10': (106,75,129,190)}
 # demi-largeur du bras (haut du bras, avant-bras) en px pour 300 de haut
 ARMW = [('sorciere_druidesse_t10', 11, 17), ('berserker', 17, 18), ('templier', 19, 16), ('gardien', 17, 17), ('chasseur', 14, 12), ('medecin', 14, 13), ('revenant', 16, 14), ('ombre', 12, 11), ('sorciere', 10, 9)]
@@ -154,3 +160,5 @@ def pick(tab, k):
             mix = lambda a, b: tuple(u+(v-u)*f for u, v in zip(a, b))
             return [mix(a, b) for a, b in zip(r[1], r[2])] if isinstance(r[1][0], tuple) else mix(r[1], r[2])
     return None
+# restes à effacer du corps pendant les poses (bas du manche de la faux, qui réapparaît sous la robe) : traits x0, y0, x1, y1, demi-largeur
+HIDE = {'necromancien_t1': [(36,243,41,298,4)], 'necromancien_t2': [(37.5,243,42,298,4)], 'necromancien_t3': [(38,236,43,298,4)], 'necromancien_t4': [(38,240,42,298,4)], 'necromancien_t5': [(46,243,48,298,4.5)]}

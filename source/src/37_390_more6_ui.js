@@ -19,7 +19,7 @@ function bldNote(k) {
     return G; }; }
 { const bh = bestiaryHTML; bestiaryHTML = function () { const G = bestiaryGroups(); let i = 0;
     const h = bh.apply(this, arguments).replace(/<\/h3>/g, m => { const g = G[i++], st = g && g.best; return st ? m + `<p class="tiny ${st.done ? "good" : "dim"}" style="margin:2px 0 6px">${st.done ? `Page complète : +${Math.round(BEST_DMG * 100)} % de dégâts contre ces créatures.` : `${st.n}/${st.of} créatures vaincues — toutes pour compléter la page (+${Math.round(BEST_DMG * 100)} % de dégâts contre elles).`}</p>` : m; });
-    return `<p class="tiny dim" style="margin:0 0 4px">${ico("skull", "#c8a070", 13)} Vaincre chacune des créatures d'un chapitre (ordinaires, élites et gardien) complète sa page : <b>+${Math.round(BEST_DMG * 100)} % de dégâts</b> contre elles, pour toujours.</p>` + h; }; }
+    return h; }; } // le rappel figure déjà sous le titre du chapitre
 
 // ── Combat : la bulle d'un ennemi ouvre sa fiche du bestiaire ──
 { const ci = cbInfo; cbInfo = function (u, what) { const r = ci.apply(this, arguments);

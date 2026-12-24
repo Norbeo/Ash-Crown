@@ -6,14 +6,15 @@
 > Attache le dépôt, clone-le dans `/home/claude/ash-crown`, puis lis **en entier** `CLAUDE.md` (surtout les sections de décembre 2026) et `source/REPRISE.md` avant de toucher à quoi que ce soit. Réponds toujours en français.
 > Ce que je veux modifier : …
 
-## 2. État au 24 décembre 2026 (v0.287)
+## 2. État au 24 décembre 2026 (v0.288)
 
 - Jeu complet : 15 classes (paliers I–V + 2 voies VI–X chacune), 20 chapitres + l'Abîme, 63 compagnons, cycles de nouvelle partie, Bastion à 7 bâtiments. Illustrations en haute résolution (v0.279).
 - Interface simplifiée (v0.280 à v0.284) : une seule action évidente par écran, le détail replié, aucune mécanique de pression. Butin unique au Bastion, Forge par héros, relique au choix après chaque élite, fiche du gardien courte, veillée « Faire au mieux ».
 - Publication : GitHub Pages uniquement (plus d'artefact Claude, Morphy en pause).
 - Vanilla JS + Canvas 2D, PWA. Code dans `source/src/` (`NN_XXX_nom.js`, concaténé par ordre de nom : 00–08 logique testable sous node, 10–39 rendu et interface). `test/dups.js` refuse une fonction déclarée deux fois : envelopper ou modifier l'original.
 
-- Poses de combat animées (v0.286) : héros, monstres et compagnons, sans illustration de plus. Bras articulés, épaule et coude (v0.287), pour toutes les classes qui tiennent leur arme bras pendant.
+- Poses de combat animées (v0.286) : héros, monstres et compagnons, sans illustration de plus. Bras articulés, épaule et coude (v0.287), pour toutes les classes qui tiennent leur arme bras pendant. Les 225 illustrations ont été contrôlées une par une (v0.288, `test/tour/all.js`).
+- Combat stable (v0.288) : barre du bas de hauteur fixe, récit de l'action pendant le tour des autres, textes sans chevauchement. Cartes de la Ménagerie et de la Taverne à un seul bouton, « Voir la suite » dans les longues listes.
 
 ### Monstres refaits avec Canva
 - **Rien n'est intégré sans l'accord de l'utilisateur.**
@@ -54,7 +55,7 @@ Outils (dans `source/art/pipeline/`) — attention, `/tmp` est vidé d'une sessi
 - `integ.py "<url export>" <préfixe> nom:a-b …` → `fixcut.py <nom>` → garder la plus grande composante, hauteurs de la section « Haute résolution » de CLAUDE.md → `cx.py`, `headtop.py`.
 - **Poses de combat** (v0.286) : après toute nouvelle illustration de héros, refaire son masque d'arme (`rig/points.py` → `rig/masks.py '^classe'` → `rig/arms.py '^classe'` → `rig/view.py` → `rig/build.py`, puis pellicule `test/tour/strip.js`). Il faut MobileSAM dans `/tmp/sam` (dépôt ChaoningZhang/MobileSAM + `mobile_sam.pt`). Détail dans CLAUDE.md, section « Poses de combat ».
 - Tenues : `HUEMAP` / `HUEZ` dans `src/37_250_chroma5_ui.js`. Trous : `holefill.py <noms>`. Agrandissement : `hd/sr.py`.
-- Captures de test : `source/test/tour/` (Playwright + Chrome : `tour.js`, `combat.js`, `poses.js` (planche de poses), `film.js` (combat réel), servir `dist/` sur le port 8765).
+- Captures de test : `source/test/tour/` (Playwright + Chrome : `tour.js`, `combat.js`, `poses.js` (planche de poses), `all.js` (toute une classe), `film.js` (combat réel), `neuf.js` (nouveau joueur), `avance.js` (tous les écrans + relevé automatique), servir `dist/` sur le port 8765).
 
 ## 5. Limites à connaître
 

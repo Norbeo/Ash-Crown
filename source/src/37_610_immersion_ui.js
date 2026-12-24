@@ -27,7 +27,7 @@ setInterval(() => { try { const on = immersOn() && UI.screen === "combat" && CB 
 // fondu au noir traversé de cendres quand on change d'écran (pas en combat rapide ni pendant les séries)
 { const g1 = go; go = function (scr) { try { if (scr !== UI.screen && !(S.opts && S.opts.quick) && !(S.repeat && S.repeat.n)) { const o = $("#ashfade"); if (o) o.remove(); const d = document.createElement("div"); d.id = "ashfade"; d.innerHTML = Array.from({ length: 16 }, () => `<i style="left:${Math.random() * 100}%;animation-delay:${Math.random() * .2}s"></i>`).join(""); document.body.appendChild(d); setTimeout(() => d.remove(), 700); } } catch (e) { } return g1.apply(this, arguments); }; }
 // Menus en lieux : la bibliothèque pour les Archives, le bureau du capitaine pour les Options (dès que les décors sont peints)
-{ const cs = SCREENS.codex.scene; SCREENS.codex.scene = function () { return artHas("bg_place_library") ? backdrop("catacombes", { img: "bg_place_library", dark: .45 }) : cs.apply(this, arguments); }; }
+{ const cs = SCREENS.codex.scene; SCREENS.codex.scene = function () { return artHas("bg_place_library") ? backdrop("catacombes", { img: "bg_place_library", dark: .66 }) : cs.apply(this, arguments); }; }
 { const os = SCREENS.options.scene; SCREENS.options.scene = function () { return artHas("bg_place_desk") ? backdrop("bastion", { img: "bg_place_desk", dark: .45 }) : os.apply(this, arguments); }; }
 // Chaque bâtiment a son bruit quand on y entre
 const BLD_SFX = { forge: "forge", chapelle: "bell", taverne: "door", fonderie: "fire", menagerie: "step", academie: "slash", porte: "door" };

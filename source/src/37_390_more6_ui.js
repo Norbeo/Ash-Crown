@@ -52,7 +52,7 @@ setTimeout(() => { try { applyLookOpts(); } catch (e) { } }, 0);
 // ── Carnet : tout récupérer ──
 function carnetPending() { try { return carnetBadge() > 0; } catch (e) { return false; } }
 { const ca = ACT.carnet; ACT.carnet = function () { const r = ca.apply(this, arguments);
-    try { const h = $("#modal h2"); if (h && !$("#modal .cnall")) h.insertAdjacentHTML("afterend", `<div class="row" style="justify-content:flex-end;margin:-4px 0 6px"><button class="btn sm gold cnall" data-a="carnetAll">${ico("chest", "#e8c878", 14)} Tout récupérer</button></div>`); } catch (e) { }
+    try { const h = $("#modal h2"); if (h && UI.carnetTab === "pass" && document.querySelectorAll("#modal [data-a=passClaim]").length > 1) h.insertAdjacentHTML("afterend", `<div class="row" style="justify-content:center;margin:0 0 8px"><button class="btn main cnall" data-a="carnetAll">Tout prendre</button></div>`); } catch (e) { }
     return r; }; }
 ACT.carnetAll = () => { const R = carnetClaimAll(); if (!R.n) return toast("Rien à récupérer pour l'instant.");
   sfx("coin"); save(); renderHud(); toast(`${R.n} récompense${R.n > 1 ? "s" : ""} récupérée${R.n > 1 ? "s" : ""}${R.gold ? ` · +${fmt(R.gold)} or` : ""}${R.shards ? ` · +${R.shards} éclats` : ""}`, "good"); ACT.carnet(); };

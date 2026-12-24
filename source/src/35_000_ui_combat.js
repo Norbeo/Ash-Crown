@@ -462,8 +462,9 @@ function drawCombat(x, t, dt) {
   // textes flottants : ils montent, et un nouveau venu se range sous ceux qui occupent déjà la place (rien ne se chevauche)
   { const P = []; x.save(); x.textAlign = "center"; x.lineJoin = "round"; for (const q of CB.txt) {
     q.t += dt * (1 + ((CB.speed || 1) - 1) * .5); const k = q.t / q.life; if (k >= 1) { q.done = 1; continue; } // en accéléré, les textes passent plus vite aussi
-    const sz = q.bark ? Math.round(15 * Math.max(.85, Math.min(1.2, CB.scale * 1.5))) : Math.round((16 + (/^\d+$/.test(q.text) ? 6 : 0)) * (q.big ? 1.4 : 1) * Math.max(.8, Math.min(1.3, CB.scale * 1.5)));
-    x.font = q.bark ? `italic 600 ${sz}px 'Crimson Pro', Georgia, serif` : `${q.big ? 900 : 700} ${sz}px 'Grenze Gotisch', Cinzel, serif`;
+    const grand = q.big && q.text.length <= 18; // une phrase entière reste en écriture de lecture
+    const sz = q.bark ? Math.round(15 * Math.max(.85, Math.min(1.2, CB.scale * 1.5))) : Math.round((16 + (/^\d+$/.test(q.text) ? 6 : 0)) * (grand ? 1.4 : q.big ? 1.1 : 1) * Math.max(.8, Math.min(1.3, CB.scale * 1.5)));
+    x.font = q.bark ? `italic 600 ${sz}px 'Crimson Pro', Georgia, serif` : /\d/.test(q.text) && !/[a-zà-ÿ]{3}/i.test(q.text) ? `700 ${sz}px Cinzel, Georgia, serif` : grand ? `900 ${sz}px 'Grenze Gotisch', Cinzel, serif` : `700 ${sz}px 'Crimson Pro', Georgia, serif`; // chiffres et mots courants : écriture nette ; le gothique reste aux grands moments
     if (q.fs !== sz) { q.fs = sz; q.w = x.measureText(q.text).width; }
     const hw = q.w / 2 + 6, tx = clamp(q.x, hw, SC.w - hw), y0 = Math.max(CB.port ? 96 : 70, hudFloor(tx, hw) + 22, q.y - easeOut(k) * (q.bark ? 18 : 50)); // jamais hors de l'écran ni sous les panneaux du haut
     let y = y0; for (let n = 0; n < 12; n++) { const c = P.find(r => Math.abs(r.x - tx) < r.hw + hw - 8 && y - sz * .78 < r.b && y + sz * .24 > r.a); if (!c) break; y = c.b + sz * .78 + 2; }
@@ -482,7 +483,7 @@ function drawCombat(x, t, dt) {
     x.save(); x.globalAlpha = a; x.fillStyle = lgrad(x, 0, cy - 50, 0, cy + 50, [[0, "rgba(0,0,0,0)"], [.3, "rgba(0,0,0,.82)"], [.7, "rgba(0,0,0,.82)"], [1, "rgba(0,0,0,0)"]]); x.fillRect(0, cy - 50, W, 100);
     x.fillStyle = lgrad(x, 0, 0, W, 0, [[0, rgba(b.col, 0)], [.5, rgba(b.col, .9)], [1, rgba(b.col, 0)]]); x.fillRect(0, cy - 34, W, 1.5); x.fillRect(0, cy + 32, W, 1.5);
     x.textAlign = "center"; x.font = `900 ${Math.min(42, W / 14)}px "Grenze Gotisch", "Cinzel Decorative", serif`; x.shadowColor = b.col; x.shadowBlur = 20; x.fillStyle = "#f8ecd0"; x.fillText(b.title, W / 2 + (1 - easeOut(Math.min(1, k * 4))) * 60, cy + 10);
-    if (b.sub) { x.shadowBlur = 0; x.font = `600 14px 'Grenze Gotisch', Cinzel, serif`; x.fillStyle = b.col; x.fillText(b.sub.toUpperCase(), W / 2, cy + 28); }
+    if (b.sub) { x.shadowBlur = 0; x.font = `600 15px 'Crimson Pro', Georgia, serif`; x.fillStyle = b.col; x.fillText(b.sub, W / 2, cy + 27); }
     x.restore(); } }
   // vignette
   const vg = x.createRadialGradient(W / 2, stH * .6, stH * .3, W / 2, stH * .6, Math.max(W, stH)); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, `rgba(0,0,0,${S.opts && S.opts.darkOld ? .55 : .3})`); x.fillStyle = vg; x.fillRect(0, 0, W, stH);

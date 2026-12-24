@@ -19,7 +19,7 @@ function anselmeSays() {
 { const g0 = go; go = function () { document.querySelectorAll("body > .immlamp").forEach(e => e.remove()); immersApply(); return g0.apply(this, arguments); }; }
 // Options : interrupteur
 { const oh = SCREENS.options.html; SCREENS.options.html = function () { let h = oh.apply(this, arguments);
-    const row = `<label class="row sp"><span>${ico("eye")} Mode Immersion <span class="tiny dim">— Bastion sans barres (lanterne pour les menus), objectif dit par Anselme, sans astuces ni pastilles</span></span><input type="checkbox" data-opt="immersion" ${immersOn() ? "checked" : ""}></label>`;
+    const row = `<label class="row sp"><span>${ico("eye")} Mode Immersion <span class="tiny dim">— Bastion sans barres (tout est dans le Butin), objectif dit par Anselme, sans astuces ni pastilles</span></span><input type="checkbox" data-opt="immersion" ${immersOn() ? "checked" : ""}></label>`;
     const i = h.indexOf('<label class="row sp">'); return i < 0 ? h + row : h.slice(0, i) + row + h.slice(i); }; }
 // Combat épuré : ni frise ni journal en mode Immersion ; pendant que les ennemis agissent et que les coups pleuvent,
 // les commandes s'effacent pour laisser la scène ; elles reviennent dès que c'est au joueur.

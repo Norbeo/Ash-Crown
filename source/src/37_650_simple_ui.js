@@ -26,7 +26,7 @@ function butinReady() { // récompenses gratuites qui attendent un geste
 }
 function butinWheel() { try { return gateOpen(GATE_BY.carnet) && wheelReady(); } catch (e) { return false; } }
 const butinCount = () => butinReady().length + (butinWheel() ? 1 : 0) + (powerPending().n ? 1 : 0);
-const BUTIN_TILE = { goals: "Objectifs", dailyRun: "Expédition du jour", bounty: "Prime", merchant: "Marchand", visitor: "Visiteur", carnet: "Carnet", trophies: "Trophées" };
+const BUTIN_TILE = { dailyRun: "Expédition du jour", bounty: "Prime", merchant: "Marchand", visitor: "Visiteur" };
 function butinTiles() {
   try { hubRailHTML(); } catch (e) { } const out = [], seen = new Set();
   for (const k in RAIL_STORE) for (const b of RAIL_STORE[k]) { const a = (b.match(/data-a="([^"]*)"/) || [])[1]; if (!a || seen.has(a) || ["hubPanel", "chestOpen", "railGrp", "railMore"].includes(a)) continue; seen.add(a);
@@ -35,19 +35,7 @@ function butinTiles() {
     out.push(`<button class="btile" data-a="${a}"${v != null ? ` data-v="${v}"` : ""}>${ic}<span>${n}</span></button>`); }
   return out.join("");
 }
-ACT.butin = () => {
-  const R = butinReady(), W = butinWheel(), P = powerPending(), all = goalsAll();
-  const day = all.filter(g => g.cat === "day" && g.st === "todo" && g.n && g.n[1] > 0 && /^(Défi|Contrat|Quête)/.test(g.t)).sort((a, b) => b.n[0] / b.n[1] - a.n[0] / a.n[1]).slice(0, 3);
-  let next = ""; try { if (gateOpen(GATE_BY.chestOpen) && !chestReady()) next = `Prochain coffre dans ${hmTxt(chestLeft())}.`; } catch (e) { }
-  modal(`<h2>${ico("chest", "#e8c878")} Butin</h2>
-    ${R.length ? `<div class="btake"><div class="btl">${R.map(x => `<span>${ico(x.ic, "#ffd27a", 17)}${x.n}</span>`).join("")}</div><button class="btn main" data-a="butinTake">Tout prendre</button></div>` : `<p class="small dim btnone">${next || "Tout est pris pour l'instant."}</p>`}
-    ${W ? `<button class="nearc ok" data-a="wheel">${ico("dice", "#ffb848", 22)}<span class="nct"><b>Roue de la Taverne</b><small>Votre tirage gratuit du jour.</small></span><span class="ncp">Tourner</span></button>` : ""}
-    ${P.n ? `<button class="nearc ok" data-a="powerAll">${ico("up", "#8ad06a", 22)}<span class="nct"><b>Renforcer la compagnie</b><small>${[P.gear ? `${P.gear} meilleur${P.gear > 1 ? "s" : ""} objet${P.gear > 1 ? "s" : ""} à porter` : "", P.tal ? `${P.tal} point${P.tal > 1 ? "s" : ""} de talent` : "", P.tree ? `${P.tree} point${P.tree > 1 ? "s" : ""} de Bastion` : ""].filter(Boolean).join(" · ")}</small></span><span class="ncp">Un geste</span></button>` : ""}
-    ${day.length ? `<h3 class="bth">Défis en cours</h3><div class="near">${day.map(g => `<div class="nearc" style="cursor:default">${ico(g.ic, "#ffd27a", 20)}<span class="nct"><b>${g.t.replace(/^[^:]*:\s*/, "")}</b><span class="xpt"><i style="--a:0%;--b:${Math.round(100 * g.n[0] / g.n[1])}%"></i></span></span><span class="ncp">${fmt(g.n[0])} / ${fmt(g.n[1])}</span></div>`).join("")}</div><p class="tiny dim" style="margin:5px 0 0;text-align:center">Payés d'office à votre retour au Bastion.</p>` : ""}
-    ${Object.values(S.prog || {}).some(p => p && p.clears) ? sureHTML() : ""}
-    <h3 class="bth">À visiter</h3><div class="btiles">${butinTiles()}</div>`);
-};
-ACT.immLamp = ACT.butin; ACT.goalDaily = ACT.butin;
+// ACT.butin : l'écran unique est dans 37_710_butin_ui.js
 
 // ── 2 · tout prendre : chaque gain est additionné, les objets se dévoilent du plus humble au plus beau ──
 function butinTakeAll() {

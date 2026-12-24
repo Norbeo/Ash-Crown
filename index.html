@@ -98,7 +98,7 @@ p{margin:6px 0;line-height:1.45}
 .btn.main:hover{box-shadow:inset 0 1px 0 #ffffff30,0 0 26px #ff6a2a99}
 .btn.gold{background:linear-gradient(#6a5020,#2e200a);border-color:#c9a24a;color:#fff0c8}
 .btn.ghost{background:#0006;border-color:#3a2a22}
-.btn.sm{padding:6px 10px;font-size:12px}
+.btn.sm{padding:6px 10px;font-size:13.5px}
 .btn:disabled,.btn.off{filter:grayscale(.9) brightness(.6);cursor:default;pointer-events:none}
 .btn.glow{animation:btnglow 1.8s infinite}
 @keyframes btnglow{50%{box-shadow:inset 0 1px 0 #ffffff30,0 0 30px #ff7a2aaa}}
@@ -387,45 +387,47 @@ body:not(.ukoff) #modal .box.frame>.btn[data-a="closeModal"]{top:0!important;rig
 body:not(.ukoff) #modal .box>h2:first-of-type{padding-bottom:20px;padding-left:38px;padding-right:38px;background:url(assets/uk_div_l.webp) left bottom/auto 18px no-repeat,url(assets/uk_div_r.webp) right bottom/auto 18px no-repeat,url(assets/uk_div_c.webp) center bottom/auto 18px no-repeat,url(assets/uk_div_m.webp) left bottom/auto 18px repeat-x;background-origin:padding-box;justify-content:center;text-align:center}
 body:not(.ukoff) #modal .box>h2:first-of-type::after{display:none}
 body:not(.ukoff) .sep{height:18px;background:url(assets/uk_div_l.webp) left center/auto 18px no-repeat,url(assets/uk_div_r.webp) right center/auto 18px no-repeat,url(assets/uk_div_c.webp) center/auto 18px no-repeat,url(assets/uk_div_m.webp) left center/auto 18px repeat-x;margin:10px 0}
-body:not(.ukoff) .btn:not(.ghost):not(.choice):not(.sk):not(.hrail){border-style:solid;border-color:transparent;border-width:12px 21px;border-image:url(assets/uk_btn.webp) 43 75 fill / 12px 21px stretch;background:none;border-radius:0;box-shadow:none;padding:3px 4px;min-height:40px;text-shadow:0 1px 2px #000,0 0 6px #000}
-body:not(.ukoff) .btn.gold:not(.ghost){border-image-source:url(assets/uk_btn_gold.webp)!important;color:#ffe9b8}
-body:not(.ukoff) .btn.main:not(.ghost){border-image-source:url(assets/uk_btn_red.webp)!important;color:#ffe8d0}
-body:not(.ukoff) .btn.sm:not(.ghost):not(.choice){border-width:10px 17px;border-image-width:10px 17px;padding:1px 2px;min-height:34px}
-body:not(.ukoff) .btn:not(.ghost):not(.choice):hover{filter:brightness(1.18) drop-shadow(0 0 6px #ff8a3a55);box-shadow:none}
-body:not(.ukoff) .btn.on:not(.ghost),body:not(.ukoff) .btn.chip-on:not(.ghost){border-image-source:url(assets/uk_btn_gold.webp)!important}
+body:not(.ukoff) .btn:not(.ghost):not(.choice):not(.sk):not(.hrail){border:1px solid #7a5c36;border-image:none;background:linear-gradient(#33261a,#1a120d);border-radius:4px;box-shadow:inset 0 1px 0 #ffffff12,0 2px 5px #0008;padding:8px 16px;min-height:42px;color:#f0dfbe;text-shadow:0 1px 2px #000}
+body:not(.ukoff) .btn.gold:not(.ghost):not(.choice):not(.sk):not(.hrail){border-color:#d8a850;background:linear-gradient(#6e4a1a,#3c260d);color:#fff0c8}
+/* seul le bouton principal garde sa plaque peinte : il ressort */
+body:not(.ukoff) .btn.main:not(.ghost):not(.choice):not(.sk):not(.hrail){border-style:solid;border-color:transparent;border-width:12px 21px;border-image:url(assets/uk_btn_red.webp) 43 75 fill / 12px 21px stretch;background:none;border-radius:0;box-shadow:none;padding:3px 4px;min-height:44px;color:#ffe8d0;text-shadow:0 1px 2px #000,0 0 6px #000}
+body:not(.ukoff) .btn.sm:not(.ghost):not(.choice):not(.sk):not(.hrail):not(.main){padding:5px 12px;min-height:36px}
+body:not(.ukoff) .btn.sm.main:not(.ghost):not(.choice):not(.sk):not(.hrail){border-width:10px 17px;border-image-width:10px 17px;padding:1px 2px;min-height:36px}
+body:not(.ukoff) .btn:not(.ghost):not(.choice):hover{filter:brightness(1.18)}
+body:not(.ukoff) .btn.on:not(.ghost):not(.choice):not(.sk):not(.hrail),body:not(.ukoff) .btn.chip-on:not(.ghost):not(.choice):not(.sk):not(.hrail){border-color:#d8a850;background:linear-gradient(#6e4a1a,#3c260d);color:#fff0c8}
 /* lueur des boutons peints : suit la silhouette (drop-shadow), jamais de rectangle noir derrière */
-body:not(.ukoff) .btn:not(.ghost):not(.choice):not(.sk):not(.hrail){box-shadow:none!important;outline:none}
+body:not(.ukoff) .btn:not(.ghost):not(.choice):not(.sk):not(.hrail){outline:none}
 body:not(.ukoff) .btn.glow:not(.ghost):not(.choice):not(.sk){animation:ukglow 1.8s infinite}
 @keyframes ukglow{0%,100%{filter:drop-shadow(0 0 0 #ff7a2a00)}50%{filter:drop-shadow(0 0 10px #ff7a2acc) brightness(1.12)}}
 /* onglets et filtres : plaques peintes sans ornement (planche U2), étirables */
-body:not(.ukoff) .chips>.btn{border-style:solid;border-color:transparent;border-width:8px 13px;border-image:url(assets/uk_tab.webp) 26 40 fill / 8px 13px stretch!important;background:none!important;border-radius:0;box-shadow:none!important;padding:0 2px;min-height:32px;font-size:12.5px;color:#bba98a;filter:none}
+body:not(.ukoff) .chips.chips>.btn.btn:not(.zz){border:1px solid #54402a66;border-image:none!important;background:#0e0b09b0!important;border-radius:4px;box-shadow:none;padding:6px 14px;min-height:38px;font:600 15px/1.1 var(--f-body);letter-spacing:0;text-transform:none;color:#c9b896;filter:none}
 body:not(.ukoff) .chips>.btn:hover{filter:brightness(1.2)}
 @media (max-width:700px){body:not(.ukoff) .row.card:has(>.btn:last-child){flex-wrap:wrap!important}body:not(.ukoff) .row.card:has(>.btn:last-child)>div[style*="flex:1"]{flex:1 1 170px!important}body:not(.ukoff) .row.card>.btn:last-child{margin-left:auto}}
 @media (max-width:700px){body:not(.ukoff) .chips:not(:has(>.btn:nth-child(9))){flex-wrap:wrap!important;overflow:visible;-webkit-mask-image:none;mask-image:none;row-gap:5px}}
-body:not(.ukoff) .chips>.btn.chip-on,body:not(.ukoff) .chips>.btn.on,body:not(.ukoff) .chips:has(>.btn.ghost)>.btn:not(.ghost){border-image-source:url(assets/uk_tab_on.webp)!important;color:#ffe2a8;filter:none}
-body:not(.ukoff) .btn.ghost.sm:not([data-a="closeModal"]):not(.choice){border-style:solid;border-color:transparent;border-width:7px 12px;border-image:url(assets/uk_pill.webp) 38 38 fill / 7px 12px stretch;background:none;border-radius:0;box-shadow:none;padding:0 2px;min-height:30px}
-body:not(.ukoff) .btn.icob:not([data-a="closeModal"]):not(.sk):not(.hrail){border-style:solid!important;border-color:transparent!important;border-width:7px 12px!important;border-image:url(assets/uk_pill.webp) 38 38 fill / 7px 12px stretch!important;background:none!important;border-radius:0;min-height:30px;padding:0 4px!important;filter:none}
-body:not(.ukoff) .btn.icob.gold,body:not(.ukoff) .btn.icob.on{border-image-source:url(assets/uk_pill_on.webp)!important}
-body:not(.ukoff) .btn.ghost.sm.on:not([data-a="closeModal"]){border-image-source:url(assets/uk_pill_on.webp)}
+body:not(.ukoff) .chips.chips>.btn.btn.chip-on:not(.zz),body:not(.ukoff) .chips.chips>.btn.btn.on:not(.zz),body:not(.ukoff) .chips.chips:has(>.btn.ghost)>.btn.btn:not(.ghost){background:linear-gradient(#2c1e11,#41290f)!important;border-color:#8a6a3c;box-shadow:inset 0 -2px 0 #e8b45c!important;color:#ffedc4;filter:none}
+body:not(.ukoff) .btn.ghost.sm:not([data-a="closeModal"]):not(.choice){border:1px solid #5a4630;border-image:none;background:#14100ccc;border-radius:4px;box-shadow:none;padding:5px 12px;min-height:36px}
+body:not(.ukoff) .btn.icob:not([data-a="closeModal"]):not(.sk):not(.hrail){border:1px solid #5a4630!important;border-image:none!important;background:#14100ccc!important;border-radius:4px;min-height:36px;padding:0 10px!important;filter:none}
+body:not(.ukoff) .btn.icob.gold:not(.sk):not(.hrail):not(.zz),body:not(.ukoff) .btn.icob.on:not(.sk):not(.hrail):not(.zz){border-color:#d8a850!important;background:linear-gradient(#6e4a1a,#3c260d)!important}
+body:not(.ukoff) .btn.ghost.sm.on:not([data-a="closeModal"]):not(.choice){border-color:#d8a850;background:linear-gradient(#6e4a1a,#3c260d)}
 </style>
 <style>
 /* 20 nov. (soir) : planche U3 — cadres des cartes (héros, compagnons, objets…), plaques des noms de bâtiments, étiquettes, replis, champs de saisie */
-body:not(.ukoff) .card{border-style:solid!important;border-color:transparent!important;border-width:13px!important;border-image:url(assets/uk_card.webp) 65 fill / 13px stretch!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+body:not(.ukoff) .card{border:1px solid #54402a!important;border-image:none!important;border-radius:4px!important;background:#0e0b09c8!important;box-shadow:none!important}
 body:not(.ukoff) .card:hover{filter:brightness(1.12);transform:none}
-body:not(.ukoff) .card.on,body:not(.ukoff) .card.sel,body:not(.ukoff) .card.cur{filter:drop-shadow(0 0 7px #ffb84899) brightness(1.1)}
-body:not(.ukoff) .hrail{border-style:solid!important;border-color:transparent!important;border-width:9px!important;border-image:url(assets/uk_card.webp) 65 fill / 9px stretch!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+body:not(.ukoff) .card.on,body:not(.ukoff) .card.sel,body:not(.ukoff) .card.cur{border-color:#d8a850!important;background:radial-gradient(120% 140% at 50% 100%,#5a381855,#0e0b09d8 70%)!important;box-shadow:0 0 0 1px #d8a85044!important}
+body:not(.ukoff) .hrail{border:1px solid #6a5030!important;border-image:none!important;border-radius:4px!important;background:#0e0b09d8!important;box-shadow:none!important}
 body:not(.ukoff) .hot .lbl{border:0;border-style:solid;border-color:transparent;border-width:7px 14px;border-image:url(assets/uk_name.webp) 40 60 fill / 7px 14px stretch;border-radius:0;background:none;padding:1px 4px;filter:drop-shadow(0 2px 4px #000c)}
-body:not(.ukoff) .tag{border-style:solid;border-color:transparent;border-width:4px 9px;border-image:url(assets/uk_tag.webp) 36 50 fill / 4px 9px stretch;border-radius:0;background:none;padding:1px 2px}
-body:not(.ukoff) .atfold{border-style:solid;border-color:transparent;border-width:8px 16px;border-image:url(assets/uk_fold.webp) 40 70 fill / 8px 16px stretch;border-radius:0;background:none;padding:4px 4px}
-body:not(.ukoff) input[type=search],body:not(.ukoff) input[type=text],body:not(.ukoff) input[type=number]{border-style:solid;border-color:transparent;border-width:8px 12px;border-image:url(assets/uk_input.webp) 42 50 fill / 8px 12px stretch;border-radius:0;background:none;outline:none}
+body:not(.ukoff) .tag{border:0;border-image:none;border-radius:3px;background:#c89a4824;padding:2px 8px;font:600 13px/1.35 var(--f-body);letter-spacing:0}
+body:not(.ukoff) .atfold{border:1px solid #5a4228;border-image:none;border-radius:4px;background:#0d0a0899;padding:10px 12px}
+body:not(.ukoff) input[type=search],body:not(.ukoff) input[type=text],body:not(.ukoff) input[type=number]{border:1px solid #5a4630;border-image:none;border-radius:4px;background:#0b0807d8;padding:9px 12px;outline:none}
 </style>
 <style>
 /* 20 nov. (soir) : éclairage — jeu plus lisible, ambiance dark fantasy gardée (Options › Ambiance très sombre pour revenir en arrière) */
 body:not(.darkold){--txt:#f3eadb;--dim:#bcae98;--pan:rgba(30,24,23,.9);--pan2:rgba(42,33,31,.94);--line:#55402f}
 body:not(.darkold) #scene{filter:brightness(1.42) contrast(1.07) saturate(1.06)}
 body:not(.darkold) .lore{color:#e2d5bd}
-body:not(.darkold) .tiny{font-size:12.5px}
-body:not(.darkold) .small{font-size:14px}
+body:not(.darkold) .tiny{font-size:13.5px}
+body:not(.darkold) .small{font-size:15px}
 body:not(.darkold) #modal{background:#0007;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 body:not(.darkold) #modal .box.frame{background:linear-gradient(#251c18,#17110e) padding-box}
 body:not(.darkold) h2,body:not(.darkold) h3{text-shadow:0 1px 3px #000,0 0 14px #ffb84822}
@@ -476,7 +478,7 @@ body:not(.ukoff) .slot{border:0;border-radius:0;background:url(assets/uk_slot.we
 
 <style>
 /* 20 nov. : bandeau de description de compétence (combat) — plaque peinte, en-tête icône + nom + rangs lisibles */
-body:not(.ukoff) .skdesc{border-style:solid;border-color:transparent;border-width:11px 13px;border-image:url(assets/uk_card.webp) 65 fill / 11px 13px stretch;background:none;border-radius:0;padding:2px 4px;filter:drop-shadow(0 4px 10px #000c)}
+body:not(.ukoff) .skdesc{border:1px solid #6a5030;border-image:none;background:linear-gradient(#17110de0,#0d0a08f0);border-radius:4px;padding:9px 12px}
 .skdesc .sdh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px}
 .skdesc .sdi{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(#3a2a20,#120c0a);box-shadow:0 0 0 1px #7a5a32,0 0 8px #ffb84833}
 .skdesc .sdi svg,.skdesc .sdi img,.skdesc .sdi i{max-width:18px;max-height:18px}
@@ -490,14 +492,14 @@ body:not(.ukoff) .skdesc{border-style:solid;border-color:transparent;border-widt
 .skdesc .pips i.t{background:linear-gradient(135deg,#ffb89a,#c8402a);border-color:#ff8a6a;box-shadow:0 0 5px #ff5a3a88}
 #cb-desc.mini .sdt{display:-webkit-box}
 </style>
-<style>@media (orientation:landscape) and (max-height:560px){body:not(.ukoff) .skdesc{max-height:74px;border-width:8px 10px;border-image-width:8px 10px}.skdesc .sdh{margin-bottom:0;gap:5px}.skdesc .sdi{width:18px;height:18px}.skdesc .sdn{font-size:13px}.skdesc .sdl{display:none}.skdesc .sdt{font-size:11.5px;line-height:1.25}}
+<style>@media (orientation:landscape) and (max-height:560px){body:not(.ukoff) .skdesc{max-height:74px;padding:6px 10px}.skdesc .sdh{margin-bottom:0;gap:5px}.skdesc .sdi{width:18px;height:18px}.skdesc .sdn{font-size:13px}.skdesc .sdl{display:none}.skdesc .sdt{font-size:11.5px;line-height:1.25}}
 @media (max-width:480px){.skdesc .sdl{font-size:9px}.skdesc .sdn{font-size:15px}}</style>
 <style>
 /* 21 nov. : messages et tutoriels dans le style peint ; jamais sur les boutons d'une fenêtre ouverte */
-body:not(.ukoff) .toast{border-style:solid;border-color:transparent;border-width:10px 12px;border-image:url(assets/uk_card.webp) 65 fill / 10px 12px stretch;background:none;border-radius:0;padding:2px 6px;box-shadow:none;filter:drop-shadow(0 6px 14px #000d);color:#f0e4cc}
-body:not(.ukoff) .toast.hint{border-image-source:url(assets/uk_card.webp);box-shadow:inset 3px 0 0 #c9a24a}
+body:not(.ukoff) .toast{border:1px solid #7a5c36;border-image:none;background:linear-gradient(#1c1510f2,#100c0af2);border-radius:4px;padding:9px 14px;box-shadow:0 6px 18px #000c;color:#f0e4cc}
+body:not(.ukoff) .toast.hint{border-left:3px solid #c9a24a}
 body:has(#modal:not([hidden])) #toasts{bottom:auto;top:calc(env(safe-area-inset-top) + 8px)}
-body:not(.ukoff) #coach{border-style:solid;border-color:transparent;border-width:16px;border-image:url(assets/uk_card.webp) 65 fill / 16px stretch;background:none;border-radius:0;padding:4px 6px;box-shadow:none;filter:drop-shadow(0 10px 30px #000e)}
+body:not(.ukoff) #coach{border:1px solid #c8964a;border-image:none;background:linear-gradient(#1d1510f6,#100c0af6);border-radius:5px;padding:14px 16px;box-shadow:0 10px 30px #000d}
 body:not(.ukoff) #coach b.gold{font-family:var(--f-head);font-size:17px}
 </style>
 
@@ -548,13 +550,13 @@ body:not(.ukoff) .slot.r0::before{border-width:1px;box-shadow:none;opacity:.45}
 .xpparty{gap:6px!important}.xpcard{text-align:center;padding:8px 4px 6px!important;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .xpcard canvas{width:100%!important;max-width:124px;height:auto!important;aspect-ratio:112/140}.xpcard .xpn{font-weight:700;font-size:13px;line-height:1.1;overflow-wrap:anywhere;max-width:100%}.xplvl{margin:0 0 8px!important}
 .xparrs{gap:6px;justify-content:center;margin-top:5px;flex-wrap:nowrap}
-.xparr{width:38px;height:34px;padding:0;border:0;cursor:pointer;background:url(assets/uk_btn.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 3px #000)}
+.xparr{width:38px;height:34px;padding:0;border:0;cursor:pointer;background:linear-gradient(#33261a,#1a120d);border:1px solid #7a5c36!important;border-radius:4px;display:flex;align-items:center;justify-content:center}
 .xparr.r svg{transform:scaleX(-1)}.xp3 .wsel{display:none}.xparr[disabled]{opacity:.3;cursor:default}.xparr:not([disabled]):active{transform:translateY(1px)}
 .xpempty{padding:34px 4px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .xppet{display:flex;align-items:center;gap:10px;padding:6px 12px!important;margin-top:10px;text-align:left}.xppet canvas{flex:none}
 .xpfold{margin:8px 0;border-radius:6px;background:#140e0bcc;border:1px solid #e8c87833}.xpfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;font-family:var(--f-head);font-size:16px;color:#ecd9b0}
 .xpfold>summary::-webkit-details-marker{display:none}.xpfold>summary .atchev{margin-left:auto;transition:transform .2s}.xpfold[open]>summary .atchev{transform:rotate(90deg)}.xpfold>.xpin{padding:2px 12px 12px}
-body:not(.ukoff) .xpfold{border:solid transparent;border-width:8px 13px;border-image:url(assets/uk_tab.webp) 26 40 fill / 8px 13px stretch;background:none}
+body:not(.ukoff) .xpfold{border:1px solid #5a4228;border-image:none;border-radius:4px;background:#0d0a0899}
 </style>
 <style>
 /* carte d'expédition (21 nov.) */
@@ -620,8 +622,8 @@ canvas.port[data-cv^="h:"],canvas.port[data-cv^="pe:"],canvas.port[data-cv^="tie
 <style>.wmap3 .wnode .wnum.wabyss{font-size:22px!important;background:linear-gradient(#f0e0ff 10%,#b080ff 50%,#5a2aa0 90%)!important;-webkit-background-clip:text!important;background-clip:text!important}</style>
 <style>
 /* fond des cartes : cuir brun peint (au lieu du gris marbré étiré) */
-body:not(.ukoff) .card,body:not(.ukoff) .hrail,body:not(.ukoff) .cevt,body:not(.ukoff) .skdesc,body:not(.ukoff) .toast,body:not(.ukoff) #coach,body:not(.ukoff) .mphero{border-image-slice:65!important;background:url(assets/uk_cardfill.webp) center/cover no-repeat!important;background-clip:padding-box!important;box-shadow:inset 0 0 26px #000a!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-body:not(.ukoff) .mphero{border-image-slice:30!important}
+body:not(.ukoff) .cevt{border:1px solid #c8964a;border-image:none;border-radius:5px;background:linear-gradient(#1d1510f6,#100c0af6)}
+body:not(.ukoff) .mphero{border:1px solid #54402a;border-image:none;border-radius:4px;background:#0e0b09d8;filter:none;padding:5px 4px}
 </style>
 <style>
 /* compagnons : fond peint propre (niche de pierre en largeur), cadré sur l'animal */
@@ -860,7 +862,7 @@ body.coach1 #cb-skills{outline:none;box-shadow:none}
 @media (max-width:700px){
  body .chips:not(:has(>:nth-child(5))):not(:has(>span)),body .xp3 .xptabs{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;gap:4px}
  body .chips:has(>:nth-child(5)):not(:has(>:nth-child(7))):not(:has(>span)){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;gap:4px}
- body .chips:not(:has(>:nth-child(7))):not(:has(>span))>.btn,body .xp3 .xptabs>.btn{min-width:0;width:auto;padding-left:0;padding-right:0;font-size:12px;letter-spacing:0;justify-content:center;text-align:center;white-space:normal;line-height:1.1;border-width:8px 7px!important}
+ body .chips:not(:has(>:nth-child(7))):not(:has(>span))>.btn,body .xp3 .xptabs>.btn{min-width:0;width:auto;padding-left:0;padding-right:0;font-size:12px;letter-spacing:0;justify-content:center;text-align:center;white-space:normal;line-height:1.1;border-width:1px!important}
  body .chips:has(>:nth-child(4)):not(:has(>:nth-child(5))):not(:has(>span))>.btn{font-size:11px;letter-spacing:-.02em}
  body .chips:not(:has(>:nth-child(7))):not(:has(>span))>.btn .ic,body .xp3 .xptabs>.btn .ic{display:none!important}
  .reccard{padding:7px 9px!important;grid-template-columns:76px 1fr!important}.reccard>canvas{width:76px!important}.reccard>.tiny.dim{display:none}.reccard h3{font-size:15px;min-height:0!important;display:block!important;text-align:left}.reccard>.row{flex-wrap:nowrap}.reccard .btn{padding-left:4px;padding-right:4px}
@@ -880,7 +882,6 @@ body.coach1 #cb-skills{outline:none;box-shadow:none}
 .optsect{cursor:pointer}.optsect::after{content:"▾";float:right;color:#c89a48}.optsect.shut::after{content:"▸"}
 @media (prefers-reduced-motion:reduce){.powpop{animation-duration:.01s}}
 @media (max-width:700px){
- body .chips:not(:has(>:nth-child(7))):not(:has(>span))>.btn{border-image-width:8px 7px!important}
  #view .wrap[data-htabs] .panel:has(>canvas){padding:6px!important}#view .wrap[data-htabs] .panel>canvas:first-child{width:150px!important;height:187px!important}
  .reccard>.recwhy{grid-column:2;margin:0}.reccard>.row{flex-wrap:wrap}.reccard>.row:last-child{flex-wrap:nowrap}.reccard>.row:last-child .btn{flex:1;min-width:0;white-space:nowrap}.reccard .btn .ic:first-child{display:none}.reccard>canvas{grid-row:1/span 6!important}
  .petbox .grid>.card .btn[data-a=petInfo] .ic{display:none}.petbox .grid>.card .tag{font-size:11px;padding:1px 5px}
@@ -952,6 +953,59 @@ body.immersion .maphud>.row.expr{display:flex!important}@media (orientation:land
 body[data-scr=codex] #view>.wrap{background:linear-gradient(#0a0706d0,#0a0706b0);box-shadow:0 0 30px 14px #0a0706b0}
 .cbr-l.w{white-space:normal!important;opacity:1!important}
 .cbover{opacity:0!important;pointer-events:none!important;transition:opacity .35s}
+</style>
+<style>/* v0.289 : écran unique Butin */
+.brow{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;padding:9px 6px;border:0;border-bottom:1px solid #5a422844;background:none;color:var(--txt);font-family:var(--f-body);text-align:left;cursor:pointer}
+.brow:last-child{border-bottom:0}.brow .nct{flex:1;min-width:0}.brow b{display:block;font-size:15px;line-height:1.2;color:#ffe9c0}.brow small{display:block;font-size:13px;line-height:1.3;color:#b8a88c}.brow .xpt{margin-top:5px}
+.brow .bst{flex:none;font-weight:700;color:#8a7450;font-size:17px}.brow.ready .bst{color:#1a100a;background:#e8c060;border-radius:3px;padding:3px 8px;font-size:13px}.brow.done{opacity:.5}.brow.done .bst{color:#8fd07a;font-size:15px}
+@media (hover:hover){.brow:hover{background:#c89a4814}}.brow:active{background:#c89a4822}
+.b3f{border:1px solid #5a4228;border-radius:4px;background:#0d0a0899;margin-top:8px;scroll-margin-top:8px}.b3f>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px;cursor:pointer;list-style:none;font-family:var(--f-head);font-size:16px;color:#f0dcb0}.b3f>summary::-webkit-details-marker{display:none}
+.b3f>summary b{flex:1;font-weight:600}.b3n{font-family:var(--f-body);font-size:13px;color:#b8a88c}.b3n.on{color:#1a100a;background:#e8c060;border-radius:3px;padding:2px 8px;font-weight:700}
+.b3c{width:9px;height:9px;border-right:2px solid #c89a48;border-bottom:2px solid #c89a48;transform:rotate(-45deg);transition:transform .2s;margin-right:3px}.b3f[open] .b3c{transform:rotate(45deg)}.b3l{padding:0 8px 6px;border-top:1px solid #5a422866}
+#modal .b3a>.nearc{margin-bottom:6px}.b3a .sureb{margin-top:10px}
+@media (min-width:900px){.b3{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.b3b>.b3f:first-child{margin-top:0}}
+.btiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}@media (max-width:480px){.b3f>summary{font-size:15px;letter-spacing:0}.btile{font-size:12px}}
+/* v0.289 : hiérarchie — textes plus grands, onglets en lettres simples, un seul bouton orné */
+.panel::before{display:none}
+#nav button{font:600 13px/1.1 var(--f-body);letter-spacing:0}
+@media (max-width:700px){body:not(.ukoff) .chips.chips>.btn.btn:not(.zz){padding:5px 4px;min-height:40px;font-size:15px;letter-spacing:0}
+ body:not(.ukoff) .chips.chips:has(>:nth-child(7))>.btn.btn:not(.zz){padding:5px 13px}}
+@media (max-width:640px){body .hot .lbl.lbl{font:600 12.5px/1.15 var(--f-body)!important}}
+@media (min-width:1100px) and (min-height:640px){
+ html,body{font-size:18px}body:not(.darkold) .tiny{font-size:15px}body:not(.darkold) .small{font-size:16.5px}
+ body:not(.ukoff) .tag{font-size:14.5px}body:not(.ukoff) .chips.chips>.btn.btn:not(.zz){font-size:17px;min-height:42px;padding:7px 18px}
+ #nav button{font-size:15px;max-width:140px}#hud .res{font-size:17px}#hud .title{font-size:21px}h2{font-size:23px}h3{font-size:18px}.btn{font-size:16px}
+ .wrap{max-width:1180px}#modal .box{max-width:min(720px,92vw)}#modal .box.wide{width:min(1080px,92vw);max-width:min(1080px,92vw)}
+ .brow b,.nearc b{font-size:17px}.brow small,.nearc small{font-size:14.5px}.b3f>summary{font-size:18px}.btile{font-size:14.5px}.petl{font-size:15px}.bth{font-size:17px}}
+.reccard .btn{white-space:nowrap}
+body[data-scr=hero] #view>.wrap{background:linear-gradient(#0a0706c4,#0a0706a8);box-shadow:0 0 26px 12px #0a0706a8}
+/* onglets d'expédition : même aspect que les autres */
+body:not(.ukoff) .xp3 .xptabs.xptabs>.btn.btn.btn.btn:not(.zz){font:600 16px/1.1 var(--f-body);letter-spacing:0;border:1px solid #54402a66;background:#0e0b09c8;box-shadow:none;color:#c9b896}
+body:not(.ukoff) .xp3 .xptabs.xptabs>.btn.btn.btn.btn.gold:not(.zz),body:not(.ukoff) .xp3 .xptabs.xptabs>.btn.btn.btn.btn.on:not(.zz){background:linear-gradient(#2c1e11,#41290f);border-color:#8a6a3c;box-shadow:inset 0 -2px 0 #e8b45c;color:#ffedc4}
+@media (min-width:1100px) and (min-height:640px){
+ .heroeslist .grid{--min:340px!important;gap:12px}.heroeslist .card canvas.port{width:116px!important;height:116px!important}.heroeslist .card h3{font-size:20px}.heroeslist .card{padding:14px!important}}
+@media (min-width:1100px) and (min-height:640px){.statgrid{font-size:16px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.bft small{font-size:14.5px!important}.bft b{font-size:18px}}
+/* v0.289 : Archives — table des matières, une page, un seul rang d'onglets */
+.cxtoc{display:grid;gap:14px 22px}.cxtoc h3{margin:0 0 6px;font-size:18px;color:#e2b765;border-bottom:1px solid #54402a88;padding-bottom:4px}
+.cxl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cxc{display:flex;align-items:center;gap:9px;min-height:50px;padding:6px 10px;border:1px solid #54402a77;border-radius:5px;background:#0e0b09cc;color:#eadfc9;font:600 16px/1.15 var(--f-body);text-align:left;cursor:pointer}
+.cxc b{flex:1;min-width:0;font-weight:600}.cxc span{font:600 13px/1 var(--f-body);color:#b9a585;white-space:nowrap}.cxc:hover,.cxc:focus-visible{border-color:#c8964a;background:#1c140ccc}.cxc:active{transform:translateY(1px)}
+.cxhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}.cxhead h1{flex:1;min-width:0;margin:0;font-size:24px;text-align:center}
+.cxh{cursor:pointer;display:flex;align-items:center;gap:8px;margin:6px 0!important;padding:11px 12px;border:1px solid #54402a88;border-radius:5px;background:#0e0b09cc}.wrap>.cxh.cxh::after{content:"›";flex:none;width:auto;height:auto;background:none;margin-left:auto;color:#c8964a;font:700 22px/1 var(--f-body);transition:transform .15s}.cxh.on{border-color:#a07038;background:#1c140ccc}.wrap>.cxh.cxh.on::after{transform:rotate(90deg)}.wrap>.cxh.cxh{font-size:18px}
+@media (min-width:900px){.cxtoc{grid-template-columns:repeat(3,1fr)}.cxhead h1{text-align:left}}
+@media (min-width:1100px){.cxtoc{gap:22px 30px}.cxc{font-size:17px;min-height:54px}.cxc span{font-size:14px}}
+@media (min-width:700px) and (min-height:560px){body:not(.ukoff) .hot .lbl{font:600 16px/1.1 var(--f-body);letter-spacing:0;padding:0 4px}body:not(.ukoff) .hot .lbl .ic,body:not(.ukoff) .hot .lbl img{max-height:24px}}
+/* v0.289 : combat — noms des compétences en écriture de lecture, boutons plus grands sur PC, défi hors des ennemis en paysage */
+#cbar .sk{font-family:var(--f-body);font-weight:600;letter-spacing:0;font-variant:normal}
+@media (orientation:portrait) and (max-width:700px){#cbar #cb-skills .sk:not(.skq):not(.skx):not(.skmore),#cbar.more #cb-skills .sk.skx.ult{font-size:13px}#cbar #cb-skills.hasult .sk:not(.skq):not(.skx):not(.skmore){font-size:12px}#cbar #cb-skills .sk.skq,#cbar #cb-skills .sk.skmore,#cbar.more #cb-skills .sk.skx:not(.ult){font-size:14px}}
+@media (orientation:landscape) and (max-height:560px){#cbar .sk{font-size:10.5px;line-height:1}.cbchal{left:calc(env(safe-area-inset-left) + 206px);right:auto;top:calc(env(safe-area-inset-top) + 6px);max-width:min(330px,calc(100vw - 510px))}#cbar .skdesc.skdesc{max-height:72px}#cbar .skdesc .sdt{font-size:12.5px;line-height:1.2}}
+@media (min-width:1000px) and (min-height:640px){#cbar .sk:not(.sec){width:92px;min-height:86px;font-size:14px;line-height:1.05;padding:5px 4px}#cbar .sk:not(.sec) .ic.skic{width:42px;height:42px}#cbar .sk.sec.sec{width:74px;min-width:74px;min-height:64px;font-size:12.5px;line-height:1.05}#cbar .sk.sec .ic,#cbar .sk.sec img{width:26px;height:26px}#cbar .skills{gap:7px}#cbar .skdesc{max-width:760px;font-size:16px}
+ .cbchal{font-size:14px;max-width:380px}}
+/* v0.289 : plus petits textes relevés */
+.nextgoal i,.nextgoal small,#nextgoal small{font-size:12.5px!important}.nextgoal .ngr{font-size:11px!important}
+.slot .up,.slot .tier{font-size:11.5px}.wmgo{font-size:12.5px}.petbox .grid>.card .btn.sm{font-size:13px!important}
+.immlamp.immlamp small,.hrail small{font-size:12.5px!important}
+@media (min-width:1100px) and (min-height:640px){.nextgoal i,.nextgoal small,#nextgoal small{font-size:14px!important}.immlamp.immlamp small{font-size:14px!important}}
 </style>
 </head><body>
 <canvas id="scene"></canvas>
@@ -5836,7 +5890,7 @@ const COLL_ACH = [
   { id: "coll_mythes5", n: "Récits d'avant", d: "Recruter cinq Mythes.", gold: 2500, shards: 5, ok: () => typeof MYTHS !== "undefined" && MYTHS.filter(m => (S.legends || {})[m.id]).length >= 5 },
   { id: "coll_variantes", n: "Quatre visages", d: "Vaincre les quatre variantes d'un même gardien.", gold: 2000, shards: 5, ok: () => Object.values(bossVariantGroups()).some(L => L.every(k => (S.beaten || {})[k])) },
   { id: "coll_variantes34", n: "Chasseur de variantes", d: "Vaincre 34 variantes de gardiens.", gold: 5000, shards: 8, ok: () => variantsBeaten() >= 34 },
-  { id: "coll_uniques", n: "Reliquaire", d: "Obtenir dix objets uniques de gardiens différents.", gold: 3000, shards: 6, ok: () => Object.keys(S.uniqs || {}).length >= 10 },
+  { id: "coll_uniques", n: "Reliquaire", d: "Obtenir dix objets uniques de gardiens différents.", gold: 3000, shards: 6, ok: () => Object.keys(uniqTally()).length >= 10 },
   { id: "coll_absolus", n: "Au-delà de l'absolu", d: "Vaincre dix gardiens Absolus.", gold: 5000, shards: 8, ok: () => (S.absolu || 0) >= 10 },
   { id: "coll_compagnons", n: "Arche", d: "Posséder 30 compagnons.", gold: 2500, shards: 5, ok: () => ((S.pets && S.pets.owned) || []).length >= 30 },
 ];
@@ -5857,6 +5911,9 @@ function collAchCheck() { const got = []; for (const A of COLL_ACH) { try { if (
     if (it && it.kind === "tr" && TRINKETS[key]) { it.key = key; it.rar = Math.max(4, it.rar); it.rarT = it.rar; } return it; }; }
 // les variantes de gardien laissent l'objet unique de leur gardien d'origine
 if (typeof UNIQ !== "undefined") for (const k of Object.keys(MONSTERS)) { const b = MONSTERS[k].variantOf; if (b && UNIQ[b] && !UNIQ[k]) UNIQ[k] = UNIQ[b]; }
+// un objet unique par gardien d'origine : une variante laisse le même, elle ne compte pas à part
+const uniqKeys = () => Object.keys(UNIQ).filter(k => MONSTERS[k] && !MONSTERS[k].variantOf);
+function uniqTally() { const T = {}, U = S.uniqs || {}; for (const k in U) { const b = (MONSTERS[k] && MONSTERS[k].variantOf) || k; T[b] = (T[b] || 0) + U[k]; } return T; }
 
 // ── Gravure de panoplie (Forge) : comme l'enchantement, on choisit la panoplie gravée sur un objet Légendaire ou mieux ──
 function engraveCost(it) { return { gold: 400 * (it.tier || 1) + 250 * Math.max(0, it.rar - 3), shards: Math.max(2, it.rar - 2) }; }
@@ -6446,8 +6503,8 @@ function bossRecordAfter(run, B) { if (!B || B.over !== "win") return null; cons
 function colCounts() {
   const allMon = Object.keys(MONSTERS).filter(k => !MONSTERS[k].variantOf), seen = Object.keys((S.seen || {}).monsters || {}).filter(k => MONSTERS[k] && !MONSTERS[k].variantOf).length;
   const pets = Object.keys(PETS).length, own = ((S.pets || {}).owned || []).length;
-  const uq = typeof UNIQ !== "undefined" ? Object.keys(UNIQ).length : 0, uqGot = Object.keys(S.uniqs || {}).length;
-  return { bestiaire: [seen, allMon.length], compagnons: [own, pets], uniques: [uqGot, uq || 1], gardiens: [Object.keys(S.trophies || {}).length, ALL_BOSSES.filter(k => !MONSTERS[k].variantOf).length] };
+  const uq = uniqKeys().length, T = uniqTally(), uqGot = uniqKeys().filter(k => T[k]).length, base = k => (MONSTERS[k] && MONSTERS[k].variantOf) || k;
+  return { bestiaire: [seen, allMon.length], compagnons: [own, pets], uniques: [uqGot, uq || 1], gardiens: [new Set(Object.keys(S.trophies || {}).map(base)).size, ALL_BOSSES.filter(k => !MONSTERS[k].variantOf).length] };
 }
 const COL_N = { bestiaire: "Bestiaire", compagnons: "Ménagerie", uniques: "Objets uniques", gardiens: "Trophées de gardiens" };
 const COL_STEPS = [25, 50, 75, 100];
@@ -7997,7 +8054,7 @@ function renderHud() {
   const RES_TIP = { coin: "or", shard: "eclat" }, r = (ic, v, c, t) => `<span class="res" data-tip="${RES_TIP[ic] || ""}">${ico(ic, c)}${fmt(v)}</span>`;
   hd.innerHTML = `<span class="title">${Sx.title ? (typeof Sx.title === "function" ? Sx.title() : Sx.title) : "Cinderealm"}</span>` +
     r("coin", S.gold, "#e8c060", "Or") + r("shard", S.shards, "#c090ff", "Éclats de couronne") +
-    `<span class="res"><span data-tip="ferraille">${ico("iron", "#a8a8a8")}${S.mats.fer}</span><span class="dim">·</span><span data-tip="essence">${ico("essence", "#7ad0ff")}${S.mats.essence}</span>${S.mats.cendre ? `<span class="dim">·</span><span data-tip="cendre">${ico("ember", "#ff8a3a")}${S.mats.cendre}</span>` : ""}</span>`;
+    `<span class="res"><span data-tip="ferraille">${ico("iron", "#a8a8a8")}${fmt(S.mats.fer)}</span><span class="dim">·</span><span data-tip="essence">${ico("essence", "#7ad0ff")}${fmt(S.mats.essence)}</span>${S.mats.cendre ? `<span class="dim">·</span><span data-tip="cendre">${ico("ember", "#ff8a3a")}${S.mats.cendre}</span>` : ""}</span>`;
 }
 const NAV = [["bastion", "castle", "Bastion"], ["heroes", "helm", "Héros"], ["expe", "map", "Expédition"], ["codex", "book", "Archives"], ["options", "gear", "Options"]];
 function renderNav() {
@@ -8315,7 +8372,7 @@ function hubLayout(w, h) {
   const port = w < h * .9, s = port ? Math.min(w / 4.2, h / 8) : Math.min(w / 8.5, h / 5.2);
   const P = (k, fx, fy, k2 = 1) => ({ k, x: fx * w, y: fy * h, s: s * k2 });
   // portrait : tout le monde au sol de la cour, en trois rangées (fond → devant)
-  return port ? [P("academie", .22, .47, .72), P("menagerie", .78, .47, .72), P("chapelle", .18, .64, .82), P("fonderie", .82, .64, .82), P("porte", .5, .7, .98), P("taverne", .25, .85, .9), P("forge", .75, .85, .9)]
+  return port ? [P("academie", .22, .425, .76), P("menagerie", .78, .425, .76), P("chapelle", .18, .6, .86), P("fonderie", .82, .6, .86), P("porte", .5, .685, 1), P("taverne", .25, .795, .94), P("forge", .75, .795, .94)]
     : [P("academie", .33, .6, .78), P("menagerie", .67, .6, .78), P("chapelle", .1, .8), P("taverne", .27, .82), P("porte", .5, .78, 1.15), P("forge", .73, .82), P("fonderie", .9, .8)];
 }
 // ménagerie : d'abord les compagnons possédés (l'actif en tête), puis ceux qu'on peut acheter, enfin ceux à débloquer plus tard
@@ -8330,7 +8387,7 @@ function bldName(k) { const B = BUILDINGS[k], l = (S.bld || {})[k] || 1; return 
 function bldTinted(im, lvl, k) { // niveau 1 : bâtiment délabré, assombri ; puis il s'éclaire à chaque amélioration
   const key = k + "|" + lvl + "|" + im.width; if (BLD_CACHE[key]) return BLD_CACHE[key];
   const c = mkCanvas(im.width, im.height), x = c.getContext("2d"); x.drawImage(im, 0, 0);
-  const dark = Math.max(0, .5 - (lvl - 1) * .12); if (dark > 0) { x.globalCompositeOperation = "source-atop"; x.fillStyle = `rgba(12,8,14,${dark})`; x.fillRect(0, 0, c.width, c.height); }
+  const dark = Math.max(0, .2 - (lvl - 1) * .06); if (dark > 0) { x.globalCompositeOperation = "source-atop"; x.fillStyle = `rgba(12,8,14,${dark})`; x.fillRect(0, 0, c.width, c.height); }
   if (lvl >= 4) { x.globalCompositeOperation = "source-atop"; const g = x.createLinearGradient(0, 0, 0, c.height * .5); g.addColorStop(0, `rgba(255,200,110,${Math.min(.06, .02 * (lvl - 3))})`); g.addColorStop(1, "rgba(255,140,60,0)"); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); } // lueur discrète en haut : ne recolore plus l'illustration
   return BLD_CACHE[key] = c;
 }
@@ -8348,7 +8405,7 @@ function bldDims(k, s, lvl) {
 }
 function drawBuilding(x, k, bx, by, s, lvl, t) { // bâtiment peint : grandit, s'éclaire et se pare de bannières et de braseros à chaque niveau
   const D = bldDims(k, s, lvl); if (!D) return; const { im, nm, w, h } = D;
-  if (lvl > 1) glow(x, bx, by - h * .35, w * (.45 + lvl * .06), "#ff9a4a", .05 + lvl * .03 + Math.sin(t * 2 + bx) * .015);
+  if (k !== "porte") { glow(x, bx, by - h * .4, w * (.8 + lvl * .04), "#ff9a4a", .16 + Math.min(lvl, 8) * .02 + Math.sin(t * 2 + bx) * .015); glow(x, bx, by, w * .75, "#ffb060", .1); } // halo derrière la silhouette : même une ruine se détache du décor
   x.drawImage(k === "porte" ? im : bldTinted(im, lvl, nm), bx - w / 2, by - h + s * .04, w, h);
   if (k === "porte") return;
 }
@@ -8358,7 +8415,7 @@ SCREENS.bastion = {
     const portBg = SC.w < SC.h * .9 && artHas("bg_bastion_port"); backdrop(artHas("bg_bastion2") ? "bastion2" : "bastion", { align: .9, img: portBg ? "bg_bastion_port" : null, portShift: SC.w < SC.h * .9 && !portBg ? .16 : 0 })(x, t, dt);
     const L = hubLayout(SC.w, SC.h);
     // sol de la cour
-    x.fillStyle = lgrad(x, 0, SC.h * .5, 0, SC.h, [[0, "rgba(10,8,10,0)"], [1, "rgba(10,8,10,.6)"]]); x.fillRect(0, SC.h * .5, SC.w, SC.h);
+    x.fillStyle = lgrad(x, 0, SC.h * .5, 0, SC.h, [[0, "rgba(10,8,10,0)"], [1, "rgba(10,8,10,.4)"]]); x.fillRect(0, SC.h * .5, SC.w, SC.h);
     for (const b of L) { x.fillStyle = "rgba(0,0,0,.45)"; x.beginPath(); x.ellipse(b.x, b.y, b.s * .75, b.s * .1, 0, 0, 7); x.fill(); drawBuilding(x, b.k, b.x, b.y, b.s, b.k === "porte" ? 1 : S.bld[b.k], t); }
     if (typeof bastionLife === "function") bastionLife(x, L, t, dt); // fumées, fenêtres, héros qui se promènent
     // feu de camp central
@@ -8412,7 +8469,7 @@ function openBuilding(k, tab) {
     if (tb === "leg") body = head + `<p class="lore">Au fond de la salle, les tables des héros dont on chante encore le nom.</p>${typeof legendsHTML === "function" ? legendsHTML() : ""}`;
     else if (tb === "quest") body = head + `<p class="lore">Le tableau des contrats, cloué près du comptoir. Chaque tâche remplie se paie comptant.</p>`;
     else body = head + `<p class="lore">Une odeur de bière tiède et de sang séché. Des âmes perdues attendent un capitaine.</p><p class="small">Caserne : <b>${S.heroes.length}/${capTxt(rosterMax())}</b> héros.</p>
-    <div class="grid" style="--min:170px">${S.recruits.map((h, i) => { const C = CLASSES[h.cls], c = recruitPrice(i); return `<div class="card reccard" data-a="recruitInfo" data-v="${i}" title="Voir la fiche" style="text-align:center">${canvasSlot("r:" + i, 150, 188)}<span class="cardi">${ico("info", "#c8a868", 15)}</span><h3 style="margin:2px 0">${esc(h.name)}</h3><div class="petl"><b style="color:${ROLES[C.role].c}">${ROLES[C.role].n}</b> · ${h.evo ? CLASSES[h.cls].evos[h.evo].n : C.n} · niv ${h.lvl}</div><p class="tiny" style="min-height:30px;margin-bottom:2px">${h.traits.map(t => `<span class="${TRAITS[t].good ? "good" : "bad"}" ${tipAttr(TRAITS[t].n, TRAITS[t].d)}>${TRAITS[t].n}</span>`).join(" · ")}</p><div class="tiny dim" style="margin-bottom:6px">${h.skills.map(k => skillDef(h, k).n).join(" · ")}</div><div class="row" style="justify-content:center;gap:4px"><button class="btn main sm" data-a="recruit" data-v="${i}">${c === 0 ? "Recruter · gratuit" : "Recruter · " + fmt(c) + " " + ico("coin", "#e8c060")}</button></div></div>`; }).join("") || '<div class="empty">Plus personne. Revenez après une expédition.</div>'}</div>
+    <div class="grid" style="--min:170px">${S.recruits.map((h, i) => { const C = CLASSES[h.cls], c = recruitPrice(i); return `<div class="card reccard" data-a="recruitInfo" data-v="${i}" title="Voir la fiche" style="text-align:center">${canvasSlot("r:" + i, 150, 188)}<span class="cardi">${ico("info", "#c8a868", 15)}</span><h3 style="margin:2px 0">${esc(h.name)}</h3><div class="petl"><b style="color:${ROLES[C.role].c}">${ROLES[C.role].n}</b> · ${h.evo ? CLASSES[h.cls].evos[h.evo].n : C.n} · niv ${h.lvl}</div><p class="tiny" style="min-height:30px;margin-bottom:2px">${h.traits.map(t => `<span class="${TRAITS[t].good ? "good" : "bad"}" ${tipAttr(TRAITS[t].n, TRAITS[t].d)}>${TRAITS[t].n}</span>`).join(" · ")}</p><div class="tiny dim" style="margin-bottom:6px">${h.skills.map(k => skillDef(h, k).n).join(" · ")}</div><div class="row" style="justify-content:center;gap:4px"><button class="btn sm" data-a="recruit" data-v="${i}">${c === 0 ? "Recruter · gratuit" : "Recruter · " + fmt(c) + " " + ico("coin", "#e8c060")}</button></div></div>`; }).join("") || '<div class="empty">Plus personne. Revenez après une expédition.</div>'}</div>
     <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-a="reroll">${ico("dice")}Nouvelles recrues (${40 + S.bld.taverne * 20} or)</button><span class="small dim">Les recrues changent après chaque expédition. Classes débloquées : ${CLASS_IDS.filter(classUnlocked).length}/${CLASS_IDS.length}.</span></div>${tavernCalmHTML()}`;
   }
   if (k === "forge") {
@@ -8423,7 +8480,7 @@ function openBuilding(k, tab) {
       const owned = [...new Set(S.heroes.map(h => h.cls))];
       body = head + `<p class="lore">L'enclume chante. Plus la forge est grande, plus l'acier est noble, et plus vos héros sont redoutables.</p>
       <div class="row">${owned.map(c => `<button class="btn sm ${c === cls ? "on gold" : "ghost"}" data-a="forgeCls" data-v="${c}">${CLASSES[c].n}</button>`).join("")}</div>
-      <div class="grid" style="--min:250px;margin-top:10px">${Array.from({ length: TIER_MAX }, (_, i) => i + 1).filter(t => UI.forgeAll || t <= S.bld.forge + 1).map(t => { const c = craftCost(t), lock = t > S.bld.forge; return `<div class="card ${lock ? "lock" : ""}" style="cursor:default"><div class="row">${t >= 6 ? Object.keys(CLASSES[cls].evos).map(k => `<span data-a="tierZoom" data-v="${cls}:${t}:${k}" style="cursor:zoom-in">${canvasSlotHD("tier:" + cls + ":" + t + ":" + k, 60, 95)}</span>`).join("") : `<span data-a="tierZoom" data-v="${cls}:${t}" style="cursor:zoom-in">${canvasSlotHD("tier:" + cls + ":" + t, 76, 95)}</span>`}<div style="flex:1"><h3>${TIER_N[t]} ${lock ? ico("lock", "#9a8c7a", 14) : ""}</h3><div class="tiny gold">Héros niveau ${TIER_LVL[t]}+</div><div class="tiny dim">${t >= 6 ? TIER_PRE[t] + " : " + GEAR_NAMES[cls].wpn[4] + "<br>" + Object.values(CLASSES[cls].evos).map(E => (t > 6 ? "Armure " + TIER_PRE_F[t] + " : " : "Armure ascendante : ") + E.n).join("<br>")  : GEAR_NAMES[cls].wpn[t - 1] + "<br>" + GEAR_NAMES[cls].arm[t - 1]}</div><div class="tiny" style="margin-top:4px">${c.gold} or · ${c.fer} fer${c.essence ? ` · ${c.essence} ess.` : ""}${c.cendre ? ` · ${c.cendre} cendre` : ""}</div></div></div>${lock ? `<p class="tiny dim">Forge niveau ${t} requise</p>` : `<div class="row" style="margin-top:6px"><button class="btn sm ${canPay(c) ? "" : "off"}" data-a="craft" data-v="${cls}:wpn:${t}">${ico("weapon")}Arme</button>${t >= 6 ? Object.entries(CLASSES[cls].evos).map(([k, E]) => `<button class="btn sm ${canPay(c) && S.heroes.some(h => h.cls === cls && h.evo === k) ? "" : "off"}" data-a="craft" data-v="${cls}:arm:${t}:${k}" ${S.heroes.some(h => h.cls === cls && h.evo === k) ? "" : 'title="Faites d\'abord évoluer un héros dans cette voie"'}>${ico("armor")}${E.n}</button>`).join("") : `<button class="btn sm ${canPay(c) ? "" : "off"}" data-a="craft" data-v="${cls}:arm:${t}">${ico("armor")}Armure</button>`}</div>`}</div>`; }).join("")}</div>${TIER_MAX > S.bld.forge + 1 ? `<button class="btn ghost sm" style="margin-top:8px;width:100%" data-a="forgeAll">${UI.forgeAll ? "▾ Masquer les paliers à venir" : `▸ Paliers à venir (${TIER_MAX - S.bld.forge - 1})`}</button>` : ""}`;
+      <div class="grid" style="--min:330px;margin-top:10px">${Array.from({ length: TIER_MAX }, (_, i) => i + 1).filter(t => UI.forgeAll || t <= S.bld.forge + 1).map(t => { const c = craftCost(t), lock = t > S.bld.forge; return `<div class="card ${lock ? "lock" : ""}" style="cursor:default"><div class="row">${t >= 6 ? Object.keys(CLASSES[cls].evos).map(k => `<span data-a="tierZoom" data-v="${cls}:${t}:${k}" style="cursor:zoom-in">${canvasSlotHD("tier:" + cls + ":" + t + ":" + k, 60, 95)}</span>`).join("") : `<span data-a="tierZoom" data-v="${cls}:${t}" style="cursor:zoom-in">${canvasSlotHD("tier:" + cls + ":" + t, 76, 95)}</span>`}<div style="flex:1"><h3>${TIER_N[t]} ${lock ? ico("lock", "#9a8c7a", 14) : ""}</h3><div class="tiny gold">Héros niveau ${TIER_LVL[t]}+</div><div class="tiny dim">${t >= 6 ? TIER_PRE[t] + " : " + GEAR_NAMES[cls].wpn[4] + "<br>" + Object.values(CLASSES[cls].evos).map(E => (t > 6 ? "Armure " + TIER_PRE_F[t] + " : " : "Armure ascendante : ") + E.n).join("<br>")  : GEAR_NAMES[cls].wpn[t - 1] + "<br>" + GEAR_NAMES[cls].arm[t - 1]}</div><div class="tiny" style="margin-top:4px">${c.gold} or · ${c.fer} fer${c.essence ? ` · ${c.essence} ess.` : ""}${c.cendre ? ` · ${c.cendre} cendre` : ""}</div></div></div>${lock ? `<p class="tiny dim">Forge niveau ${t} requise</p>` : `<div class="row" style="margin-top:6px"><button class="btn sm ${canPay(c) ? "" : "off"}" data-a="craft" data-v="${cls}:wpn:${t}">${ico("weapon")}Arme</button>${t >= 6 ? Object.entries(CLASSES[cls].evos).map(([k, E]) => `<button class="btn sm ${canPay(c) && S.heroes.some(h => h.cls === cls && h.evo === k) ? "" : "off"}" data-a="craft" data-v="${cls}:arm:${t}:${k}" ${S.heroes.some(h => h.cls === cls && h.evo === k) ? "" : 'title="Faites d\'abord évoluer un héros dans cette voie"'}>${ico("armor")}${E.n}</button>`).join("") : `<button class="btn sm ${canPay(c) ? "" : "off"}" data-a="craft" data-v="${cls}:arm:${t}">${ico("armor")}Armure</button>`}</div>`}</div>`; }).join("")}</div>${TIER_MAX > S.bld.forge + 1 ? `<button class="btn ghost sm" style="margin-top:8px;width:100%" data-a="forgeAll">${UI.forgeAll ? "▾ Masquer les paliers à venir" : `▸ Paliers à venir (${TIER_MAX - S.bld.forge - 1})`}</button>` : ""}`;
     } else if (tb === "tr") { body = head + trTabHTML(); } else if (tb === "up") { body = head + `<p class="lore">Tout ce qui rend un objet plus fort : enchantement de l'effet unique, amélioration de l'équipement porté, transfert.</p>` + (typeof enchantBarHTML === "function" ? enchantBarHTML() : ""); } else if (tb === "gems") { body = head + gemsTabHTML(); } else if (tb === "sets") { body = head + setsTabHTML(); } else {
       const junk = S.inv.filter(it => !itemUseful(it) && !itemFuture(it));
       body = head + (S.inv.length ? `<div class="row sp" style="margin-bottom:8px"><span class="tiny dim">${junk.length ? `${junk.length} objet${junk.length > 1 ? "s" : ""} moins bon${junk.length > 1 ? "s" : ""} que ce que portent vos héros` : "Tout l'inventaire peut encore servir."}</span><button class="btn sm ${junk.length ? "gold" : "ghost"}" data-a="salvAll">${ico("iron")}Recyclage rapide</button><button class="btn sm" data-a="autoEquip">${ico("armor")}Optimiser l'équipement</button></div>` : "") + invList();
@@ -8441,7 +8498,7 @@ function openBuilding(k, tab) {
   }
   if (k === "menagerie") {
     { const tab = ["mine", "dps", "soutien", "tank", "soin", "all"].includes(UI.bldTab) ? UI.bldTab : "mine", card = id => { const P = PETS[id], own = S.pets.owned.includes(id), un = petUnlocked(id), ev = petEvolved(id), l = petLvl(id); const act = S.pet === id, evo = own && !ev && (typeof LEGEND_PET_DEF !== "undefined" && LEGEND_PET_DEF[id] ? lpDone(LEGEND_PET_DEF[id].ev()) : l >= PET_EVO_LVL);
-      return `<div class="card petc ${act ? "sel" : ""} ${!un ? "lock" : ""}" data-a="petInfo" data-v="${id}" title="Voir ses compétences">${canvasSlot("p:" + id + ":" + (ev ? 1 : 0), 170, 120)}<span class="cardi">${ico("info", "#c8a868", 15)}</span><h3>${petName(id)}</h3><div class="petl"><b style="color:${ROLES[P.role].c}">${ROLES[P.role].n}</b>${own ? ` · niv ${l}` : un ? ` · arrive niv ${Math.max(1, Math.round(petLvl(S.pet || id) * .6))}` : ""}</div><p class="tiny dim">${ev ? P.evo.d : P.d}</p>${own ? `<div class="bar xp"><i style="width:${100 * (S.pets.xp[id] || 0) / petXpNeed(l)}%"></i></div>` : ""}<div class="peta">${own ? (act ? '<span class="gold">Vous accompagne</span>' : `<button class="btn sm" data-a="setPet" data-v="${id}">Emmener</button>`) + (evo ? `<button class="btn gold sm" data-a="evoPet" data-v="${id}">Évoluer</button>` : "") : un ? `<button class="btn sm" data-a="adopt" data-v="${id}">Adopter · ${fmt(P.cost)} ${ico("coin", "#e8c060", 13)}</button>` : `<span class="tiny dim">${ico("lock", "#9a8c7a", 12)} ${typeof petUnlockText === "function" && P.unl ? petUnlockText(id) : "Chapitre " + P.unlock + " requis"}</span>`}</div></div>`; };
+      return `<div class="card petc ${act ? "sel" : ""} ${!un ? "lock" : ""}" data-a="petInfo" data-v="${id}" title="Voir ses compétences">${canvasSlot("p:" + id + ":" + (ev ? 1 : 0), 170, 120)}<span class="cardi">${ico("info", "#c8a868", 15)}</span><h3>${petName(id)}</h3><div class="petl"><b style="color:${ROLES[P.role].c}">${ROLES[P.role].n}</b>${own ? ` · niv ${l}` : un ? ` · arrive niv ${Math.max(1, Math.round(petLvl(S.pet || id) * .6))}` : ""}</div><p class="tiny dim">${ev ? P.evo.d : P.d}</p>${own ? `<div class="bar xp"><i style="width:${100 * (S.pets.xp[id] || 0) / petXpNeed(l)}%"></i></div>` : ""}<div class="peta">${own ? (act ? '<span class="gold">Vous accompagne</span>' : `<button class="btn sm" data-a="setPet" data-v="${id}">Emmener</button>`) + (evo ? `<button class="btn gold sm" data-a="evoPet" data-v="${id}">Évoluer</button>` : "") : un ? `<button class="btn sm" data-a="adopt" data-v="${id}">Adopter · ${fmt(P.cost)} ${ico("coin", "#e8c060", 13)}</button>` : `<span class="tiny dim">${ico("lock", "#9a8c7a", 12)} ${petUnlockText(id) || "À découvrir"}</span>`}</div></div>`; };
       const list = petOrder().filter(id => tab === "all" ? true : tab === "mine" ? S.pets.owned.includes(id) : PETS[id].role === tab);
       const tb = (k2, n) => `<button class="btn sm ${tab === k2 ? "gold" : "ghost"}" data-a="petTab" data-v="${k2}">${n}</button>`;
       body = `<p class="lore">Grognements, plumes et yeux luisants dans le noir. Un seul compagnon vous suit en expédition.</p><div class="row" style="gap:4px;flex-wrap:wrap;margin-bottom:8px">${tb("mine", "Les miens " + S.pets.owned.length + (petCap() > 900 ? "" : "/" + petCap()))}${["dps", "soutien", "tank", "soin"].map(r => tb(r, ROLES[r].n + " " + petOrder().filter(id => PETS[id].role === r && S.pets.owned.includes(id)).length + "/" + petOrder().filter(id => PETS[id].role === r).length)).join("")}${tb("all", "Tous")}</div><div class="grid" style="--min:200px">${list.map(card).join("") || `<div class="empty">Aucun compagnon ici.</div>`}</div><p class="small dim">Évolution au niveau ${PET_EVO_LVL} : 600 or, 4 essences, 1 éclat. Capacité : ${capTxt(petCap())} compagnons (illimitée au niveau maximal). Les compagnons montent de niveau sans limite : chaque niveau renforce dégâts, soins, boucliers et bonus.</p>`; }
@@ -8622,6 +8679,7 @@ function askTrSlot(h, it, cb) {
 }
 ACT.equipTo = v => { const [iid, hid, sl] = v.split(":"); const it = findItem(iid), h = heroById(hid); if (it && h && it.kind === "tr" && !sl && h.gear.tr1 && h.gear.tr2) return askTrSlot(h, it, s => ACT.equipTo(iid + ":" + hid + ":" + s)); if (!equip(h, it, sl || undefined)) return toast("Impossible (deux fois le même bibelot ?).", "bad"); sfx("forge"); toast(`${esc(h.name)} : ${gearName(it)}`, "good"); save(); closeModal(); if (UI.screen === "hero") refresh(); else openBuilding("forge", "inv"); };
 /* ═══════════════════════ Héros : caserne et fiche ═══════════════════════ */
+const ARMOR_N = { legere: "Armure légère", moyenne: "Armure moyenne", lourde: "Armure lourde", robe: "Robe" };
 SCREENS.heroes = {
   title: "Les Héros", tab: "heroes",
   scene: () => backdrop("bastion", { dark: .55 }),
@@ -8652,11 +8710,11 @@ SCREENS.hero = {
       <div style="flex:1;min-width:260px">
         <h1 style="margin-bottom:2px">${esc(h.name)} <button class="btn ghost sm" data-a="rename" data-v="${h.id}">✎</button></h1>
         <div class="row">${roleTag(C.role)}<span class="tag gold">${heroTitle(h)}</span><span class="tag">Niveau ${h.lvl}</span>${h.asc ? `<span class="tag" style="color:${ASC_COL[(h.asc - 1) % ASC_COL.length]}">${"✦".repeat(Math.min(5, h.asc))} Ascension ${roman(h.asc)}</span>` : ""}${isInjured(h) ? '<span class="tag bad">Blessé</span>' : ""}</div>
-        <div class="bar xp" style="margin:8px 0 2px"><i style="width:${h.lvl >= MAX_LVL ? 100 : 100 * h.xp / xpNeed(h.lvl)}%"></i></div><div class="tiny dim">${h.lvl >= MAX_LVL ? "Niveau maximal" : `${h.xp} / ${xpNeed(h.lvl)} XP`}</div>
+        <div class="bar xp" style="margin:8px 0 2px"><i style="width:${h.lvl >= MAX_LVL ? 100 : 100 * h.xp / xpNeed(h.lvl)}%"></i></div><div class="tiny dim">${h.lvl >= MAX_LVL ? "Niveau maximal" : `${fmt(h.xp)} / ${fmt(xpNeed(h.lvl))} XP`}</div>
         <p class="lore small">${C.lore}</p>${typeof classMech === "function" && classMech(h.cls) ? `<div class="cmech small"><b>${ico("star", "#ffd27a", 14)} ${classMech(h.cls).n}</b> — ${classMech(h.cls).d}</div>` : ""}
         <div class="row small">${typeof scarsOf === "function" ? scarsOf(h).map(z => `<span class="tag scar" ${tipAttr(z.n, "Cicatrice : " + z.d)}>✠ ${z.n}</span>`).join("") : ""}${h.traits.map(t => `<span class="tag ${TRAITS[t].good ? "good" : "bad"}" ${tipAttr(TRAITS[t].n, TRAITS[t].d)}>${TRAITS[t].n}</span>`).join("")}</div>
         ${heroStatsBlockHTML(h, st)}
-        <p class="tiny dim" style="margin-top:6px">Rangs préférés : ${C.rk.join(", ")} · Armure ${C.armor} · Puissance ${heroPower(h)}</p>
+        <p class="tiny dim" style="margin-top:6px">Rangs préférés : ${C.rk.join(", ")} · ${ARMOR_N[C.armor] || "Armure"} · Puissance ${heroPower(h)}</p>
       </div>
     </div>
     <h2 style="margin-top:14px">Compétences <span class="small dim" style="font-family:var(--f-body)">(${h.skills.length}/4 équipées — touchez pour équiper)</span></h2>
@@ -8700,7 +8758,7 @@ function heroSheetHTML(h, foot = "") {
       ${typeof heroProgressHTML === "function" ? heroProgressHTML(h) : ""}
       <div class="col" style="gap:2px">${h.traits.map(t => `<div class="tiny"><b class="${TRAITS[t].good ? "good" : "bad"}">${TRAITS[t].n}</b> — ${gl(TRAITS[t].d)}</div>`).join("")}</div>
       ${heroStatsBlockHTML(h, st)}
-      <p class="tiny dim" style="margin:6px 0 0">Rangs préférés : ${C.rk.join(", ")} · Armure ${C.armor}</p>
+      <p class="tiny dim" style="margin:6px 0 0">Rangs préférés : ${C.rk.join(", ")} · ${ARMOR_N[C.armor] || "Armure"}</p>
     </div></div>
     ${questMarkHTML(h)}
     <h3 style="margin-top:12px">Compétences <span class="tiny dim" style="font-family:var(--f-body)">— en doré, les 4 équipées au départ</span></h3>
@@ -9540,8 +9598,9 @@ function drawCombat(x, t, dt) {
   // textes flottants : ils montent, et un nouveau venu se range sous ceux qui occupent déjà la place (rien ne se chevauche)
   { const P = []; x.save(); x.textAlign = "center"; x.lineJoin = "round"; for (const q of CB.txt) {
     q.t += dt * (1 + ((CB.speed || 1) - 1) * .5); const k = q.t / q.life; if (k >= 1) { q.done = 1; continue; } // en accéléré, les textes passent plus vite aussi
-    const sz = q.bark ? Math.round(15 * Math.max(.85, Math.min(1.2, CB.scale * 1.5))) : Math.round((16 + (/^\d+$/.test(q.text) ? 6 : 0)) * (q.big ? 1.4 : 1) * Math.max(.8, Math.min(1.3, CB.scale * 1.5)));
-    x.font = q.bark ? `italic 600 ${sz}px 'Crimson Pro', Georgia, serif` : `${q.big ? 900 : 700} ${sz}px 'Grenze Gotisch', Cinzel, serif`;
+    const grand = q.big && q.text.length <= 18; // une phrase entière reste en écriture de lecture
+    const sz = q.bark ? Math.round(15 * Math.max(.85, Math.min(1.2, CB.scale * 1.5))) : Math.round((16 + (/^\d+$/.test(q.text) ? 6 : 0)) * (grand ? 1.4 : q.big ? 1.1 : 1) * Math.max(.8, Math.min(1.3, CB.scale * 1.5)));
+    x.font = q.bark ? `italic 600 ${sz}px 'Crimson Pro', Georgia, serif` : /\d/.test(q.text) && !/[a-zà-ÿ]{3}/i.test(q.text) ? `700 ${sz}px Cinzel, Georgia, serif` : grand ? `900 ${sz}px 'Grenze Gotisch', Cinzel, serif` : `700 ${sz}px 'Crimson Pro', Georgia, serif`; // chiffres et mots courants : écriture nette ; le gothique reste aux grands moments
     if (q.fs !== sz) { q.fs = sz; q.w = x.measureText(q.text).width; }
     const hw = q.w / 2 + 6, tx = clamp(q.x, hw, SC.w - hw), y0 = Math.max(CB.port ? 96 : 70, hudFloor(tx, hw) + 22, q.y - easeOut(k) * (q.bark ? 18 : 50)); // jamais hors de l'écran ni sous les panneaux du haut
     let y = y0; for (let n = 0; n < 12; n++) { const c = P.find(r => Math.abs(r.x - tx) < r.hw + hw - 8 && y - sz * .78 < r.b && y + sz * .24 > r.a); if (!c) break; y = c.b + sz * .78 + 2; }
@@ -9560,7 +9619,7 @@ function drawCombat(x, t, dt) {
     x.save(); x.globalAlpha = a; x.fillStyle = lgrad(x, 0, cy - 50, 0, cy + 50, [[0, "rgba(0,0,0,0)"], [.3, "rgba(0,0,0,.82)"], [.7, "rgba(0,0,0,.82)"], [1, "rgba(0,0,0,0)"]]); x.fillRect(0, cy - 50, W, 100);
     x.fillStyle = lgrad(x, 0, 0, W, 0, [[0, rgba(b.col, 0)], [.5, rgba(b.col, .9)], [1, rgba(b.col, 0)]]); x.fillRect(0, cy - 34, W, 1.5); x.fillRect(0, cy + 32, W, 1.5);
     x.textAlign = "center"; x.font = `900 ${Math.min(42, W / 14)}px "Grenze Gotisch", "Cinzel Decorative", serif`; x.shadowColor = b.col; x.shadowBlur = 20; x.fillStyle = "#f8ecd0"; x.fillText(b.title, W / 2 + (1 - easeOut(Math.min(1, k * 4))) * 60, cy + 10);
-    if (b.sub) { x.shadowBlur = 0; x.font = `600 14px 'Grenze Gotisch', Cinzel, serif`; x.fillStyle = b.col; x.fillText(b.sub.toUpperCase(), W / 2, cy + 28); }
+    if (b.sub) { x.shadowBlur = 0; x.font = `600 15px 'Crimson Pro', Georgia, serif`; x.fillStyle = b.col; x.fillText(b.sub, W / 2, cy + 27); }
     x.restore(); } }
   // vignette
   const vg = x.createRadialGradient(W / 2, stH * .6, stH * .3, W / 2, stH * .6, Math.max(W, stH)); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, `rgba(0,0,0,${S.opts && S.opts.darkOld ? .55 : .3})`); x.fillStyle = vg; x.fillRect(0, 0, W, stH);
@@ -10656,8 +10715,8 @@ function bestiaryGroups() {
   return G;
 }
 function bestiaryHTML() {
-  const ks = Object.keys(MONSTERS), seenN = ks.filter(k => S.seen.monsters[k] != null).length;
-  return `<p class="small dim">${seenN}/${ks.length} créatures rencontrées. Touchez une créature connue pour lire son histoire.</p>` + bestiaryGroups().map(g => { const n = g.ks.filter(k => S.seen.monsters[k] != null).length;
+  const [seenN, allN] = colCounts().bestiaire;
+  return `<p class="small dim">${seenN} créatures rencontrées sur ${allN}, variantes à part. Touchez une créature connue pour lire son histoire.</p>` + bestiaryGroups().map(g => { const n = g.ks.filter(k => S.seen.monsters[k] != null).length;
     return `<h3 style="margin-top:14px">${esc(g.n)} <span class="tiny dim">${n}/${g.ks.length}</span></h3><div class="grid" style="--min:130px">${g.ks.map(k => { const M = MONSTERS[k], seen = S.seen.monsters[k] != null;
       return `<div class="card ${seen ? "" : "lock"}" style="text-align:center;padding:6px;cursor:${seen ? "pointer" : "default"}" ${seen ? `data-a="monSheet" data-v="${k}"` : ""}>${seen ? canvasSlot("mo:" + k, 116, 116) : `<div style="height:116px;display:flex;align-items:center;justify-content:center">${ico("quest", "#5a4a3a", 40)}</div>`}<div class="small" style="margin-top:2px"><b>${seen ? M.n : "???"}</b></div><div class="tiny dim">${seen ? (M.boss ? "Gardien" : M.elite ? "Élite" : "Créature") + " · " + (S.seen.monsters[k] || 0) + " vaincus" : ""}</div></div>`; }).join("")}</div>`; }).join("");
 }
@@ -11676,7 +11735,7 @@ ACT.cwClaim = i => { const r = classWeekClaim(+i); if (!r) return toast("Quête 
 { const ob2 = openBuilding; openBuilding = (k, tab) => { ob2(k, tab); if (k === "taverne" && UI.tavTab === "quest") insertAfterLore(classWeekHTML()); }; }
 
 // 7 · Archives › Uniques
-function uniqCodexHTML() { const U = S.uniqs || {}, keys = Object.keys(UNIQ).filter(k => MONSTERS[k] && !MONSTERS[k].variantOf), own = keys.filter(k => U[k]).length, kn = { wpn: "Arme", arm: "Armure", tr: "Bibelot" };
+function uniqCodexHTML() { const U = uniqTally(), keys = uniqKeys(), own = keys.filter(k => U[k]).length, kn = { wpn: "Arme", arm: "Armure", tr: "Bibelot" };
   return `<p class="small dim">Chaque gardien garde un objet unique (30 % la première victoire, puis 12 %). Ses variantes laissent le même. ${own}/${keys.length} obtenus.</p><div class="grid" style="--min:240px">${keys.map(k => { const u = UNIQ[k], got = U[k], met = (S.beaten || {})[k], T = TRINKETS["u_" + k];
     return `<div class="card ${got ? "sel" : met ? "" : "lock"}" style="cursor:default"><div class="row sp"><b class="${got ? "gold" : ""}">${got || met ? esc(u.n) : "???"}</b><span class="tag ${got ? "good" : "dim"}">${kn[u.kind] || ""}${got ? " ×" + got : ""}</span></div><div class="tiny dim">${met ? "Gardien : " + esc(MONSTERS[k].n) : "Gardien inconnu"}</div>${u.kind === "tr" && T && (got || met) ? `<div class="tiny" style="margin-top:2px">${esc(T.d)}</div>` : ""}</div>`; }).join("")}</div>`; }
 { const ch1 = SCREENS.codex.html; SCREENS.codex.html = () => { let h = ch1(); const on = UI.codexTab === "uniques";
@@ -12259,8 +12318,9 @@ ACT.closeModal = () => navClose();
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
 { const g0 = go; go = function () { MNAV.stack = []; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.288";
+const GAME_VERSION = "0.289";
 const CHANGELOG = [
+  { v: "0.289", d: "25 déc. 2026", add: ["Un seul écran « Butin » : récompenses prêtes, objectifs, défis, contrats, saison et collections y sont réunis. Objectifs et Carnet n'ont plus d'écran à part.", "Archives : une table des matières avec votre progression, puis une page à la fois. Trois rangs d'onglets deviennent un seul, et les chapitres se déplient.", "Interface allégée : filets fins au lieu des cadres ornés, et un seul bouton rouge par écran, celui qui compte.", "Textes agrandis partout, y compris les noms des compétences en combat.", "Ordinateur : fenêtres plus larges, cartes et boutons de combat plus grands, listes en colonnes.", "Premier Bastion éclairé : les ruines se voient enfin, et aucun bâtiment n'est caché par le bandeau d'objectif.", "Fenêtre ouverte depuis une autre : une flèche ramène à la précédente."], fix: ["Collection des objets uniques : les variantes d'un gardien comptaient à part, et les derniers paliers étaient impossibles à atteindre.", "Saison : l'écran des objectifs affichait encore les paliers de la saison passée.", "Ménagerie : « Chapitre undefined requis » sur les familiers légendaires.", "Téléphone à l'horizontale : le défi du combat ne cache plus les ennemis.", "Nombres écrits partout de la même façon (1 164 or)."] },
   { v: "0.288", d: "24 déc. 2026", add: ["Combat stable : le décor ne monte et ne descend plus à chaque tour. Pendant que les autres jouent, vos compétences restent en place, en veilleuse, et le panneau raconte ce qui se passe.", "Textes de combat lisibles : dégâts, noms de coups et altérations se rangent les uns sous les autres au lieu de se superposer.", "Défi du combat : son avancement est affiché en direct (« tour 2 / 6 », « 3 / 8 critiques »), sans cacher les ennemis.", "Ménagerie et Taverne allégées : une carte, un bouton. Touchez la carte pour ouvrir la fiche.", "Longues listes : le début s'affiche, puis « Voir la suite ».", "Le combat démarre sans à-coup : les poses des héros se préparent sur la carte.", "Fin de combat : les héros restent en scène derrière la récompense au lieu de disparaître."], fix: ["Éclair blanc plus bref et moins vif quand un combattant est touché.", "Leçon du premier combat : le cadre doré ne reste plus affiché après « Passer ».", "Toute première expédition : on pouvait tomber sur une élite venue du chapitre XVII. C'est maintenant toujours celle du chapitre.", "Liche et Maître des tombes : trop petits en combat aux derniers paliers, à cause de leur faux. Templier : trop grand aux paliers II à IV.", "Nécromancien, Revenant, Berserker, Hallebardier, Garde du roi, Ménestrel, Gardien des runes, Inquisiteur : morceaux de manche, de cape ou de lame qui se détachaient pendant le coup.", "Objectifs, Archives et Forge sur téléphone : onglets et textes qui se chevauchaient ou se lisaient mal."] },
   { v: "0.287", d: "24 déc. 2026", add: ["Des bras qui bougent vraiment : l'épaule lève le bras, le coude plie et la main suit l'arme. Cela concerne la Lame d'ombre et ses deux voies, l'Écorcheur, le Templier et le Bastion, le Gardien des runes et le Thane, le Chasseur de sorcières, le Chirurgien, le Spectre et la Sorcière des haies."], fix: ["Lame d'ombre : elle frappait les mains collées à la hanche et son buste s'écrasait. Elle arme maintenant ses deux lames, puis les croise devant elle.", "Prêtresse et Exorciste : la cape ne suit plus le bâton quand il s'abaisse.", "Écorcheur, Sorcière des haies, Chirurgien et Nécromancien : morceaux de bras, de botte ou de tissu qui restaient en l'air pendant le coup.", "Archimage : son bras ne s'étire plus quand il abat sa torche."] },
   { v: "0.286", d: "24 déc. 2026", add: ["Poses de combat : les héros arment leur coup, frappent en avançant, parent avec leur arme ou leur bouclier, esquivent et encaissent. Cela vaut pour les 15 classes, tous les paliers, toutes les voies et toutes les tenues.", "Chaque arme a son geste : la hache s'abat, la rapière pique, l'encensoir se balance au bout de sa chaîne, la Lame d'ombre frappe des deux mains.", "Monstres, gardiens et compagnons bougent aussi : ils se ramassent, bondissent et reculent. Les ailes battent.", "On sent les coups : une traînée de lumière suit l'arme, le temps se suspend un instant à l'impact, et la cible se met en garde avant de recevoir le coup.", "Le héros dont c'est le tour se met en position de combat.", "Sept monstres repeints : Bourreau de Morvaine, Cerf pendu, Contremaître, Chevalier de la Couronne, Chauve-souris, Fondeur maudit et Prêtre des profondeurs."], fix: ["Le premier rang passe devant les autres (avant, le quatrième le recouvrait), et celui qui attaque passe devant tout le monde.", "Sur téléphone, le bouclier du premier rang était coupé au bord de l'écran."] },
@@ -12903,11 +12963,9 @@ ACT.invUlt = () => { UI.invF = UI.invF || {}; UI.invF.ult = !UI.invF.ult; openBu
     return r; }; }
 /* Carnet du Bastion : connexion, passe de saison, commandes, chasse, constellations, collections, records.
    Salles secrètes, roue du butin (jackpot), records battus au bilan, critiques et fins de gardien spectaculaires. */
-const CARNET_TABS = [["login", "coin", "Connexion"], ["pass", "star", "Saison"], ["orders", "anvil", "Commandes"], ["hunt", "skull", "Chasse"], ["stars", "star", "Constellations"], ["coll", "book", "Collections"], ["rec", "trophy", "Records"]];
 function carnetBadge() { try { const A = AD(); loginTick(); ordersTick(); huntTick(); let n = 0; if (A.login.claimed !== A.login.last) n++; const P = A.pass; for (let l = 1; l <= passLvl(); l++) if (!P.got.includes(l)) { n++; break; } if (huntDone() && !A.hunt.chest) n++; if (starSpent() < starPoints()) n++; return n; } catch (e) { return 0; } }
 { const hr = hubRailHTML; hubRailHTML = function () { const b = carnetBadge(); return hr.apply(this, arguments).replace(/<\/div>\s*$/, `<button class="hrail" data-a="carnet" title="Carnet">${ico("book", "#e8c878", 22)}<span>Carnet</span>${b ? `<i>${b}</i>` : ""}</button></div>`); }; }
 ACT.carnet = tab => { UI.carnetTab = tab || UI.carnetTab || "login"; const t = UI.carnetTab, A = AD(); loginTick(); ordersTick(); huntTick();
-  const tabs = `<div class="tabs" style="flex-wrap:wrap">${CARNET_TABS.map(([k, ic, n]) => `<button class="btn sm ${t === k ? "on" : ""}" data-a="carnet" data-v="${k}">${ico(ic)}${n}</button>`).join("")}</div>`;
   let b = "";
   if (t === "login") { const L = A.login, ready = L.claimed !== L.last;
     b = `<p class="lore">Chaque jour de jeu avance d'une case : la récompense grandit jusqu'au septième jour, qui offre une pièce de panoplie Légendaire. Un jour d'absence ne fait rien perdre : vous reprenez où vous en étiez.</p><div class="grid" style="--min:96px">${[1, 2, 3, 4, 5, 6, 7].map(d => { const R = loginReward(d), cur = d === L.streak, past = d < L.streak || (cur && !ready);
@@ -12930,7 +12988,7 @@ ACT.carnet = tab => { UI.carnetTab = tab || UI.carnetTab || "login"; const t = U
   if (t === "rec") { const R = A.rec, w = adWeek();
     const row = (n, v) => `<div>${n} <b>${v == null ? "—" : v}</b></div>`;
     b = `<p class="lore">Vos plus hauts faits. Chaque record battu s'annonce au bilan d'expédition.</p><div class="statgrid">${row("Plus gros coup", R.hit ? fmt(R.hit) : null)}${row("Gardien le plus rapide", R.fast ? R.fast + " tours" : null)}${row("Plus longue série", R.streak)}${row("Profondeur de l'Abîme", R.abyss)}${row("Série actuelle", A.streak)}${row("Défi de la semaine", A.weekBest[w] ? fmt(A.weekBest[w]) + " pts" : null)}</div><p class="tiny dim" style="margin-top:8px">Le défi de la semaine est noté : ennemis abattus, or, combats, victoire, moins les héros tombés. Battez votre meilleur score avant lundi.</p>`; }
-  modal(`<h2>${ico("book", "#e8c878")} Carnet du Bastion</h2>${tabs}${b}`, { wide: 1 }); };
+  const T = CARNET_TITLE[t] || CARNET_TITLE.login; modal(`<h2>${ico(T[0], "#e8c878")} ${T[1]}</h2>${b}`, { wide: 1 }); }; // titres : 37_710
 ACT.loginClaim = () => { const R = loginClaim(); if (!R) return; sfx("coin"); toast(`Jour ${AD().login.streak} : +${fmt(R.gold)} or${R.shards ? ` · +${R.shards} éclats` : ""}${R.item ? ` · <b class="rar${R.item.rar}">${gearName(R.item)}</b>` : ""}`, "good"); save(); renderHud(); ACT.carnet("login"); };
 ACT.passClaim = l => { const R = passClaim(+l); if (!R) return; sfx("coin"); toast(`Palier ${l} : ${R.n}${R.gold ? ` +${fmt(R.gold)} or` : ""}${R.it ? ` · <b class="rar${R.it.rar}">${gearName(R.it)}</b>` : ""}`, "good"); save(); renderHud(); ACT.carnet("pass"); };
 ACT.orderGo = j => { if (!orderDeliver(+j)) return toast("Ressources insuffisantes.", "bad"); sfx("forge"); toast("Commande livrée : bonus actif pour vos prochaines expéditions.", "good"); save(); renderHud(); ACT.carnet("orders"); };
@@ -12938,7 +12996,7 @@ ACT.huntClaim = () => { const R = huntClaim(); if (!R) return; sfx("level"); toa
 ACT.starBuy = k => { if (!starBuy(k)) return; sfx("level"); save(); ACT.carnet("stars"); };
 ACT.albumClaim = r => { const R = albumClaim(r); if (!R) return; sfx("level"); toast(`Page complète : +${fmt(R.gold)} or · +${R.shards} éclats · +${R.ptome} tomes de compagnon`, "epic"); save(); renderHud(); ACT.carnet("coll"); };
 // le Carnet s'ouvre de lui-même à la première visite du jour si la récompense de connexion attend
-{ const bm = SCREENS.bastion.mount; SCREENS.bastion.mount = function () { const r = bm && bm.apply(this, arguments); try { const L = AD().login; loginTick(); if (L.claimed !== L.last && !UI._carnetAuto && !S.run) { UI._carnetAuto = 1; setTimeout(() => { if ($("#modal").hidden && UI.screen === "bastion") ACT.carnet("login"); }, 900); } } catch (e) { } return r; }; }
+{ const bm = SCREENS.bastion.mount; SCREENS.bastion.mount = function () { const r = bm && bm.apply(this, arguments); try { const L = AD().login; loginTick(); if (L.claimed !== L.last && !UI._carnetAuto && !S.run) { UI._carnetAuto = 1; setTimeout(() => { if ($("#modal").hidden && UI.screen === "bastion") ACT.butin(); }, 900); } } catch (e) { } return r; }; }
 
 // ── Salles secrètes : porte murée ──
 { const rn = resolveNode; resolveNode = function (n) { const run = S.run; if (!n || !n.secret || n.secretSeen || !run) return rn.apply(this, arguments); n.secretSeen = 1; const args = arguments, self = this, k = AD().keys;
@@ -13007,18 +13065,17 @@ function raidSeriesLaunch(R) { const E = UI.expe; go("expe"); Object.assign(E, {
     const stop = !R.left ? "Série de raids terminée." : !last || last.outcome === "wipe" ? "Série de raids arrêtée : la compagnie a été défaite." : hs.some(h => !h || isInjured(h)) ? "Série de raids arrêtée : un héros est blessé ou absent." : (last.fallen || []).length ? "Série de raids arrêtée : un héros est tombé." : null;
     if (stop) { const rep = R.rep; S.repeat = null; save(); seriesReport(rep, stop); return; }
     UI.seriesT = setTimeout(() => { UI.seriesT = null; if (!S.repeat || !S.repeat.raid || UI.screen !== "results") return; S.repeat.left--; raidSeriesLaunch(S.repeat); toast(S.repeat.left > 900 ? "Série de raids sans fin : assaut suivant." : `Série de raids : encore ${S.repeat.left} assaut(s) après celui-ci.`); }, 2500); }; }
-/* Salle des trophées en onglets : Résumé, Uniques, puis un onglet par chapitre (gardiens, variantes et cachés de ce chapitre). */
+/* Salle des trophées : la liste des chapitres, puis les gardiens d'un chapitre (variantes et cachés compris). */
 function trophyGroup(k) { const M = MONSTERS[k] || {}; const base = typeof bossBase === "function" ? bossBase(k) : k;
   const r = REGIONS.find(r => r.boss === base || r.boss2 === base || r.boss === k) || (M.chx && regionById(M.chx)) || (typeof THREAT_BOSS !== "undefined" && Object.keys(THREAT_BOSS).find(x => [].concat(THREAT_BOSS[x]).includes(base)) && regionById(Object.keys(THREAT_BOSS).find(x => [].concat(THREAT_BOSS[x]).includes(base))));
   return r ? r.id : M.secret ? "_secret" : "_autres"; }
 ACT.trophies = tab => { const T = S.trophies || {}, ks = Object.keys(T).filter(k => MONSTERS[k]), n = Math.min(15, ks.length);
   const G = {}; for (const k of ks) (G[trophyGroup(k)] = G[trophyGroup(k)] || []).push(k);
   const order = [...REGIONS.map(r => r.id).filter(id => G[id]), ...["_secret", "_autres"].filter(id => G[id])], name = id => id === "_secret" ? "Cachés" : id === "_autres" ? "Errants" : (regionById(id) || {}).sub || id;
-  const t = tab && (tab === "sum" || tab === "uniq" || G[tab]) ? tab : UI.trTab && (UI.trTab === "sum" || UI.trTab === "uniq" || G[UI.trTab]) ? UI.trTab : "sum"; UI.trTab = t;
-  const tabs = `<div class="tabs" style="flex-wrap:wrap">${[["sum", "Résumé"], ["uniq", `Uniques (${Object.keys(S.uniqs || {}).length})`], ...order.map(id => [id, `${name(id)} (${G[id].length})`])].map(([k, l]) => `<button class="btn sm ${t === k ? "on" : ""}" data-a="trophies" data-v="${k}">${esc(l)}</button>`).join("")}</div>`;
+  const t = tab && G[tab] ? tab : "sum";
+  const tabs = t === "sum" ? "" : `<button class="btn sm" data-a="trophies" data-v="sum" style="margin-bottom:8px">← Tous les trophées</button><h3>${esc(name(t))}</h3>`; // un seul niveau : la liste, puis un groupe
   let body = "";
-  if (t === "sum") body = `<p class="lore">« Chaque crâne accroché ici est une nuit de moins à craindre. »</p><p class="small">Bonus permanent : <b class="gold">+${n} % de dégâts</b> et <b class="gold">+${n * 2} % d'or</b> (1 % et 2 % par trophée, 15 au plus).</p><p class="small">${ks.length} trophée${ks.length > 1 ? "s" : ""} au total.</p>${Object.keys(S.goldTrophy || {}).length ? `<p class="small">${ico("trophy", "#ffd27a", 14)} <b class="gold">Trophées dorés (mode Hardi) :</b> ${Object.keys(S.goldTrophy).map(r => regionById(r) ? regionById(r).n : r).join(", ")}</p>` : ""}<div class="col">${order.map(id => `<div class="row sp card" style="cursor:pointer" data-a="trophies" data-v="${id}"><b>${esc(id[0] === "_" ? name(id) : (regionById(id).sub + " — " + regionById(id).n))}</b><span class="tiny">${G[id].length} trophée${G[id].length > 1 ? "s" : ""} ▸</span></div>`).join("") || '<p class="small dim">Aucun trophée pour l\'instant. Chaque gardien vaincu laisse le sien.</p>'}</div>`;
-  else if (t === "uniq") body = `<div class="row" style="flex-wrap:wrap;gap:4px">${Object.keys(UNIQ).map(k => (S.uniqs || {})[k] ? `<span class="tag rar4" title="${esc(MONSTERS[k] ? MONSTERS[k].n : k)}">${ico("crown", "#ffd27a", 11)}${esc(UNIQ[k].n)}</span>` : `<span class="tag" style="opacity:.45">???</span>`).join("")}</div>`;
+  if (t === "sum") body = `<p class="lore">« Chaque crâne accroché ici est une nuit de moins à craindre. »</p><p class="small">Bonus permanent : <b class="gold">+${n} % de dégâts</b> et <b class="gold">+${n * 2} % d'or</b> (1 % et 2 % par trophée, 15 au plus).</p><p class="small">${ks.length} trophée${ks.length > 1 ? "s" : ""} au total.</p>${Object.keys(S.goldTrophy || {}).length ? `<p class="small">${ico("trophy", "#ffd27a", 14)} <b class="gold">Trophées dorés (mode Hardi) :</b> ${Object.keys(S.goldTrophy).map(r => regionById(r) ? regionById(r).n : r).join(", ")}</p>` : ""}<div class="col">${order.map(id => `<div class="row sp card" style="cursor:pointer" data-a="trophies" data-v="${id}"><b>${esc(id[0] === "_" ? name(id) : (regionById(id).sub + " — " + regionById(id).n))}</b><span class="tiny">${G[id].length} trophée${G[id].length > 1 ? "s" : ""} ▸</span></div>`).join("") || '<p class="small dim">Aucun trophée pour l\'instant. Chaque gardien vaincu laisse le sien.</p>'}<div class="row sp card" style="cursor:pointer" data-a="codexOpen" data-v="uniques"><b>Objets uniques des gardiens</b><span class="tiny">${colCounts().uniques.join(" / ")} ▸</span></div></div>`;
   else body = `<div class="grid" style="--min:140px">${G[t].map(k => `<div class="card" style="cursor:pointer;text-align:center" data-a="monSheet" data-v="${k}">${canvasSlot(k, 120, 120)}<b class="small">${esc(MONSTERS[k].n || k)}</b></div>`).join("")}</div>`;
   modal(`<h2>${ico("trophy", "#e8c878")} Salle des trophées</h2>${tabs}${body}`, { wide: 1, mount: m => fillCanvases(m, (c, k) => paintMon(c, k)) }); };
 // bibelots Éternels : trait propre affiché ; onglet Bibelots de la Forge : détails Éternels visibles
@@ -13401,7 +13458,7 @@ setTimeout(() => { try { applyLookOpts(); } catch (e) { } }, 0);
 // ── Carnet : tout récupérer ──
 function carnetPending() { try { return carnetBadge() > 0; } catch (e) { return false; } }
 { const ca = ACT.carnet; ACT.carnet = function () { const r = ca.apply(this, arguments);
-    try { const h = $("#modal h2"); if (h && !$("#modal .cnall")) h.insertAdjacentHTML("afterend", `<div class="row" style="justify-content:flex-end;margin:-4px 0 6px"><button class="btn sm gold cnall" data-a="carnetAll">${ico("chest", "#e8c878", 14)} Tout récupérer</button></div>`); } catch (e) { }
+    try { const h = $("#modal h2"); if (h && UI.carnetTab === "pass" && document.querySelectorAll("#modal [data-a=passClaim]").length > 1) h.insertAdjacentHTML("afterend", `<div class="row" style="justify-content:center;margin:0 0 8px"><button class="btn main cnall" data-a="carnetAll">Tout prendre</button></div>`); } catch (e) { }
     return r; }; }
 ACT.carnetAll = () => { const R = carnetClaimAll(); if (!R.n) return toast("Rien à récupérer pour l'instant.");
   sfx("coin"); save(); renderHud(); toast(`${R.n} récompense${R.n > 1 ? "s" : ""} récupérée${R.n > 1 ? "s" : ""}${R.gold ? ` · +${fmt(R.gold)} or` : ""}${R.shards ? ` · +${R.shards} éclats` : ""}`, "good"); ACT.carnet(); };
@@ -13722,7 +13779,7 @@ function ulAdv() { try { return advLevel(); } catch (e) { return 1; } }
 const GATES = [
   { k: "panel", n: "Tableau du Bastion", d: "Défis du jour, expédition du jour et défi de la semaine.", ok: () => ulRuns() >= 1, acts: ["hubPanel", "dailyRun"] },
   { k: "upgrade", n: "Améliorer l'équipement", d: "À la Forge, renforcez une arme ou une armure contre de l'or (+1, +2…).", ok: () => ulRuns() >= 2, acts: ["bldTab:forge:up"] },
-  { k: "carnet", n: "Le Carnet", d: "Connexion quotidienne, passe de saison, chasses et album : des récompenses à récupérer d'un toucher.", ok: () => ulRuns() >= 2, acts: ["carnet"] },
+  { k: "carnet", n: "La saison", d: "Passe de saison, commandes, chasses et album : tout se trouve dans le Butin.", ok: () => ulRuns() >= 2, acts: ["carnet"] },
   { k: "quick", n: "Départ rapide", d: "Relancez une expédition avec la même compagnie en un toucher.", ok: () => ulRuns() >= 2, acts: ["quickStart"] },
   { k: "expeopts", n: "Options d'expédition", d: "Serments, nuit, difficulté : de quoi corser une expédition contre plus de butin.", ok: () => ulRuns() >= 2, acts: ["expePane:opts"] },
   { k: "merchant", n: "Le marchand ambulant", d: "Chaque jour, un marchand passe au Bastion : achat et revente d'objets.", ok: () => ulRuns() >= 3, acts: ["merchant"] },
@@ -14051,12 +14108,12 @@ function chalBadge() { const B = CB.B; let el = $("#cbchal"); if (UI.screen !== 
   try { const lim = { fast: 8, blitz: 4, eclair: 6 }[B.chal]; if (lim) st = B.round <= lim ? `tour ${B.round} / ${lim}` : "raté"; else if (B.chal === "precis") st = Math.min(8, B.crits || 0) + " / 8 critiques"; else if (B.chal === "intact") st = (B.fallen || []).length ? "raté" : "tenu"; else if (B.chal === "nopot") st = B.potUsed ? "raté" : "tenu"; else if (B.chal === "clean") st = B.agonies ? "raté" : "tenu"; else if (B.chal === "noult") st = B.ultUsed || B.ults ? "raté" : "tenu"; else if (B.chal === "full") st = C.ok(B) ? "tenu" : "en danger"; else if (B.chal === "allhit") { const T = B.tally && B.tally.dmg || {}; st = B.heroes.filter(h => (T[h.hid] || 0) > 0).length + " / " + B.heroes.length; } } catch (e) { }
   if (!el) { el = document.createElement("div"); el.id = "cbchal"; document.body.appendChild(el); }
   el.className = "cbchal " + (st === "raté" ? "ko" : "");
-  el.innerHTML = `${ico("trophy", st === "raté" ? "#9a8c7a" : "#e8c878", 14)} <b>${C.n}</b> <span>${C.d}</span> <i>${st}</i>`; }
+  el.innerHTML = frTypo(`${ico("trophy", st === "raté" ? "#9a8c7a" : "#e8c878", 14)} <b>${C.n}</b> <span>${C.d}</span> <i>${st}</i>`); }
 if (typeof window !== "undefined") setInterval(() => { try { chalBadge(); } catch (e) { } }, 700);
 // cicatrices et rivaux annoncés
 { const sb = stressAfterBattle; stressAfterBattle = function (run, B) { const r = sb.apply(this, arguments); try { for (const z of (B && B.newScars) || []) toast(`✠ ${esc(z.name)} garde une cicatrice : <b>${z.n}</b> (${z.d})`); } catch (e) { } return r; }; }
 { const fh = fallHero; fallHero = function (B) { const n0 = S.nemesis; const r = fh.apply(this, arguments); try { if (S.nemesis && S.nemesis !== n0) setTimeout(() => toast(`☠ <b>${esc(S.nemesis.n)}</b> ${S.opts.hardcore ? "a tué" : "a terrassé"} ${esc(S.nemesis.victim)}. À venger dans cette région.`), 900); } catch (e) { } return r; }; }
-// Ergonomie (21 nov.) : Forge en 3 onglets, Carnet en 3 groupes, bâtiments débloqués pas à pas, défi sans doublon, appui long sur les compétences
+// Ergonomie (21 nov.) : Forge en 3 onglets, bâtiments débloqués pas à pas, défi sans doublon, appui long sur les compétences
 
 // 1 · Forge : Forger / Inventaire / Améliorer — l'amélioration regroupe Équipement, Bibelots, Panoplies, Gemmes
 { const ob = openBuilding; openBuilding = function (k, tab) { const r = ob.apply(this, arguments);
@@ -14069,16 +14126,6 @@ if (typeof window !== "undefined") setInterval(() => { try { chalBadge(); } catc
       const ntr = S.inv.filter(it => it.kind === "tr").length, ng = Object.values(S.gems || {}).reduce((x, y) => x + y, 0);
       sub.innerHTML = [["up", "up", "Équipement"], ["tr", "ring", `Bibelots (${ntr})`], ["sets", "link", "Panoplies"], ["gems", "gem", `Gemmes (${ng})`]].map(([v, ic, n]) => `<button class="btn sm ${cur === v ? "on" : ""}" data-a="bldTab" data-v="forge:${v}">${ico(ic)}${n}</button>`).join("");
       bar.after(sub); try { gateScan(sub); } catch (e) { } }
-  } } catch (e) { }
-  return r; }; }
-
-// 2 · Carnet : 3 groupes (Chaque jour · Progression · Collections), sous-onglets du groupe ouvert
-const CARNET_GROUPS = [["day", "coin", "Chaque jour", ["login", "orders", "hunt"]], ["prog", "star", "Progression", ["pass", "stars", "rec"]], ["coll", "book", "Collections", ["coll"]]];
-{ const c0 = ACT.carnet; ACT.carnet = function (tab) { const r = c0.apply(this, arguments);
-  try { const bar = [...document.querySelectorAll("#modal .tabs")].find(t => t.querySelector('[data-a="carnet"]')); if (bar) {
-    const cur = UI.carnetTab || "login", G = CARNET_GROUPS.find(g => g[3].includes(cur)) || CARNET_GROUPS[0], btns = {}; bar.querySelectorAll('[data-a="carnet"]').forEach(b => btns[b.dataset.v] = b);
-    const main = document.createElement("div"); main.className = "tabs"; main.innerHTML = CARNET_GROUPS.map(g => `<button class="btn sm ${g === G ? "on" : ""}" data-a="carnet" data-v="${g[3][0]}">${ico(g[1])}${g[2]}</button>`).join("");
-    bar.before(main); bar.innerHTML = ""; bar.classList.add("fsub"); if (G[3].length > 1) G[3].forEach(k => btns[k] && bar.appendChild(btns[k])); else bar.remove();
   } } catch (e) { }
   return r; }; }
 
@@ -14420,7 +14467,7 @@ const CALM = { until: 0 };
     const txt = L.map(x => String(x.t || "").replace(/<[^>]+>/g, "")); let gold = 0, sh = 0;
     for (const t of txt) { const g = t.match(/\+([\d\s  ]+)\s*or/); if (g) gold += +g[1].replace(/\D/g, ""); const e = t.match(/\+(\d+)\s*éclat/); if (e) sh += +e[1]; }
     const ups = I && I.out ? I.out.filter(o => o.up).length : 0, bits = [];
-    if (gold) bits.push(`${ico("coin", "#e8c060", 14)} +${fmt(gold)}`); if (sh) bits.push(`${ico("shard", "#c090ff", 14)} +${sh}`); if (ups) bits.push(`${ico("up")} ${ups} héros plus forts`);
+    if (gold) bits.push(`${ico("coin", "#e8c060", 14)} +${fmt(gold)}`); if (sh) bits.push(`${ico("shard", "#c090ff", 14)} +${sh}`); if (ups) bits.push(`${ico("up")} ${ups} héros plus fort${ups > 1 ? "s" : ""}`);
     if (!bits.length) bits.push(`${L.length} nouvelle${L.length > 1 ? "s" : ""}`);
     const d = document.createElement("div"); d.className = "calmret"; const away = !!I || L.some(x => x && x.away); // une vraie absence (et non une partie neuve ou une simple connexion du jour)
     d.innerHTML = `<span class="ct">${away ? "Pendant votre absence" : "Récompenses du jour"}</span><span class="cb">${bits.join('<i class="sep">·</i>')}</span>`;
@@ -14464,7 +14511,7 @@ function anselmeSays() {
 { const g0 = go; go = function () { document.querySelectorAll("body > .immlamp").forEach(e => e.remove()); immersApply(); return g0.apply(this, arguments); }; }
 // Options : interrupteur
 { const oh = SCREENS.options.html; SCREENS.options.html = function () { let h = oh.apply(this, arguments);
-    const row = `<label class="row sp"><span>${ico("eye")} Mode Immersion <span class="tiny dim">— Bastion sans barres (lanterne pour les menus), objectif dit par Anselme, sans astuces ni pastilles</span></span><input type="checkbox" data-opt="immersion" ${immersOn() ? "checked" : ""}></label>`;
+    const row = `<label class="row sp"><span>${ico("eye")} Mode Immersion <span class="tiny dim">— Bastion sans barres (tout est dans le Butin), objectif dit par Anselme, sans astuces ni pastilles</span></span><input type="checkbox" data-opt="immersion" ${immersOn() ? "checked" : ""}></label>`;
     const i = h.indexOf('<label class="row sp">'); return i < 0 ? h + row : h.slice(0, i) + row + h.slice(i); }; }
 // Combat épuré : ni frise ni journal en mode Immersion ; pendant que les ennemis agissent et que les coups pleuvent,
 // les commandes s'effacent pour laisser la scène ; elles reviennent dès que c'est au joueur.
@@ -14609,7 +14656,7 @@ function optionsSections() {
 // 4 objectif toujours visible · 5 commandes de combat nommées · 6 typographie (« ? » jamais seul à la ligne)
 
 // ── 6 · espaces insécables devant ? ! : ; % » (dans le texte seulement, jamais dans les balises) ──
-function frTypo(h) { return typeof h !== "string" ? h : h.replace(/>[^<]+/g, t => t.replace(/ ([?!:;%»›])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(×\s?\d+)\.(\d)/g, "$1,$2").replace(/(\d)\.(\d+)(?=[ \u00a0]?%)/g, "$1,$2")); }
+function frTypo(h) { return typeof h !== "string" ? h : h.replace(/>[^<]+/g, t => t.replace(/ ([?!:;%»›])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(×\s?\d+)\.(\d)/g, "$1,$2").replace(/(\d)\.(\d+)(?=[ \u00a0]?%)/g, "$1,$2").replace(/([>\s(][+−-]?)(\d{4,9})(?=[\s)·]|$)/g, (m, a, n) => /^20[23]\d$/.test(n) ? m : a + n.replace(/\B(?=(\d{3})+$)/g, "\u00a0"))); } // milliers séparés partout (sauf les années)
 { const m0 = modal; modal = function (html, o) { return m0.call(this, frTypo(html), o); }; }
 for (const k in SCREENS) if (SCREENS[k] && SCREENS[k].html) { const h0 = SCREENS[k].html; SCREENS[k].html = function () { return frTypo(h0.apply(this, arguments)); }; }
 
@@ -14758,7 +14805,7 @@ function butinReady() { // récompenses gratuites qui attendent un geste
 }
 function butinWheel() { try { return gateOpen(GATE_BY.carnet) && wheelReady(); } catch (e) { return false; } }
 const butinCount = () => butinReady().length + (butinWheel() ? 1 : 0) + (powerPending().n ? 1 : 0);
-const BUTIN_TILE = { goals: "Objectifs", dailyRun: "Expédition du jour", bounty: "Prime", merchant: "Marchand", visitor: "Visiteur", carnet: "Carnet", trophies: "Trophées" };
+const BUTIN_TILE = { dailyRun: "Expédition du jour", bounty: "Prime", merchant: "Marchand", visitor: "Visiteur" };
 function butinTiles() {
   try { hubRailHTML(); } catch (e) { } const out = [], seen = new Set();
   for (const k in RAIL_STORE) for (const b of RAIL_STORE[k]) { const a = (b.match(/data-a="([^"]*)"/) || [])[1]; if (!a || seen.has(a) || ["hubPanel", "chestOpen", "railGrp", "railMore"].includes(a)) continue; seen.add(a);
@@ -14767,19 +14814,7 @@ function butinTiles() {
     out.push(`<button class="btile" data-a="${a}"${v != null ? ` data-v="${v}"` : ""}>${ic}<span>${n}</span></button>`); }
   return out.join("");
 }
-ACT.butin = () => {
-  const R = butinReady(), W = butinWheel(), P = powerPending(), all = goalsAll();
-  const day = all.filter(g => g.cat === "day" && g.st === "todo" && g.n && g.n[1] > 0 && /^(Défi|Contrat|Quête)/.test(g.t)).sort((a, b) => b.n[0] / b.n[1] - a.n[0] / a.n[1]).slice(0, 3);
-  let next = ""; try { if (gateOpen(GATE_BY.chestOpen) && !chestReady()) next = `Prochain coffre dans ${hmTxt(chestLeft())}.`; } catch (e) { }
-  modal(`<h2>${ico("chest", "#e8c878")} Butin</h2>
-    ${R.length ? `<div class="btake"><div class="btl">${R.map(x => `<span>${ico(x.ic, "#ffd27a", 17)}${x.n}</span>`).join("")}</div><button class="btn main" data-a="butinTake">Tout prendre</button></div>` : `<p class="small dim btnone">${next || "Tout est pris pour l'instant."}</p>`}
-    ${W ? `<button class="nearc ok" data-a="wheel">${ico("dice", "#ffb848", 22)}<span class="nct"><b>Roue de la Taverne</b><small>Votre tirage gratuit du jour.</small></span><span class="ncp">Tourner</span></button>` : ""}
-    ${P.n ? `<button class="nearc ok" data-a="powerAll">${ico("up", "#8ad06a", 22)}<span class="nct"><b>Renforcer la compagnie</b><small>${[P.gear ? `${P.gear} meilleur${P.gear > 1 ? "s" : ""} objet${P.gear > 1 ? "s" : ""} à porter` : "", P.tal ? `${P.tal} point${P.tal > 1 ? "s" : ""} de talent` : "", P.tree ? `${P.tree} point${P.tree > 1 ? "s" : ""} de Bastion` : ""].filter(Boolean).join(" · ")}</small></span><span class="ncp">Un geste</span></button>` : ""}
-    ${day.length ? `<h3 class="bth">Défis en cours</h3><div class="near">${day.map(g => `<div class="nearc" style="cursor:default">${ico(g.ic, "#ffd27a", 20)}<span class="nct"><b>${g.t.replace(/^[^:]*:\s*/, "")}</b><span class="xpt"><i style="--a:0%;--b:${Math.round(100 * g.n[0] / g.n[1])}%"></i></span></span><span class="ncp">${fmt(g.n[0])} / ${fmt(g.n[1])}</span></div>`).join("")}</div><p class="tiny dim" style="margin:5px 0 0;text-align:center">Payés d'office à votre retour au Bastion.</p>` : ""}
-    ${Object.values(S.prog || {}).some(p => p && p.clears) ? sureHTML() : ""}
-    <h3 class="bth">À visiter</h3><div class="btiles">${butinTiles()}</div>`);
-};
-ACT.immLamp = ACT.butin; ACT.goalDaily = ACT.butin;
+// ACT.butin : l'écran unique est dans 37_710_butin_ui.js
 
 // ── 2 · tout prendre : chaque gain est additionné, les objets se dévoilent du plus humble au plus beau ──
 function butinTakeAll() {
@@ -14957,7 +14992,7 @@ function recruitBest() {
 }
 { const ob = openBuilding; openBuilding = function (k) { const r = ob.apply(this, arguments);
     try { const box = $("#modal .box"); if (!box) return r;
-      if (k === "taverne" && UI.tavTab === "rec" && S.recruits.length > 1) { const B = recruitBest(), btn = B && box.querySelector(`[data-a="recruit"][data-v="${B.i}"]`), c = btn && btn.closest(".reccard"); if (c) { c.classList.add("sel"); (c.querySelector("canvas") || c.firstChild).insertAdjacentHTML("afterend", `<div class="recwhy">★ ${B.why}</div>`); c.parentElement.prepend(c); } }
+      if (k === "taverne" && UI.tavTab === "rec" && S.recruits.length > 1) { const B = recruitBest(), btn = B && box.querySelector(`[data-a="recruit"][data-v="${B.i}"]`), c = btn && btn.closest(".reccard"); if (c) { c.classList.add("sel"); btn.classList.add("main"); (c.querySelector("canvas") || c.firstChild).insertAdjacentHTML("afterend", `<div class="recwhy">★ ${B.why}</div>`); c.parentElement.prepend(c); } }
       const mo = k === "taverne" && box.querySelector("[data-month]"), tb = mo && mo.nextElementSibling; if (tb && tb.classList.contains("tabs")) tb.after(mo); // les onglets restent en haut
       if (k === "menagerie") box.classList.add("petbox"); else box.classList.remove("petbox");
     } catch (e) { console.warn("taverne", e); } return r; }; }
@@ -15141,7 +15176,7 @@ function cbRestHTML() {
   const T = CB.B && out.length < 2 && TERRAINS[CB.B.terrain];
   return `<div class="cbr-w">${who}</div>` + (T ? `<div class="cbr-l w">${ico(T.ic, "#e8c878", 13)} <b>${T.n}</b> : ${T.d}</div>` : "") + out.slice(-3).map(o => `<div class="cbr-l">${o.h}${o.more ? " …" : ""}</div>`).join("");
 }
-function cbRest() { const d = $("#cb-desc"), bar = $("#cbar"); if (d && bar && bar.classList.contains("cbrest")) d.innerHTML = cbRestHTML(); }
+function cbRest() { const d = $("#cb-desc"), bar = $("#cbar"); if (d && bar && bar.classList.contains("cbrest")) d.innerHTML = frTypo(cbRestHTML()); }
 // hauteur réservée : elle ne fait que grandir au cours d'un combat, et sert de départ au suivant
 const cbKeepK = () => SC.w + "x" + SC.h + (CB.moreOpen ? "+" : "");
 function cbKeep() {
@@ -15162,6 +15197,115 @@ function cbKeep() {
 { const l0 = cbLog; cbLog = function () { const r = l0.apply(this, arguments); cbRest(); return r; }; }
 { const w0 = cbWatchBar; cbWatchBar = function () { const bar = $("#cbar"); if (bar) { cbKeep(); if (CB.ro0) CB.ro0.disconnect(); if (typeof ResizeObserver !== "undefined") { CB.ro0 = new ResizeObserver(() => { if (CB.B && bar.isConnected) cbKeep(); }); CB.ro0.observe(bar); } } return w0.apply(this, arguments); }; }
 { const m0 = ACT.cbMore; ACT.cbMore = function () { const r = m0.apply(this, arguments); cbKeep(); const bar = $("#cbar"); if (bar && CB.B) { CB.barH = bar.offsetHeight + 6; cbLayout(); } return r; }; }
+// 24 déc. (v0.289) — Un seul écran « Butin et objectifs » : ce qui est prêt à prendre, ce qui est à portée, puis le reste replié.
+// Objectifs (ACT.goals) y mène ; les pages de l'ancien Carnet (ACT.carnet) deviennent des fiches ouvertes d'ici, sans onglets.
+const CARNET_TITLE = { login: ["coin", "Récompense du jour"], pass: ["star", "Saison"], orders: ["anvil", "Commandes du Bastion"], hunt: ["skull", "Contrats de chasse"], stars: ["star", "Constellations"], coll: ["book", "Album et cartes"], rec: ["trophy", "Records"] };
+const b3Gate = a => { try { const G = GATE_BY[a]; return !G || gateOpen(G); } catch (e) { return true; } };
+const b3Try = (f, d) => { try { return f(); } catch (e) { return d; } };
+function b3Row(g) {
+  const p = g.n && g.n[1] > 0 && g.st !== "done" ? clamp(100 * g.n[0] / g.n[1], 0, 100) : null;
+  return `<button class="brow ${g.st || ""}" data-a="${g.a}" data-v="${esc(String(g.v == null ? "" : g.v))}">${ico(g.ic, g.st === "ready" ? "#ffd27a" : "#c8b890", 20)}<span class="nct"><b>${g.t}</b>${g.d ? `<small>${String(g.d).replace(/\b\d{4,}\b/g, m => fmt(+m))}</small>` : ""}${p != null ? `<span class="xpt"><i style="--a:0%;--b:${p.toFixed(1)}%"></i></span>` : ""}</span><span class="bst">${g.st === "ready" ? g.go || "Prêt" : g.st === "done" ? "✓" : "›"}</span></button>`;
+}
+// les trois rubriques repliées
+function b3Data() {
+  b3Try(() => passAdd(0)); const all = goalsAll(), day = all.filter(g => g.cat === "day"), one = s => day.find(g => s.test(g.t));
+  const ord = { ready: 0, todo: 1, done: 2 }, sort = L => L.map((g, i) => [g, i]).sort((a, b) => ord[a[0].st] - ord[b[0].st] || a[1] - b[1]).map(x => x[0]);
+  const def = sort(day.filter(g => /^(Défi du jour|Contrat|Commande|Quête)/.test(g.t)).map(g => { const m = g.t.match(/^([^:]*?)\s*:\s*(.*)$/); if (!m) return g;
+    if (/^Quête/.test(m[1])) return Object.assign({}, g, { t: `Vaincre ${g.n[1]} gardiens avec : ${m[2]}`, d: `${m[1]} · ${g.n[0]} / ${g.n[1]} · ${g.d.split(" · ").pop()}` });
+    const liv = /^Commande/.test(m[1]) && g.st !== "done" && /^([\d\s\u202f\u00a0]+)\/\1?/.test(g.d) && g.d.split("/")[0].trim() === g.d.split("/")[1].trim(); // de quoi livrer
+    return Object.assign({}, g, { t: m[2].replace(/^./, c => c.toUpperCase()), d: `${m[1]}${/^Commande/.test(m[1]) ? " du Bastion" : ""} · ${g.d}` }, liv ? { st: "ready", go: "Livrer" } : {}); }));
+  const inv = one(/^Invasion/), prog = sort([...(inv ? [inv] : []), ...all.filter(g => g.cat === "prog" && g.a !== "powerAll" && g.a !== "goalTalent")]);
+  const col = [], C = b3Try(colCounts, null), add = o => { if (b3Gate(o.a)) col.push(Object.assign({ st: "todo", v: "" }, o)); };
+  const P = one(/^Passe de saison/), L = one(/^Récompense de connexion/); if (P) add(Object.assign({}, P, { t: "Saison" })); if (L) add(Object.assign({}, L, { t: "Récompense du jour" }));
+  b3Try(() => { const n = starPoints() - starSpent(); if (starPoints()) add({ ic: "star", t: "Constellations", d: n > 0 ? `${n} point${n > 1 ? "s" : ""} à placer` : `${starSpent()} étoiles allumées`, st: n > 0 ? "ready" : "todo", a: "carnet", v: "stars" }); });
+  if (C) b3Try(() => { let a = 0, b = 0, cl = 0; for (const c in COL_N) { a += C[c][0]; b += C[c][1]; cl += colClaimable(c).length; } add({ ic: "book", t: "Collections", d: `${fmt(a)} / ${fmt(b)} — or, éclats et +1 % de dégâts et de PV par palier`, st: cl ? "ready" : "todo", a: "collect", v: "col", n: [a, b] }); });
+  b3Try(() => add({ ic: "trophy", t: "Trophées", d: `${trophyCount()} gardien${trophyCount() > 1 ? "s" : ""} au mur`, a: "trophies" }));
+  b3Try(() => add({ ic: "crown", t: "Titres", d: `Actuel : « ${titleCur()} »`, a: "collect", v: "tit" }));
+  add({ ic: "paw", t: "Album et cartes", d: "Compagnons, héros tombés, connaissance des monstres", a: "carnet", v: "coll" });
+  add({ ic: "scroll", t: "Records", d: "Plus gros coup, gardien le plus rapide, plus longue série", a: "carnet", v: "rec" });
+  return { def, prog, col };
+}
+const B3_FOLD = [["def", "Défis et contrats", "scroll"], ["prog", "Progression", "castle"], ["col", "Saison et collections", "book"]];
+function b3FoldHTML(k, n, ic, L, open) {
+  if (!L.length) return ""; const r = L.filter(g => g.st === "ready").length, t = L.filter(g => g.st === "todo").length;
+  return `<details class="b3f" data-k="${k}" ${open ? "open" : ""}><summary>${ico(ic, "#e8c878", 18)}<b>${n}</b><span class="b3n ${r ? "on" : ""}">${r ? `${r} prêt${r > 1 ? "s" : ""}` : t ? (k === "def" ? `${t} en cours` : t) : "✓"}</span><i class="b3c"></i></summary><div class="b3l">${L.map(b3Row).join("")}</div></details>`;
+}
+// seulement ce que « Tout prendre » et « Renforcer » ne couvrent pas déjà
+function b3Near() { return nearGoals(8).filter(o => !(o.p >= 1 && /^(Défi|Contrat|Quête|Dîme|Récompense|Passe)/.test(o.t)) && o.a !== "powerAll" && o.a !== "goalTalent").slice(0, 3); }
+ACT.butin = v => {
+  const O = UI.b3 = UI.b3 || {}; const wide = innerWidth >= 900; if (v && B3_FOLD.some(f => f[0] === v)) { if (!wide) for (const f of B3_FOLD) O[f[0]] = 0; O[v] = 1; }
+  const R = butinReady(), W = butinWheel(), P = powerPending(), D = b3Data(), N = b3Try(b3Near, []);
+  let next = ""; b3Try(() => { if (gateOpen(GATE_BY.chestOpen) && !chestReady()) next = `Tout est pris. Prochain coffre dans ${hmTxt(chestLeft())}.`; });
+  const act = (a, ic, col, t, d, go) => `<button class="nearc ok" data-a="${a}">${ico(ic, col, 22)}<span class="nct"><b>${t}</b><small>${d}</small></span><span class="ncp">${go}</span></button>`;
+  const pw = [P.gear ? `${P.gear} meilleur${P.gear > 1 ? "s" : ""} objet${P.gear > 1 ? "s" : ""}` : "", P.tal ? `${P.tal} point${P.tal > 1 ? "s" : ""} de talent` : "", P.tree ? `${P.tree} point${P.tree > 1 ? "s" : ""} de Bastion` : ""].filter(Boolean).join(" · ");
+  const tiles = butinTiles();
+  modal(`<h2>${ico("chest", "#e8c878")} Butin</h2><div class="b3"><div class="b3a">
+    ${R.length ? `<div class="btake"><div class="btl">${R.map(x => `<span>${ico(x.ic, "#ffd27a", 17)}${x.n}</span>`).join("")}</div><button class="btn main" data-a="butinTake">Tout prendre</button></div>` : `<p class="small dim btnone">${next || "Tout est pris pour l'instant."}</p>`}
+    ${W ? act("wheel", "dice", "#ffb848", "Roue de la Taverne", "Un tirage gratuit", "Tourner") : ""}${P.n ? act("powerAll", "up", "#8ad06a", "Renforcer la compagnie", pw, "Un geste") : ""}
+    ${N.length ? `<h3 class="bth">À portée</h3><div class="near">${N.map(o => `<button class="nearc ${o.p >= 1 ? "ok" : ""}" data-a="${o.a || "butin"}" data-v="${esc(String(o.v == null ? "" : o.v))}">${ico(o.ic || "star", "#ffd27a", 20)}<span class="nct"><b>${o.t}</b><small>${o.d || ""}</small>${o.p < 1 ? `<span class="xpt"><i style="--a:0%;--b:${Math.round(o.p * 100)}%"></i></span>` : ""}</span><span class="ncp">${o.p >= 1 ? "Prêt" : Math.floor(o.p * 100) + " %"}</span></button>`).join("")}</div>` : ""}
+    ${Object.values(S.prog || {}).some(p => p && p.clears) ? sureHTML() : ""}
+    ${tiles ? `<h3 class="bth">Aujourd'hui au Bastion</h3><div class="btiles">${tiles}</div>` : ""}</div>
+    <div class="b3b">${B3_FOLD.map(([k, n, ic], i) => b3FoldHTML(k, n, ic, D[k], O[k] != null ? O[k] : wide && !i)).join("")}</div></div>`, { wide: 1 });
+  const bx = $("#modal .box"); if (bx) { bx.dataset.noat = 1; bx.classList.add("b3box"); if (v) { const f = bx.querySelector(`.b3f[data-k="${v}"]`); if (f) setTimeout(() => { if (f.isConnected) f.scrollIntoView({ block: "start", behavior: S.opts.calm ? "auto" : "smooth" }); }, 60); } }
+};
+if (typeof document !== "undefined") document.addEventListener("toggle", e => { const f = e.target; if (f && f.matches && f.matches(".b3f")) (UI.b3 = UI.b3 || {})[f.dataset.k] = f.open ? 1 : 0; }, true);
+ACT.immLamp = ACT.butin; ACT.goalDaily = () => ACT.butin("def");
+ACT.goals = tab => ACT.butin({ day: "def", prog: "prog", col: "col" }[tab] || "");
+// tuiles : seulement des lieux ou des rencontres, plus de menus
+{ const bt = butinTiles; butinTiles = function () { return bt.apply(this, arguments).replace(/<button class="btile" data-a="(goals|carnet|trophies|butin)"[\s\S]*?<\/button>/g, ""); }; }
+// barre du Bastion (hors Immersion) : niveau d'aventure, Butin, Marchands
+{ const hr = hubRailHTML; hubRailHTML = function () { const h = hr.apply(this, arguments); // remplit aussi RAIL_STORE pour les tuiles
+    try { const keep = ["lvl", "shop"].map(k => { const L = RAIL_STORE[k] || []; if (!L.length) return ""; if (L.length === 1) return L[0]; const m = h.match(new RegExp(`<button class="hrail" data-a="railGrp" data-v="${k}"[\\s\\S]*?</button>`)); return m ? m[0] : L[0]; });
+      if (UI._b3cnt) return h; UI._b3cnt = 1; let n = 0; try { n = butinCount(); } finally { UI._b3cnt = 0; }
+      return `<div class="hubrail">${keep[0]}<button class="hrail" data-a="butin" title="Butin">${ico("chest", "#e8c878", 22)}<span>Butin</span>${n ? `<i>${n}</i>` : ""}</button>${keep[1]}</div>`; } catch (e) { return h; } }; }
+
+// une fenêtre ouverte depuis une autre montre une flèche de retour à la place de la croix
+{ const m0 = modal; modal = function () { const r = m0.apply(this, arguments); try { if (MNAV.stack.length) { const b = $("#modal .box > button[data-a=closeModal]"); if (b) { b.classList.add("backx"); b.title = "Retour"; b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 4 L7 12 L15 20" fill="none" stroke="#e8c878" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'; } } } catch (e) { } return r; }; }
+/* Archives : une table des matières, puis une page. Un seul rang d'onglets par page (les voisines), les chapitres d'une page se déplient. */
+const CX_IC = { bestiaire: "skull", elites: "skull", errants: "crown", variantes: "crown", uniques: "crown", reliques: "gem", bibelots: "gem", finds: "star", classes: "helm", synergies: "link", histoire: "scroll", atlas: "map", journal: "book", memorial: "skull", loss: "skull", news: "star", carriere: "trophy", succes: "trophy", defis: "trophy", rang: "crown", records: "cup", glossaire: "book", guide: "book" };
+const CX_N = { bestiaire: "Bestiaire", elites: "Élites", errants: "Errants", variantes: "Variantes", uniques: "Uniques", reliques: "Reliques", bibelots: "Bibelots", finds: "Trouvailles", classes: "Classes", synergies: "Synergies", histoire: "Chroniques", atlas: "Atlas", journal: "Journal", memorial: "Mémorial", loss: "Dernière défaite", news: "Nouveautés", carriere: "Carrière", succes: "Succès", defis: "Défis de classe", rang: "Rang", records: "Registres", glossaire: "Glossaire", guide: "Guide" };
+const CX_FAM_N = { coll: "Ennemis", tres: "Trésors", comp: "Compagnie", story: "Récits", prog: "Progrès", help: "Aide" };
+const cxLen = o => Object.keys(o || {}).length;
+const CX_COUNT = {
+  bestiaire: () => colCounts().bestiaire, uniques: () => colCounts().uniques,
+  elites: () => [ALL_ELITES.filter(k => (S.eliteSeen || {})[k] || (S.beatenElites || {})[k]).length, ALL_ELITES.length],
+  reliques: () => [cxLen((S.seen || {}).relics), cxLen(RELICS)], bibelots: () => [cxLen((S.seen || {}).tr), cxLen(TRINKETS)],
+  succes: () => [cxLen(S.ach), ACHIEVEMENTS.length], memorial: () => [(S.graves || []).length], journal: () => [(S.journal || []).length], finds: () => [(S.finds || []).length],
+};
+function cxCount(k) { try { const c = CX_COUNT[k] && CX_COUNT[k](); if (!c) return ""; return c.length > 1 ? `${Math.min(c[0], c[1])} / ${c[1]}` : c[0] ? String(c[0]) : ""; } catch (e) { return ""; } }
+function cxHomeHTML() {
+  return `<div class="wrap cxhome" data-noat="1"><h1>Les Archives</h1><div class="cxtoc">${CODEX_FAM.map(([f, , , L]) => `<section><h3>${CX_FAM_N[f]}</h3><div class="cxl">${L.map(k => { const n = cxCount(k); return `<button class="cxc" data-a="codexTab" data-v="${k}">${ico(CX_IC[k] || "book", "#e8c878", 24)}<b>${CX_N[k] || k}</b>${n ? `<span>${n}</span>` : ""}</button>`; }).join("")}</div></section>`).join("")}</div></div>`;
+}
+ACT.codexHome = () => { UI.codexHome = true; UI.codexQ = ""; refresh(); const v = $("#view"); if (v) v.scrollTop = 0; };
+{ const a0 = ACT.codexTab; ACT.codexTab = v => { if (v !== UI.codexTab) { UI.codexQ = ""; UI.cxSearch = false; } UI.codexHome = false; a0(v); const w = $("#view"); if (w) w.scrollTop = 0; }; }
+ACT.codexOpen = k => { closeModal(); go("codex"); ACT.codexTab(k); };
+ACT.cxSearch = () => { UI.cxSearch = !UI.cxSearch; if (!UI.cxSearch) UI.codexQ = ""; refresh(); const i = document.getElementById("cxq"); if (i) i.focus(); };
+{ const g0 = go; go = function (scr) { if (scr === "codex") UI.codexHome = true; return g0.apply(this, arguments); }; }
+if (UI.codexHome === undefined) UI.codexHome = true;
+{ const h0 = SCREENS.codex.html; SCREENS.codex.html = function () {
+    if (UI.codexHome !== false) return frTypo(cxHomeHTML());
+    let h = h0.apply(this, arguments); const k = UI.codexTab || "classes";
+    const srch = UI.cxSearch || UI.codexQ;
+    const head = `<div class="cxhead"><button class="btn sm" data-a="codexHome">← Archives</button><h1>${CX_N[k] || "Les Archives"}</h1><button class="btn sm icob ${srch ? "on" : ""}" data-a="cxSearch" aria-label="Rechercher dans cette page">${SRCH_SVG}</button></div>`;
+    h = h.replace(/<h1>[^<]*<\/h1>/, head).replace(/<div class="tabs cxfam">[\s\S]*?<\/div>/, "");
+    if (!srch) h = h.replace(/<div class="row"[^>]*><input id="cxq"[\s\S]*?<\/div>/, "");
+    return h; }; }
+{ const f0 = codexFilter; codexFilter = function () { const w = document.querySelector("#view .wrap"); if (w && (UI.codexQ || "").trim()) { w.querySelectorAll(".athid").forEach(e => e.classList.remove("athid")); w.querySelectorAll(".atmore").forEach(e => e.remove()); w.classList.add("cxq"); } return f0.apply(this, arguments); }; }
+// chapitres d'une page : on les déplie un à un, au lieu d'un rang d'onglets de plus
+{ const a0 = autoTabs; autoTabs = function (root, key) {
+    if (!root || UI.screen !== "codex" || root.id === "modal" || root.classList.contains("box")) return a0.apply(this, arguments);
+    if (root.dataset.noat || root.dataset.cxf || root.classList.contains("cxq")) return; root.dataset.cxf = "1";
+    if (root.scrollHeight >= AT_MIN_H) {
+      const H = [...root.children].filter(c => /^H[23]$/.test(c.tagName));
+      if (H.length >= 2) {
+        const secs = H.map(h => { const L = []; let n = h.nextElementSibling; while (n && !H.includes(n)) { L.push(n); n = n.nextElementSibling; } return L; });
+        let cur = UI.atTab[key] == null ? 0 : UI.atTab[key];
+        const show = () => H.forEach((h, i) => { h.classList.toggle("on", i === cur); h.setAttribute("aria-expanded", i === cur); secs[i].forEach(e => e.classList.toggle("athid", i !== cur)); });
+        H.forEach((h, i) => { h.classList.add("cxh"); h.tabIndex = 0; h.setAttribute("role", "button"); h.onclick = e => { if (e.target.closest("[data-a],[data-tip]")) return; cur = cur === i ? -1 : i; UI.atTab[key] = cur; show(); if (cur === i && h.getBoundingClientRect().top < 60) h.scrollIntoView({ block: "start" }); }; });
+        show();
+      }
+    }
+    atBigLists(root, key); }; }
 /* PlayDrop : actif seulement dans la version publiée sur PlayDrop (window.CC_PD, posé par pd/mkpd.sh, qui charge aussi le SDK).
    – sauvegarde en ligne : la partie suit le joueur d'un appareil à l'autre (sdk.me.appData, code compressé CC1) ;
    – classements : profondeur de l'Abîme, niveau d'aventure, chapitres vaincus ;

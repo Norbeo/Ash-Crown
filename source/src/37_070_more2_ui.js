@@ -150,7 +150,7 @@ ACT.cwClaim = i => { const r = classWeekClaim(+i); if (!r) return toast("Quête 
 { const ob2 = openBuilding; openBuilding = (k, tab) => { ob2(k, tab); if (k === "taverne" && UI.tavTab === "quest") insertAfterLore(classWeekHTML()); }; }
 
 // 7 · Archives › Uniques
-function uniqCodexHTML() { const U = S.uniqs || {}, keys = Object.keys(UNIQ).filter(k => MONSTERS[k] && !MONSTERS[k].variantOf), own = keys.filter(k => U[k]).length, kn = { wpn: "Arme", arm: "Armure", tr: "Bibelot" };
+function uniqCodexHTML() { const U = uniqTally(), keys = uniqKeys(), own = keys.filter(k => U[k]).length, kn = { wpn: "Arme", arm: "Armure", tr: "Bibelot" };
   return `<p class="small dim">Chaque gardien garde un objet unique (30 % la première victoire, puis 12 %). Ses variantes laissent le même. ${own}/${keys.length} obtenus.</p><div class="grid" style="--min:240px">${keys.map(k => { const u = UNIQ[k], got = U[k], met = (S.beaten || {})[k], T = TRINKETS["u_" + k];
     return `<div class="card ${got ? "sel" : met ? "" : "lock"}" style="cursor:default"><div class="row sp"><b class="${got ? "gold" : ""}">${got || met ? esc(u.n) : "???"}</b><span class="tag ${got ? "good" : "dim"}">${kn[u.kind] || ""}${got ? " ×" + got : ""}</span></div><div class="tiny dim">${met ? "Gardien : " + esc(MONSTERS[k].n) : "Gardien inconnu"}</div>${u.kind === "tr" && T && (got || met) ? `<div class="tiny" style="margin-top:2px">${esc(T.d)}</div>` : ""}</div>`; }).join("")}</div>`; }
 { const ch1 = SCREENS.codex.html; SCREENS.codex.html = () => { let h = ch1(); const on = UI.codexTab === "uniques";

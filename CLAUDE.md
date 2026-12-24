@@ -289,6 +289,14 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - `poseWarm` (35_020) : découpes préparées sur la carte pendant les temps morts, réutilisées si la taille est voisine (0,9 à 1,6×). `artDecode` (17_000) : monstres et décor décodés avant l'entrée en combat.
 - `art/meta.json` : une faux, une couronne ou une bannière au-dessus de la tête trompe `headtop.py` → personnage trop petit. Vérifier Liche, Maître des tombes, Confesseur, Chef de guerre et corriger à la main.
 
+## Interface : écran unique, cadres légers, Archives (25 déc. 2026, v0.289)
+- `src/37_710_butin_ui.js` : `ACT.butin(v)` est le SEUL écran de récompenses et d'objectifs (Tout prendre, Roue, Renforcer, À portée, Légendaire assuré, Aujourd'hui au Bastion, puis trois rubriques à déplier `def` / `prog` / `col`, `b3Data`). `ACT.goals`, `ACT.goalDaily` et `ACT.immLamp` y mènent ; `ACT.carnet(page)` = une page seule, titre dans `CARNET_TITLE`, sans onglets. `passAdd(0)` en tête de `b3Data` (changement de saison). Dans une fenêtre ouverte depuis une autre, le ✕ devient une flèche (`backx`).
+- `src/37_720_codex_ui.js` : Archives = table des matières (`cxHomeHTML`, `CX_N`, `CX_IC`, compteurs `CX_COUNT`), puis une page avec les voisines pour seul rang d'onglets ; les sections h2/h3 se déplient une à une (`.cxh`) au lieu d'onglets automatiques. `ACT.codexOpen("page")` ouvre une page depuis n'importe où. Nouvelle page d'archives : l'ajouter à `CODEX_FAM`, `CX_N` et `CX_IC`.
+- Hiérarchie des cadres (règles réécrites dans head.html) : seul `.btn.main` garde la plaque rouge peinte, UN SEUL par écran ; `.btn.gold` = dépense ou action secondaire importante ; `.btn` = filet fin. Restent peints : cadre des fenêtres, filet des titres, plaques des bâtiments, bandeau d'objectif, cases d'équipement.
+- Textes : jamais sous 13 px sur téléphone (`.tiny` 13,5, `.small` 15), écriture de lecture (`--f-body`) pour onglets, compétences et étiquettes ; Cinzel pour titres et chiffres ; gothique réservé aux grands moments du combat. PC (≥ 1100 px) : bloc à la fin de head.html.
+- `frTypo` sépare aussi les milliers (sauf les années). `uniqTally` / `uniqKeys` (08_110) : objets uniques comptés par gardien d'origine.
+- Bastion : voile des ruines réduit et halo derrière chaque bâtiment (32_000) ; `hubLayout` portrait remonté pour dégager Taverne et Forge.
+
 ## Combat stable et cartes allégées (24 déc. 2026, v0.288)
 - `src/37_700_stage_ui.js` : la barre du bas garde sa hauteur (`cbKeep`, `CB.keepBy` par taille d'écran, ne fait que grandir ; pas en automatique). `cbBar(null)` ne vide plus les compétences : classe `cbrest` (veilleuse) + `cbRestHTML` (qui agit, trois dernières actions tirées de `CB.log`). Toujours passer par `cbBar`, ne jamais remettre `innerHTML = ""` sur `#cb-skills`.
 - Textes flottants (35_000, « textes flottants ») : placement sans chevauchement à chaque image ; `popText` ignore un mot déjà affiché sur la même cible et garde quatre textes au plus par combattant.

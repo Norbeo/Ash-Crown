@@ -1,4 +1,5 @@
 /* ═══════════════════════ Héros : caserne et fiche ═══════════════════════ */
+const ARMOR_N = { legere: "Armure légère", moyenne: "Armure moyenne", lourde: "Armure lourde", robe: "Robe" };
 SCREENS.heroes = {
   title: "Les Héros", tab: "heroes",
   scene: () => backdrop("bastion", { dark: .55 }),
@@ -29,11 +30,11 @@ SCREENS.hero = {
       <div style="flex:1;min-width:260px">
         <h1 style="margin-bottom:2px">${esc(h.name)} <button class="btn ghost sm" data-a="rename" data-v="${h.id}">✎</button></h1>
         <div class="row">${roleTag(C.role)}<span class="tag gold">${heroTitle(h)}</span><span class="tag">Niveau ${h.lvl}</span>${h.asc ? `<span class="tag" style="color:${ASC_COL[(h.asc - 1) % ASC_COL.length]}">${"✦".repeat(Math.min(5, h.asc))} Ascension ${roman(h.asc)}</span>` : ""}${isInjured(h) ? '<span class="tag bad">Blessé</span>' : ""}</div>
-        <div class="bar xp" style="margin:8px 0 2px"><i style="width:${h.lvl >= MAX_LVL ? 100 : 100 * h.xp / xpNeed(h.lvl)}%"></i></div><div class="tiny dim">${h.lvl >= MAX_LVL ? "Niveau maximal" : `${h.xp} / ${xpNeed(h.lvl)} XP`}</div>
+        <div class="bar xp" style="margin:8px 0 2px"><i style="width:${h.lvl >= MAX_LVL ? 100 : 100 * h.xp / xpNeed(h.lvl)}%"></i></div><div class="tiny dim">${h.lvl >= MAX_LVL ? "Niveau maximal" : `${fmt(h.xp)} / ${fmt(xpNeed(h.lvl))} XP`}</div>
         <p class="lore small">${C.lore}</p>${typeof classMech === "function" && classMech(h.cls) ? `<div class="cmech small"><b>${ico("star", "#ffd27a", 14)} ${classMech(h.cls).n}</b> — ${classMech(h.cls).d}</div>` : ""}
         <div class="row small">${typeof scarsOf === "function" ? scarsOf(h).map(z => `<span class="tag scar" ${tipAttr(z.n, "Cicatrice : " + z.d)}>✠ ${z.n}</span>`).join("") : ""}${h.traits.map(t => `<span class="tag ${TRAITS[t].good ? "good" : "bad"}" ${tipAttr(TRAITS[t].n, TRAITS[t].d)}>${TRAITS[t].n}</span>`).join("")}</div>
         ${heroStatsBlockHTML(h, st)}
-        <p class="tiny dim" style="margin-top:6px">Rangs préférés : ${C.rk.join(", ")} · Armure ${C.armor} · Puissance ${heroPower(h)}</p>
+        <p class="tiny dim" style="margin-top:6px">Rangs préférés : ${C.rk.join(", ")} · ${ARMOR_N[C.armor] || "Armure"} · Puissance ${heroPower(h)}</p>
       </div>
     </div>
     <h2 style="margin-top:14px">Compétences <span class="small dim" style="font-family:var(--f-body)">(${h.skills.length}/4 équipées — touchez pour équiper)</span></h2>
@@ -77,7 +78,7 @@ function heroSheetHTML(h, foot = "") {
       ${typeof heroProgressHTML === "function" ? heroProgressHTML(h) : ""}
       <div class="col" style="gap:2px">${h.traits.map(t => `<div class="tiny"><b class="${TRAITS[t].good ? "good" : "bad"}">${TRAITS[t].n}</b> — ${gl(TRAITS[t].d)}</div>`).join("")}</div>
       ${heroStatsBlockHTML(h, st)}
-      <p class="tiny dim" style="margin:6px 0 0">Rangs préférés : ${C.rk.join(", ")} · Armure ${C.armor}</p>
+      <p class="tiny dim" style="margin:6px 0 0">Rangs préférés : ${C.rk.join(", ")} · ${ARMOR_N[C.armor] || "Armure"}</p>
     </div></div>
     ${questMarkHTML(h)}
     <h3 style="margin-top:12px">Compétences <span class="tiny dim" style="font-family:var(--f-body)">— en doré, les 4 équipées au départ</span></h3>

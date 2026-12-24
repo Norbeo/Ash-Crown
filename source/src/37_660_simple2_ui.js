@@ -70,7 +70,7 @@ function recruitBest() {
 }
 { const ob = openBuilding; openBuilding = function (k) { const r = ob.apply(this, arguments);
     try { const box = $("#modal .box"); if (!box) return r;
-      if (k === "taverne" && UI.tavTab === "rec" && S.recruits.length > 1) { const B = recruitBest(), btn = B && box.querySelector(`[data-a="recruit"][data-v="${B.i}"]`), c = btn && btn.closest(".reccard"); if (c) { c.classList.add("sel"); (c.querySelector("canvas") || c.firstChild).insertAdjacentHTML("afterend", `<div class="recwhy">★ ${B.why}</div>`); c.parentElement.prepend(c); } }
+      if (k === "taverne" && UI.tavTab === "rec" && S.recruits.length > 1) { const B = recruitBest(), btn = B && box.querySelector(`[data-a="recruit"][data-v="${B.i}"]`), c = btn && btn.closest(".reccard"); if (c) { c.classList.add("sel"); btn.classList.add("main"); (c.querySelector("canvas") || c.firstChild).insertAdjacentHTML("afterend", `<div class="recwhy">★ ${B.why}</div>`); c.parentElement.prepend(c); } }
       const mo = k === "taverne" && box.querySelector("[data-month]"), tb = mo && mo.nextElementSibling; if (tb && tb.classList.contains("tabs")) tb.after(mo); // les onglets restent en haut
       if (k === "menagerie") box.classList.add("petbox"); else box.classList.remove("petbox");
     } catch (e) { console.warn("taverne", e); } return r; }; }

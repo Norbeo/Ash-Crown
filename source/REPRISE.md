@@ -6,7 +6,7 @@
 > Attache le dépôt, clone-le dans `/home/claude/ash-crown`, puis lis **en entier** `CLAUDE.md` (surtout les sections de décembre 2026) et `source/REPRISE.md` avant de toucher à quoi que ce soit. Réponds toujours en français.
 > Ce que je veux modifier : …
 
-## 2. État au 24 décembre 2026 (v0.288)
+## 2. État au 25 décembre 2026 (v0.289)
 
 - Jeu complet : 15 classes (paliers I–V + 2 voies VI–X chacune), 20 chapitres + l'Abîme, 63 compagnons, cycles de nouvelle partie, Bastion à 7 bâtiments. Illustrations en haute résolution (v0.279).
 - Interface simplifiée (v0.280 à v0.284) : une seule action évidente par écran, le détail replié, aucune mécanique de pression. Butin unique au Bastion, Forge par héros, relique au choix après chaque élite, fiche du gardien courte, veillée « Faire au mieux ».
@@ -15,6 +15,7 @@
 
 - Poses de combat animées (v0.286) : héros, monstres et compagnons, sans illustration de plus. Bras articulés, épaule et coude (v0.287), pour toutes les classes qui tiennent leur arme bras pendant. Les 225 illustrations ont été contrôlées une par une (v0.288, `test/tour/all.js`).
 - Combat stable (v0.288) : barre du bas de hauteur fixe, récit de l'action pendant le tour des autres, textes sans chevauchement. Cartes de la Ménagerie et de la Taverne à un seul bouton, « Voir la suite » dans les longues listes.
+- Interface (v0.289) : un seul écran « Butin » (récompenses, objectifs, défis, saison, collections), Archives en table des matières, cadres allégés avec un seul bouton rouge par écran, textes agrandis, vraie mise en page sur PC, premier Bastion éclairé.
 
 ### Monstres refaits avec Canva
 - **Rien n'est intégré sans l'accord de l'utilisateur.**

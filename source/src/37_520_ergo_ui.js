@@ -1,4 +1,4 @@
-// Ergonomie (21 nov.) : Forge en 3 onglets, Carnet en 3 groupes, bâtiments débloqués pas à pas, défi sans doublon, appui long sur les compétences
+// Ergonomie (21 nov.) : Forge en 3 onglets, bâtiments débloqués pas à pas, défi sans doublon, appui long sur les compétences
 
 // 1 · Forge : Forger / Inventaire / Améliorer — l'amélioration regroupe Équipement, Bibelots, Panoplies, Gemmes
 { const ob = openBuilding; openBuilding = function (k, tab) { const r = ob.apply(this, arguments);
@@ -11,16 +11,6 @@
       const ntr = S.inv.filter(it => it.kind === "tr").length, ng = Object.values(S.gems || {}).reduce((x, y) => x + y, 0);
       sub.innerHTML = [["up", "up", "Équipement"], ["tr", "ring", `Bibelots (${ntr})`], ["sets", "link", "Panoplies"], ["gems", "gem", `Gemmes (${ng})`]].map(([v, ic, n]) => `<button class="btn sm ${cur === v ? "on" : ""}" data-a="bldTab" data-v="forge:${v}">${ico(ic)}${n}</button>`).join("");
       bar.after(sub); try { gateScan(sub); } catch (e) { } }
-  } } catch (e) { }
-  return r; }; }
-
-// 2 · Carnet : 3 groupes (Chaque jour · Progression · Collections), sous-onglets du groupe ouvert
-const CARNET_GROUPS = [["day", "coin", "Chaque jour", ["login", "orders", "hunt"]], ["prog", "star", "Progression", ["pass", "stars", "rec"]], ["coll", "book", "Collections", ["coll"]]];
-{ const c0 = ACT.carnet; ACT.carnet = function (tab) { const r = c0.apply(this, arguments);
-  try { const bar = [...document.querySelectorAll("#modal .tabs")].find(t => t.querySelector('[data-a="carnet"]')); if (bar) {
-    const cur = UI.carnetTab || "login", G = CARNET_GROUPS.find(g => g[3].includes(cur)) || CARNET_GROUPS[0], btns = {}; bar.querySelectorAll('[data-a="carnet"]').forEach(b => btns[b.dataset.v] = b);
-    const main = document.createElement("div"); main.className = "tabs"; main.innerHTML = CARNET_GROUPS.map(g => `<button class="btn sm ${g === G ? "on" : ""}" data-a="carnet" data-v="${g[3][0]}">${ico(g[1])}${g[2]}</button>`).join("");
-    bar.before(main); bar.innerHTML = ""; bar.classList.add("fsub"); if (G[3].length > 1) G[3].forEach(k => btns[k] && bar.appendChild(btns[k])); else bar.remove();
   } } catch (e) { }
   return r; }; }
 

@@ -11,7 +11,7 @@ const CALM = { until: 0 };
     const txt = L.map(x => String(x.t || "").replace(/<[^>]+>/g, "")); let gold = 0, sh = 0;
     for (const t of txt) { const g = t.match(/\+([\d\s  ]+)\s*or/); if (g) gold += +g[1].replace(/\D/g, ""); const e = t.match(/\+(\d+)\s*éclat/); if (e) sh += +e[1]; }
     const ups = I && I.out ? I.out.filter(o => o.up).length : 0, bits = [];
-    if (gold) bits.push(`${ico("coin", "#e8c060", 14)} +${fmt(gold)}`); if (sh) bits.push(`${ico("shard", "#c090ff", 14)} +${sh}`); if (ups) bits.push(`${ico("up")} ${ups} héros plus forts`);
+    if (gold) bits.push(`${ico("coin", "#e8c060", 14)} +${fmt(gold)}`); if (sh) bits.push(`${ico("shard", "#c090ff", 14)} +${sh}`); if (ups) bits.push(`${ico("up")} ${ups} héros plus fort${ups > 1 ? "s" : ""}`);
     if (!bits.length) bits.push(`${L.length} nouvelle${L.length > 1 ? "s" : ""}`);
     const d = document.createElement("div"); d.className = "calmret"; const away = !!I || L.some(x => x && x.away); // une vraie absence (et non une partie neuve ou une simple connexion du jour)
     d.innerHTML = `<span class="ct">${away ? "Pendant votre absence" : "Récompenses du jour"}</span><span class="cb">${bits.join('<i class="sep">·</i>')}</span>`;

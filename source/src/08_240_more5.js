@@ -51,8 +51,8 @@ function bossRecordAfter(run, B) { if (!B || B.over !== "win") return null; cons
 function colCounts() {
   const allMon = Object.keys(MONSTERS).filter(k => !MONSTERS[k].variantOf), seen = Object.keys((S.seen || {}).monsters || {}).filter(k => MONSTERS[k] && !MONSTERS[k].variantOf).length;
   const pets = Object.keys(PETS).length, own = ((S.pets || {}).owned || []).length;
-  const uq = typeof UNIQ !== "undefined" ? Object.keys(UNIQ).length : 0, uqGot = Object.keys(S.uniqs || {}).length;
-  return { bestiaire: [seen, allMon.length], compagnons: [own, pets], uniques: [uqGot, uq || 1], gardiens: [Object.keys(S.trophies || {}).length, ALL_BOSSES.filter(k => !MONSTERS[k].variantOf).length] };
+  const uq = uniqKeys().length, T = uniqTally(), uqGot = uniqKeys().filter(k => T[k]).length, base = k => (MONSTERS[k] && MONSTERS[k].variantOf) || k;
+  return { bestiaire: [seen, allMon.length], compagnons: [own, pets], uniques: [uqGot, uq || 1], gardiens: [new Set(Object.keys(S.trophies || {}).map(base)).size, ALL_BOSSES.filter(k => !MONSTERS[k].variantOf).length] };
 }
 const COL_N = { bestiaire: "Bestiaire", compagnons: "Ménagerie", uniques: "Objets uniques", gardiens: "Trophées de gardiens" };
 const COL_STEPS = [25, 50, 75, 100];

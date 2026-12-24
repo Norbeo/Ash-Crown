@@ -8,7 +8,7 @@ function ulAdv() { try { return advLevel(); } catch (e) { return 1; } }
 const GATES = [
   { k: "panel", n: "Tableau du Bastion", d: "Défis du jour, expédition du jour et défi de la semaine.", ok: () => ulRuns() >= 1, acts: ["hubPanel", "dailyRun"] },
   { k: "upgrade", n: "Améliorer l'équipement", d: "À la Forge, renforcez une arme ou une armure contre de l'or (+1, +2…).", ok: () => ulRuns() >= 2, acts: ["bldTab:forge:up"] },
-  { k: "carnet", n: "Le Carnet", d: "Connexion quotidienne, passe de saison, chasses et album : des récompenses à récupérer d'un toucher.", ok: () => ulRuns() >= 2, acts: ["carnet"] },
+  { k: "carnet", n: "La saison", d: "Passe de saison, commandes, chasses et album : tout se trouve dans le Butin.", ok: () => ulRuns() >= 2, acts: ["carnet"] },
   { k: "quick", n: "Départ rapide", d: "Relancez une expédition avec la même compagnie en un toucher.", ok: () => ulRuns() >= 2, acts: ["quickStart"] },
   { k: "expeopts", n: "Options d'expédition", d: "Serments, nuit, difficulté : de quoi corser une expédition contre plus de butin.", ok: () => ulRuns() >= 2, acts: ["expePane:opts"] },
   { k: "merchant", n: "Le marchand ambulant", d: "Chaque jour, un marchand passe au Bastion : achat et revente d'objets.", ok: () => ulRuns() >= 3, acts: ["merchant"] },

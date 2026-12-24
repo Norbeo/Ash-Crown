@@ -1,10 +1,8 @@
 /* Carnet du Bastion : connexion, passe de saison, commandes, chasse, constellations, collections, records.
    Salles secrètes, roue du butin (jackpot), records battus au bilan, critiques et fins de gardien spectaculaires. */
-const CARNET_TABS = [["login", "coin", "Connexion"], ["pass", "star", "Saison"], ["orders", "anvil", "Commandes"], ["hunt", "skull", "Chasse"], ["stars", "star", "Constellations"], ["coll", "book", "Collections"], ["rec", "trophy", "Records"]];
 function carnetBadge() { try { const A = AD(); loginTick(); ordersTick(); huntTick(); let n = 0; if (A.login.claimed !== A.login.last) n++; const P = A.pass; for (let l = 1; l <= passLvl(); l++) if (!P.got.includes(l)) { n++; break; } if (huntDone() && !A.hunt.chest) n++; if (starSpent() < starPoints()) n++; return n; } catch (e) { return 0; } }
 { const hr = hubRailHTML; hubRailHTML = function () { const b = carnetBadge(); return hr.apply(this, arguments).replace(/<\/div>\s*$/, `<button class="hrail" data-a="carnet" title="Carnet">${ico("book", "#e8c878", 22)}<span>Carnet</span>${b ? `<i>${b}</i>` : ""}</button></div>`); }; }
 ACT.carnet = tab => { UI.carnetTab = tab || UI.carnetTab || "login"; const t = UI.carnetTab, A = AD(); loginTick(); ordersTick(); huntTick();
-  const tabs = `<div class="tabs" style="flex-wrap:wrap">${CARNET_TABS.map(([k, ic, n]) => `<button class="btn sm ${t === k ? "on" : ""}" data-a="carnet" data-v="${k}">${ico(ic)}${n}</button>`).join("")}</div>`;
   let b = "";
   if (t === "login") { const L = A.login, ready = L.claimed !== L.last;
     b = `<p class="lore">Chaque jour de jeu avance d'une case : la récompense grandit jusqu'au septième jour, qui offre une pièce de panoplie Légendaire. Un jour d'absence ne fait rien perdre : vous reprenez où vous en étiez.</p><div class="grid" style="--min:96px">${[1, 2, 3, 4, 5, 6, 7].map(d => { const R = loginReward(d), cur = d === L.streak, past = d < L.streak || (cur && !ready);
@@ -27,7 +25,7 @@ ACT.carnet = tab => { UI.carnetTab = tab || UI.carnetTab || "login"; const t = U
   if (t === "rec") { const R = A.rec, w = adWeek();
     const row = (n, v) => `<div>${n} <b>${v == null ? "—" : v}</b></div>`;
     b = `<p class="lore">Vos plus hauts faits. Chaque record battu s'annonce au bilan d'expédition.</p><div class="statgrid">${row("Plus gros coup", R.hit ? fmt(R.hit) : null)}${row("Gardien le plus rapide", R.fast ? R.fast + " tours" : null)}${row("Plus longue série", R.streak)}${row("Profondeur de l'Abîme", R.abyss)}${row("Série actuelle", A.streak)}${row("Défi de la semaine", A.weekBest[w] ? fmt(A.weekBest[w]) + " pts" : null)}</div><p class="tiny dim" style="margin-top:8px">Le défi de la semaine est noté : ennemis abattus, or, combats, victoire, moins les héros tombés. Battez votre meilleur score avant lundi.</p>`; }
-  modal(`<h2>${ico("book", "#e8c878")} Carnet du Bastion</h2>${tabs}${b}`, { wide: 1 }); };
+  const T = CARNET_TITLE[t] || CARNET_TITLE.login; modal(`<h2>${ico(T[0], "#e8c878")} ${T[1]}</h2>${b}`, { wide: 1 }); }; // titres : 37_710
 ACT.loginClaim = () => { const R = loginClaim(); if (!R) return; sfx("coin"); toast(`Jour ${AD().login.streak} : +${fmt(R.gold)} or${R.shards ? ` · +${R.shards} éclats` : ""}${R.item ? ` · <b class="rar${R.item.rar}">${gearName(R.item)}</b>` : ""}`, "good"); save(); renderHud(); ACT.carnet("login"); };
 ACT.passClaim = l => { const R = passClaim(+l); if (!R) return; sfx("coin"); toast(`Palier ${l} : ${R.n}${R.gold ? ` +${fmt(R.gold)} or` : ""}${R.it ? ` · <b class="rar${R.it.rar}">${gearName(R.it)}</b>` : ""}`, "good"); save(); renderHud(); ACT.carnet("pass"); };
 ACT.orderGo = j => { if (!orderDeliver(+j)) return toast("Ressources insuffisantes.", "bad"); sfx("forge"); toast("Commande livrée : bonus actif pour vos prochaines expéditions.", "good"); save(); renderHud(); ACT.carnet("orders"); };
@@ -35,7 +33,7 @@ ACT.huntClaim = () => { const R = huntClaim(); if (!R) return; sfx("level"); toa
 ACT.starBuy = k => { if (!starBuy(k)) return; sfx("level"); save(); ACT.carnet("stars"); };
 ACT.albumClaim = r => { const R = albumClaim(r); if (!R) return; sfx("level"); toast(`Page complète : +${fmt(R.gold)} or · +${R.shards} éclats · +${R.ptome} tomes de compagnon`, "epic"); save(); renderHud(); ACT.carnet("coll"); };
 // le Carnet s'ouvre de lui-même à la première visite du jour si la récompense de connexion attend
-{ const bm = SCREENS.bastion.mount; SCREENS.bastion.mount = function () { const r = bm && bm.apply(this, arguments); try { const L = AD().login; loginTick(); if (L.claimed !== L.last && !UI._carnetAuto && !S.run) { UI._carnetAuto = 1; setTimeout(() => { if ($("#modal").hidden && UI.screen === "bastion") ACT.carnet("login"); }, 900); } } catch (e) { } return r; }; }
+{ const bm = SCREENS.bastion.mount; SCREENS.bastion.mount = function () { const r = bm && bm.apply(this, arguments); try { const L = AD().login; loginTick(); if (L.claimed !== L.last && !UI._carnetAuto && !S.run) { UI._carnetAuto = 1; setTimeout(() => { if ($("#modal").hidden && UI.screen === "bastion") ACT.butin(); }, 900); } } catch (e) { } return r; }; }
 
 // ── Salles secrètes : porte murée ──
 { const rn = resolveNode; resolveNode = function (n) { const run = S.run; if (!n || !n.secret || n.secretSeen || !run) return rn.apply(this, arguments); n.secretSeen = 1; const args = arguments, self = this, k = AD().keys;

@@ -8,7 +8,7 @@ function cbRestHTML() {
   const T = CB.B && out.length < 2 && TERRAINS[CB.B.terrain];
   return `<div class="cbr-w">${who}</div>` + (T ? `<div class="cbr-l w">${ico(T.ic, "#e8c878", 13)} <b>${T.n}</b> : ${T.d}</div>` : "") + out.slice(-3).map(o => `<div class="cbr-l">${o.h}${o.more ? " …" : ""}</div>`).join("");
 }
-function cbRest() { const d = $("#cb-desc"), bar = $("#cbar"); if (d && bar && bar.classList.contains("cbrest")) d.innerHTML = cbRestHTML(); }
+function cbRest() { const d = $("#cb-desc"), bar = $("#cbar"); if (d && bar && bar.classList.contains("cbrest")) d.innerHTML = frTypo(cbRestHTML()); }
 // hauteur réservée : elle ne fait que grandir au cours d'un combat, et sert de départ au suivant
 const cbKeepK = () => SC.w + "x" + SC.h + (CB.moreOpen ? "+" : "");
 function cbKeep() {

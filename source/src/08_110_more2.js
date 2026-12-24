@@ -54,7 +54,7 @@ const COLL_ACH = [
   { id: "coll_mythes5", n: "Récits d'avant", d: "Recruter cinq Mythes.", gold: 2500, shards: 5, ok: () => typeof MYTHS !== "undefined" && MYTHS.filter(m => (S.legends || {})[m.id]).length >= 5 },
   { id: "coll_variantes", n: "Quatre visages", d: "Vaincre les quatre variantes d'un même gardien.", gold: 2000, shards: 5, ok: () => Object.values(bossVariantGroups()).some(L => L.every(k => (S.beaten || {})[k])) },
   { id: "coll_variantes34", n: "Chasseur de variantes", d: "Vaincre 34 variantes de gardiens.", gold: 5000, shards: 8, ok: () => variantsBeaten() >= 34 },
-  { id: "coll_uniques", n: "Reliquaire", d: "Obtenir dix objets uniques de gardiens différents.", gold: 3000, shards: 6, ok: () => Object.keys(S.uniqs || {}).length >= 10 },
+  { id: "coll_uniques", n: "Reliquaire", d: "Obtenir dix objets uniques de gardiens différents.", gold: 3000, shards: 6, ok: () => Object.keys(uniqTally()).length >= 10 },
   { id: "coll_absolus", n: "Au-delà de l'absolu", d: "Vaincre dix gardiens Absolus.", gold: 5000, shards: 8, ok: () => (S.absolu || 0) >= 10 },
   { id: "coll_compagnons", n: "Arche", d: "Posséder 30 compagnons.", gold: 2500, shards: 5, ok: () => ((S.pets && S.pets.owned) || []).length >= 30 },
 ];
@@ -75,6 +75,9 @@ function collAchCheck() { const got = []; for (const A of COLL_ACH) { try { if (
     if (it && it.kind === "tr" && TRINKETS[key]) { it.key = key; it.rar = Math.max(4, it.rar); it.rarT = it.rar; } return it; }; }
 // les variantes de gardien laissent l'objet unique de leur gardien d'origine
 if (typeof UNIQ !== "undefined") for (const k of Object.keys(MONSTERS)) { const b = MONSTERS[k].variantOf; if (b && UNIQ[b] && !UNIQ[k]) UNIQ[k] = UNIQ[b]; }
+// un objet unique par gardien d'origine : une variante laisse le même, elle ne compte pas à part
+const uniqKeys = () => Object.keys(UNIQ).filter(k => MONSTERS[k] && !MONSTERS[k].variantOf);
+function uniqTally() { const T = {}, U = S.uniqs || {}; for (const k in U) { const b = (MONSTERS[k] && MONSTERS[k].variantOf) || k; T[b] = (T[b] || 0) + U[k]; } return T; }
 
 // ── Gravure de panoplie (Forge) : comme l'enchantement, on choisit la panoplie gravée sur un objet Légendaire ou mieux ──
 function engraveCost(it) { return { gold: 400 * (it.tier || 1) + 250 * Math.max(0, it.rar - 3), shards: Math.max(2, it.rar - 2) }; }

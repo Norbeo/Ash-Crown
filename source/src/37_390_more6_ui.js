@@ -29,8 +29,7 @@ function bldNote(k) {
 // ── Carte d'expédition : meilleure trouvaille ──
 { const mh = SCREENS.map.html; SCREENS.map.html = function () { let h = mh.apply(this, arguments); const run = S.run;
     try { if (run && run.loot.length) { const best = run.loot.reduce((a, it) => !a || it.rar > a.rar || (it.rar === a.rar && (it.tier || 0) > (a.tier || 0)) ? it : a, null);
-      const tag = `<span class="tag" style="cursor:pointer" data-a="runBag" title="Meilleure trouvaille : ${esc(gearName(best))}">${ico("star", "#e8c878")}<b class="rar${best.rar}">${RARITY[best.rar].n}</b></span>`;
-      h = h.replace(/(data-a="runBag" title="Butin : voir et équiper">[\s\S]*?<\/span>)/, "$1" + tag); } } catch (e) { }
+      h = h.replace('data-a="runBag" title="Butin : voir et équiper">', `data-a="runBag" title="Butin — meilleure trouvaille : ${esc(gearName(best))} (${RARITY[best.rar].n})"><i class="bestdot" style="background:${RARITY[best.rar].c}"></i>`); } } catch (e) { }
     return h; }; }
 
 // ── Options : texte agrandi, lettres de rareté ──

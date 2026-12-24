@@ -1,12 +1,7 @@
 // ── Améliorations du 6 nov. (matin), interface ──
 const insertAfterLore = (html) => { const box = $("#modal .box"); if (!box) return; const p = box.querySelector("p.lore") || box.querySelector("h2"); if (p) p.insertAdjacentHTML("afterend", html); };
 
-// 1 · ordres tactiques dans le briefing du gardien
-if (typeof bossBriefing === "function") { const bb0 = bossBriefing; bossBriefing = (run, n, v) => {
-  bb0(run, n, v); const box = $("#modal .box"); if (!box) return; const go = box.querySelector('[data-a="bossGo"]'); if (!go) return;
-  const enc = genEncounter(run, n), b = enc.find(e => MONSTERS[e.key] && MONSTERS[e.key].boss);
-  go.closest(".row").insertAdjacentHTML("beforebegin", `<h3 style="margin-top:10px">${ico("banner", "#e8c878", 15)} Ordre tactique</h3><div class="row" style="gap:6px;flex-wrap:wrap">${Object.entries(ORDERS).map(([k, O]) => `<button class="btn sm ${run.order === k ? "gold" : "ghost"}" data-a="setOrder" data-v="${k}|${v}" ${tipAttr(O.n, O.d)}>${O.n}</button>`).join("")}</div><p class="tiny dim">${run.order ? ORDERS[run.order].d : "Aucun ordre : le groupe se bat comme d'habitude."}${b && (MONSTERS[b.key].elite || MONSTERS[b.key].boss) ? " · Les gardiens ont souvent un point faible : trois coups critiques le brisent." : ""}</p>`);
-}; }
+// 1 · ordres tactiques : boutons dans la fiche du gardien (37_680_expe3_ui.js)
 ACT.setOrder = x => { const [k, v] = x.split("|"), run = S.run; if (!run) return; run.order = run.order === k ? null : k; save(); const [c, i] = v.split(":").map(Number); bossBriefing(run, run.map[c][i], v); };
 
 // 2 · 4 · points faibles et défi annoncés au début du combat

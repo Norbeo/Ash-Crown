@@ -32,7 +32,7 @@ function cbLayout() {
   const pos = {};
   if (!port) {
     const mid = W / 2, gap = Math.min(W / 10, H * .27), gy = H * .86;
-    CB.scale = Math.min(H * .44 / 200, gap / 84); CB.ground = gy; CB.hScale = null;
+    CB.scale = Math.min(H * .475 / 200, gap / 84); CB.ground = gy; CB.hScale = null;
     let r = 1; for (const u of B.heroes) { pos[u.uid] = [mid - gap * .85 - gap * (r - 1), gy]; r += 1; }
     r = 1; for (const u of B.enemies) { const s = u.sz || 1; pos[u.uid] = [mid + gap * .85 + gap * (r - 1 + (s - 1) / 2), gy]; r += s; }
   } else {
@@ -58,7 +58,13 @@ SCREENS.combat = {
   leave: () => { CB.B = null; CB.resolve = null; { const ci = $("#cbinfo"); if (ci) ci.remove(); } const c = $("#coach"); if (c) c.remove(); UI.coach = null; document.querySelectorAll(".coachon").forEach(e => e.classList.remove("coachon")); },
   resize: () => { if (CB.B) { const re = () => { if (!CB.B) return; CB.barH = $("#cbar") ? $("#cbar").offsetHeight + 6 : 150; CB.hudR = null; cbLayout(); }; re(); setTimeout(re, 120); setTimeout(re, 450); setTimeout(re, 900); } }, // la rotation du téléphone change la barre du bas après coup
 };
+// la barre du bas change de hauteur après coup (description, ultime prêt, « Plus ») : le décor et les barres de vie remontent avec elle
+function cbWatchBar() {
+  const bar = $("#cbar"); if (!bar || typeof ResizeObserver === "undefined") return; if (CB.ro) CB.ro.disconnect();
+  CB.ro = new ResizeObserver(() => { if (!CB.B || !bar.isConnected) return; const h = Math.round(bar.getBoundingClientRect().height) + 6; if (Math.abs(h - CB.barH) > 3) { CB.barH = h; CB.hudR = null; cbLayout(); } }); CB.ro.observe(bar);
+}
 async function startCombat(node) {
+  cbWatchBar();
   const run = S.run;
   const enc = genEncounter(run, node);
   if (typeof retrySnap === "function") retrySnap(node); // seconde chance : état avant le combat
@@ -166,7 +172,7 @@ function selectSkill(sk) {
   const t = sk.t || "e";
   const d = $("#cb-desc"), mini = skMini() && !CB.descOpen;
   d.classList.toggle("mini", mini);
-  d.innerHTML = `<div class="sdh"><span class="sdi">${ico(sk.ic, sk.isUlt ? "#ff9a4a" : "#e8d8b8")}</span><b class="sdn">${sk.n}</b>${sk.isUlt ? '<span class="tag sdult">Ultime</span>' : ""}<span class="sdr">${sk.use ? `<span class="sdl">Depuis</span>${rankPips(sk.use)}` : ""}${sk.use && (t === "e" || t === "ae") && sk.at ? `<span class="sdl">Cible</span>${rankPips(null, sk.at).replace(/^ /, "").replace('<span class="pips" title="Rangs"><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>', "")}` : ""}</span></div><span class="small one sdt">${skillText(sk, u)}</span>${mini ? "" : `<br><span class="tiny dim">${t === "e" || t === "a" ? "Touchez une cible en surbrillance." : "Touchez une cible en surbrillance (ou la compétence à nouveau) pour lancer."}</span>`}`;
+  d.innerHTML = `<div class="sdh"><span class="sdi">${ico(sk.ic, sk.isUlt ? "#ff9a4a" : "#e8d8b8")}</span><b class="sdn">${sk.n}</b>${sk.isUlt ? '<span class="tag sdult">Ultime</span>' : ""}<span class="sdr">${sk.use ? `<span class="sdl">Depuis</span>${rankPips(sk.use)}` : ""}${sk.use && (t === "e" || t === "ae") && sk.at ? `<span class="sdl">Cible</span>${rankPips(null, sk.at).replace(/^ /, "").replace('<span class="pips" title="Rangs"><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>', "")}` : ""}</span></div><span class="small one sdt">${skillText(sk, u)}</span>${mini || (S.stats.runs || 0) > 3 ? "" : `<br><span class="tiny dim">${t === "e" || t === "a" ? "Touchez une cible en surbrillance." : "Touchez une cible en surbrillance (ou la compétence à nouveau) pour lancer."}</span>`}`;
   document.querySelectorAll("#cb-skills .sk").forEach(b => b.classList.toggle("on", b.dataset.v === sk.id));
   if (!mini) d.insertAdjacentHTML("beforeend", skillPreviewHTML(u, sk));
 }
@@ -384,7 +390,7 @@ function drawCombat(x, t, dt) {
   if (!SC.amb || SC.ambKind !== reg) { SC.amb = makeAmbient(REGION_AMB[reg] || "braises", 36, W, H); SC.ambKind = reg; }
   drawAmbient(x, SC.amb, t, dt);
   if (typeof drawCombatTint === "function") drawCombatTint(x, W, stH);
-  if (CB.port && B) { x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(0, stH * .5, W, 3); }
+  if (CB.port && B) { const y = stH * .5, g = x.createLinearGradient(0, y - 46, 0, y + 30); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.6, "rgba(0,0,0,.34)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, y - 46, W, 76); } // ombre douce sous les ennemis (avant : un trait qui coupait le décor)
   if (!B) { x.restore(); return; }
   // lumière de torche selon la lueur
   const lg = x.createRadialGradient(W * .3, stH * .7, 10, W * .3, stH * .7, W * .8); lg.addColorStop(0, `rgba(255,150,70,${.06 + B.light / 1000})`); lg.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = lg; x.fillRect(0, 0, W, stH);

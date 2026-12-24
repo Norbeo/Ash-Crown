@@ -44,7 +44,7 @@ function shortName(n) { const w = String(n || "").replace(/^(le|la|les|l')\s*/i,
 function deNom(N) { N = String(N || ""); return /^Le /.test(N) ? "du " + N.slice(3) : /^Les /.test(N) ? "des " + N.slice(4) : /^La /.test(N) ? "de la " + N.slice(3) : /^L'/.test(N) ? "de l'" + N.slice(2) : (/^[AEIOUÉÈÂ]/i.test(N) ? "d'" : "de ") + N; }
 
 // Nom court d'un monstre ou d'un gardien : jamais un simple adjectif ou un mot commun à plusieurs créatures (« Docteur Peste », « Feu follet », « Écho de guerrier », « Mère des Ronces »)
-function monShort(n) { let w = String(n || "").replace(/^(le |la |les |l')/i, ""); w = w.charAt(0).toUpperCase() + w.slice(1);
+function monShort(n) { let w = String(n || "").split(",")[0].replace(/^(le |la |les |l')/i, ""); w = w.charAt(0).toUpperCase() + w.slice(1);
   w = w.replace(/ (Sanglante?|Spectrale?|Ardente?|Abyssale?)$/, ""); // variante de gardien : le nom de la créature d'abord
   if (w.length <= 24) return w;
   const p = w.split(" "); let o = ""; for (const x of p) { if ((o + " " + x).trim().length > 22) break; o = (o + " " + x).trim(); }

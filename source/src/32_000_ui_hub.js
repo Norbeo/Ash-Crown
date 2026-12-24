@@ -206,7 +206,7 @@ function itemArt(it) {
   const wim = it.kind === "wpn" ? artImg("wpn_" + CLASSES[it.cls].wpn) : null, tim = it.kind === "tr" ? artImg("tr_" + trArtKey(it.key)) : null;
   const key = (it.kind === "tr" ? "tr|" + it.key + "|" + it.rar : [it.kind, it.cls, it.tier, it.rar, it.evo || ""].join("|")) + (bust || wim || tim ? "|i" : "");
   if (ITEM_ART[key]) return ITEM_ART[key];
-  const W = 160;
+  const W = 208; // 24 déc. : 58 px affichés × 3 de densité + marge
   let cv;
   try {
     if (wim) { // arme peinte : posée en diagonale, patine selon le palier, lueur selon la rareté
@@ -234,7 +234,7 @@ function itemArt(it) {
     } else return ""; // illustration pas encore chargée : slotHTML met l'icône en attendant
     // éclat de rareté discret
     if (it.rar >= 1) { const x = cv.getContext("2d"); x.save(); x.globalCompositeOperation = "destination-over"; const g = x.createRadialGradient(W / 2, W / 2, 4, W / 2, W / 2, W / 2); g.addColorStop(0, RARITY[it.rar].c + "50"); g.addColorStop(1, "#0000"); x.fillStyle = g; x.fillRect(0, 0, W, W); x.restore(); }
-    const url = ITEM_ART[key] = cv.toDataURL();
+    const url = ITEM_ART[key] = (typeof crisp === "function" ? crisp(cv, .3) : cv).toDataURL();
     return url;
   } catch (e) { return ITEM_ART[key] = ""; }
 }

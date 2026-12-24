@@ -17,7 +17,9 @@ const xpPaint = root => fillCanvases(root, (c, id) => { const p = id.split(":");
 // ── 1 · récompenses : ressources en jetons, expérience en barres, un seul conseil d'équipement par objet ──
 function lootAdviceHTML(it) {
   const run = S.run; if (!run || !run.loot.includes(it)) return "";
-  const hs = runEquipTargets(it); if (!hs.length) return `<div class="tiny dim">Personne dans le groupe ne peut le porter : il rentrera au Bastion.</div>`;
+  const hs = runEquipTargets(it); if (!hs.length) { // pas encore portable : dire pour qui et à partir de quel niveau
+    const w = S.heroes.filter(h => h.cls === it.cls && h.lvl < TIER_LVL[it.tier] && (!it.evo || !h.evo || h.evo === it.evo)).sort((x, y) => y.lvl - x.lvl)[0], g = S.heroes.find(h => canEquip(h, it) && !(S.run && S.run.party.includes(h.id)));
+    return `<div class="tiny ${w || g ? "gold" : "dim"}">${g ? `Pour ${esc(g.name.split(" ")[0])}, resté au Bastion.` : w ? `Pour ${esc(w.name.split(" ")[0])}, dès le niveau ${TIER_LVL[it.tier]} (encore ${TIER_LVL[it.tier] - w.lvl}).` : "Personne ne peut le porter pour l'instant : il rentrera au Bastion."}</div>`; }
   const rh = relicHooks(run), L = hs.map(h => ({ h, D: gearDelta(h, it, rh) })).sort((a, b) => b.D.score - a.D.score), B = L[0], best = B.D.score > 0;
   const pc = (n, v) => v >= .01 ? `<span class="chip up">${n} +${Math.round(v * 100)} %</span>` : "";
   const why = pc("Dégâts", B.D.dps || 0) + pc("Survie", B.D.surv || 0) || (B.D.old ? "" : `<span class="chip up">Emplacement libre</span>`);

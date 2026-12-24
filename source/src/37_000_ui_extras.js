@@ -595,14 +595,19 @@ function bossAdvice(M) {
 }
 function bossBriefing(run, n, v) {
   const enc = genEncounter(run, n), b = enc.find(e => MONSTERS[e.key] && MONSTERS[e.key].boss) || enc[0]; if (!b) { n.briefed = 1; return ACT.node(v); }
-  const M = MONSTERS[b.key], adds = enc.filter(e => e !== b).map(e => MONSTERS[e.key].n);
-  const lv = Math.round(runParty().reduce((a, h) => a + h.lvl, 0) / Math.max(1, runParty().length));
-  modal(`<h2>${ico("skull", "#e05050")} Gardien en vue</h2><div class="row" style="gap:12px;flex-wrap:wrap;align-items:flex-start"><div style="margin:0 auto">${canvasSlot("bb", 200, 220)}</div><div style="flex:1;min-width:220px">
-    <b class="gold" style="font-size:18px">${esc(M.n)}</b><div class="tiny dim">${M.tags.map(t => t === "impie" ? "impie" : t === "bete" ? "bête" : "humain").join(", ")}${adds.length ? " · escorté de " + adds.join(", ") : ""} · votre groupe : niveau ${lv}</div>
-    ${(M.sk || []).map(sk => `<div class="small" style="margin-top:4px">${ico(sk.heal ? "heal" : sk.summon ? "boom" : sk.t === "ae" ? "whirl" : "sword", "#e8b8a0", 13)} <b>${sk.n}</b> <span class="tiny dim">${skillText(sk, null)}</span></div>`).join("")}
-    ${M.phase ? `<div class="small bad" style="margin-top:6px">${ico("rage", "#ff6a4a", 13)} Sous ${Math.round(M.phase.at * 100)} % de PV : <i>${esc(M.phase.n)}</i></div>` : ""}</div></div>
-    <h3 style="margin-top:10px">Conseils</h3>${bossAdvice(M).map(([ic, t]) => `<div class="small" style="margin:3px 0">${ico(ic, "#e8c878", 13)} ${t}</div>`).join("")}
-    <div class="row" style="gap:8px;margin-top:12px"><button class="btn gold" style="flex:1" data-a="bossGo" data-v="${v}">${ico("swords")}Affronter</button><button class="btn ghost" style="flex:1" data-a="closeModal">Se préparer</button></div>`,
+  const M = MONSTERS[b.key], adds = enc.filter(e => e !== b).map(e => MONSTERS[e.key].n), P = runParty().filter(h => !run.fallen.includes(h.id));
+  const lv = Math.round(P.reduce((a, h) => a + h.lvl, 0) / Math.max(1, P.length)), rec = typeof recLevel === "function" ? recLevel(run.region, run.threat) : null, gap = rec == null ? 0 : lv - rec;
+  const rh = relicHooks(run), hurt = P.filter(h => h.hp != null && h.hp < heroStats(h, rh).hp * .6);
+  const mood = rec == null ? "" : gap >= 2 ? `<b class="good">Avantage à votre groupe</b>` : gap >= -1 ? `<b class="gold">Combat équilibré</b>` : gap >= -3 ? `<b class="warnc">Combat difficile</b>` : `<b class="bad">Très dangereux</b>`;
+  const O = run.order && ORDERS[run.order], tip = bossAdvice(M).slice(0, 2);
+  modal(`<div class="bbf"><div class="bbart">${canvasSlot("bb", 200, 220)}</div><h2>${esc(M.n)}</h2>
+    <p class="bbm">${mood}${rec != null ? `<span>groupe niv ${lv} · conseillé ${rec}</span>` : `<span>groupe niv ${lv}</span>`}</p>
+    ${hurt.length ? `<p class="small bad" style="text-align:center;margin:4px 0">${ico("heal", "#e86a5a", 14)} ${hurt.length > 1 ? hurt.length + " héros mal en point" : esc(hurt[0].name.split(" ")[0]) + " est mal en point"} : pensez aux potions en combat.</p>` : ""}
+    <div class="bbt">${tip.map(([ic, t]) => `<div>${ico(ic, "#e8c878", 18)}<span>${t}</span></div>`).join("")}</div>
+    <h3>Votre ordre</h3><div class="bbo">${Object.entries(ORDERS).map(([k, o]) => `<button class="btn sm ${run.order === k ? "gold" : "ghost"}" data-a="setOrder" data-v="${k}|${v}">${o.n}</button>`).join("")}</div><p class="tiny dim" style="text-align:center;min-height:1.4em">${O ? O.d : "Facultatif : un bonus pour ce combat."}</p>
+    <details class="lmore"><summary>Ses coups${adds.length ? " et son escorte" : ""}</summary>${(M.sk || []).map(sk => `<div class="small" style="margin-top:5px"><b>${sk.n}</b> <span class="tiny dim">${skillText(sk, null)}</span></div>`).join("")}
+      ${M.phase ? `<div class="small bad" style="margin-top:6px">Sous ${Math.round(M.phase.at * 100)} % de PV : <i>${esc(M.phase.n)}</i></div>` : ""}${adds.length ? `<div class="small" style="margin-top:6px">Escorte : ${adds.map(esc).join(", ")}</div>` : ""}</details></div>
+    <div class="row stickgo" style="justify-content:center"><button class="btn ghost" data-a="closeModal">Plus tard</button><button class="btn main" data-a="bossGo" data-v="${v}">${ico("swords")}Affronter</button></div>`,
     { wide: 1, mount: m => fillCanvases(m, c => paintMon(c, b.key)) });
 }
 ACT.bossGo = v => { const [c, i] = v.split(":").map(Number), n = S.run && S.run.map[c][i]; if (!n) return; n.briefed = 1; closeModal(); ACT.node(v); };

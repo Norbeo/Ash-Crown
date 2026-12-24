@@ -13,7 +13,8 @@ function artHas(n) { return ART_SET.has(n); }
 function artImg(n) {
   if (!ART_SET.has(n) || typeof Image === "undefined") return null;
   let e = PIC.img[n];
-  if (!e) { e = PIC.img[n] = { ok: 0 }; PIC.queue.unshift(n); artPump(); }
+  if (!e) { e = PIC.img[n] = { ok: 0, want: 1 }; PIC.queue.unshift(n); artPump(); }
+  else if (!e.ok && !e.want) { e.want = 1; if (!e.started) { const i = PIC.queue.indexOf(n); if (i >= 0) PIC.queue.splice(i, 1); PIC.queue.unshift(n); artPump(); } } // 24 déc. : l'image dont l'écran a besoin passe devant le préchargement
   return e.ok ? e.im : null;
 }
 // icônes regroupées dans la planche ui_atlas : découpées à la demande une fois la planche chargée
@@ -45,7 +46,7 @@ function artPump() {
       const af = itAtlasFile(n), A = PIC.img[af] || (PIC.img[af] = { ok: 0 }); (A.wait = A.wait || []).push(n); if (!A.started) PIC.queue.unshift(af); e.started = 1; continue; }
     e.started = 1; PIC.busy++;
     const im = new Image(); im.decoding = "async"; if (typeof window !== "undefined" && window.CC_PD) im.crossOrigin = "anonymous";
-    im.onload = () => { e.im = im; e.ok = 1; PIC.busy--; PIC.done++; if (n === "ui_atlas" && e.wait) { for (const w of e.wait.splice(0)) { atlasCut(w, PIC.img[w]); PIC.done++; } } if ((n === "it_atlas" || n.startsWith("hx_") || n.startsWith("mx_") || n.startsWith("px_")) && e.wait) { for (const w of e.wait.splice(0)) { itAtlasCut(w, PIC.img[w]); PIC.done++; } } artProgress(); artChanged(); artPump(); };
+    im.onload = () => { e.im = im; e.ok = 1; PIC.busy--; PIC.done++; if (n === "ui_atlas" && e.wait) { for (const w of e.wait.splice(0)) { atlasCut(w, PIC.img[w]); PIC.done++; } } if ((n === "it_atlas" || n.startsWith("hx_") || n.startsWith("mx_") || n.startsWith("px_")) && e.wait) { for (const w of e.wait.splice(0)) { itAtlasCut(w, PIC.img[w]); PIC.done++; } } artProgress(); if (e.want || /atlas$/.test(n)) artChanged(); artPump(); }; // préchargée sans être affichée : rien à repeindre
     im.onerror = () => { e.fail = 1; PIC.busy--; PIC.done++; artProgress(); artPump(); };
     im.src = "assets/" + n + ".webp" + (typeof window !== "undefined" && window.ART_V && window.ART_V[n] ? "?v=" + window.ART_V[n] : "");
   }

@@ -114,8 +114,9 @@ function restoreAllHTML() { const L = restorePlan(); if (!L.length) return "";
   const tot = L.reduce((a, x) => a + x.c, 0), n = k => L.filter(x => x.t === k).length;
   const parts = [n("heal") && `${n("heal")} blessure${n("heal") > 1 ? "s" : ""}`, n("calm") && `${n("calm")} stress`, n("curse") && `${n("curse")} larme${n("curse") > 1 ? "s" : ""} maudite${n("curse") > 1 ? "s" : ""}`, n("pet") && `${n("pet")} compagnon${n("pet") > 1 ? "s" : ""} blessé${n("pet") > 1 ? "s" : ""}`].filter(Boolean).join(" · ");
   return `<div class="card" style="cursor:default;margin:8px 0;border-color:#8ad06a66"><div class="row sp" style="gap:8px;flex-wrap:wrap"><div class="small">${ico("heart", "#8ad06a", 16)} <b>Soigner toute la compagnie</b><div class="tiny dim">${parts}</div></div><button class="btn sm ${S.gold >= tot ? "gold" : "ghost off"}" data-a="restoreAll">${fmt(tot)} or</button></div></div>`; }
+function restoreApply(L) { S.gold -= L.reduce((a, x) => a + x.c, 0); for (const x of L) { if (x.t === "heal") x.h.injured = 0; if (x.t === "calm") { x.h.stress = 0; if (x.h.affl && AFFLICTIONS[x.h.affl].bad) x.h.affl = null; } if (x.t === "curse") x.h.cursed = 0; if (x.t === "pet") delete S.petHurt[x.p]; } }
 ACT.restoreAll = () => { const L = restorePlan(), tot = L.reduce((a, x) => a + x.c, 0); if (!L.length) return; if (S.gold < tot) return toast("Pas assez d'or pour tout soigner.", "bad");
-  S.gold -= tot; for (const x of L) { if (x.t === "heal") x.h.injured = 0; if (x.t === "calm") { x.h.stress = 0; if (x.h.affl && AFFLICTIONS[x.h.affl].bad) x.h.affl = null; } if (x.t === "curse") x.h.cursed = 0; if (x.t === "pet") delete S.petHurt[x.p]; }
+  restoreApply(L);
   sfx("holy"); save(); renderHud(); toast(`Toute la compagnie est soignée (${L.length} soin${L.length > 1 ? "s" : ""}).`, "good"); openBuilding("chapelle"); };
 { const ob = openBuilding; openBuilding = function (k) { const r = ob.apply(this, arguments); if (k === "chapelle") try { insertAfterLore(restoreAllHTML()); } catch (e) { } return r; }; }
 { const bn = bldNote; bldNote = function (k) { return bn(k) || (k === "chapelle" && restorePlan().length > 0); }; }

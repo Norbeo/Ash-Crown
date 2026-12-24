@@ -907,4 +907,17 @@ body.coach1 #cb-skills{outline:none;box-shadow:none}
 .stickgo[hidden]{display:none!important}@media (min-width:701px){.shopb>.card:nth-of-type(1),.shopb>.shopim~p.small+.card{clear:both}}
 .eqcmp .chips>.tiny.dim{text-transform:none;letter-spacing:0;font-family:var(--f-body)}
 #cbar .skdesc:not(.mini)>br{display:none}#cbar .skdesc:not(.mini)>.tiny,#cbar .skdesc:not(.mini)>.sdt{display:block}
+/* premier combat : la consigne prend la place de la description, les héros et leurs PV restent visibles */
+.coachskip{background:none;border:0;color:#b8a888;font:inherit;font-size:13px;text-decoration:underline;padding:4px 2px;cursor:pointer}
+@media (orientation:portrait) and (max-width:700px){#coach.act.at-hero,#coach.act.at-bottom{bottom:calc(env(safe-area-inset-bottom) + 128px)}body.coach1 #cb-desc{visibility:hidden}#coach.act p.small{margin:4px 0 2px!important;font-size:15px}}
+@media (orientation:portrait) and (max-width:700px){#coach.at-bottom,#coach.at-hero{bottom:calc(env(safe-area-inset-bottom) + 128px)}body:has(#coach.at-bottom) #cb-desc,body:has(#coach.at-hero) #cb-desc{visibility:hidden}
+ .mphero .tiny b{font-family:var(--f-body)!important;font-size:13px!important;letter-spacing:-.01em;text-transform:none!important}}
+#vband{position:fixed;z-index:70;left:50%;top:calc(env(safe-area-inset-top) + 21%);transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;padding:12px 24px;width:max-content;max-width:94vw;pointer-events:none;color:#ffe9c0;font-size:16px;background:linear-gradient(90deg,#0000,#0d0906f2 18%,#0d0906f2 82%,#0000);border:solid #c8963c;border-width:1px 0;border-image:linear-gradient(90deg,#0000,#c8963c 30%,#c8963c 70%,#0000) 1;animation:vbin .35s cubic-bezier(.2,1.3,.4,1) both}
+#vband>i{font:700 20px var(--f-title);letter-spacing:.08em;color:#ffd27a;text-shadow:0 0 14px #ff8a2a88;width:100%;text-align:center}#vband>span{display:inline-flex;gap:5px;align-items:center}#vband>em{font-style:normal;color:#ffb050;font-size:14px}#vband>em.lost,.elanl.lost{color:#c87a6a}#vband.out{opacity:0;transform:translateX(-50%) translateY(-14px);transition:.45s}
+@keyframes vbin{from{opacity:0;transform:translateX(-50%) scale(.9)}}
+.elanl{text-align:center;color:#ffb050;font-size:14px;margin:0 0 8px}.tag.elan{cursor:pointer;gap:4px}.tag.elan b{color:#ffd27a}.tag.elan i{display:inline-block;width:5px;height:11px;border-radius:1px;background:#3a2a1c}.tag.elan i.on{background:linear-gradient(#ffd27a,#e07a20);box-shadow:0 0 5px #ff8a2a}
+@media (max-width:700px){body[data-scr=results] #hud .res:nth-of-type(n+3){display:none}}
+.ngq.heal{background:linear-gradient(#3a5a26,#1e3014)!important;border-color:#7ab05a!important}.ngq.heal b{color:#e6ffd0!important}
+body.immersion .maphud>.row.expr{display:flex!important}@media (orientation:landscape){.maphud>.row.expr{overflow-x:auto;flex:0 1 auto!important;min-width:0}}
+@media (max-height:500px){.relt em{display:none}.relt{padding:1px 5px!important}}
 </style>

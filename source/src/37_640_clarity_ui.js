@@ -10,7 +10,7 @@ for (const k in SCREENS) if (SCREENS[k] && SCREENS[k].html) { const h0 = SCREENS
 // ── barres d'expérience : avant → après, avec le reste à gagner quand le niveau est tout proche ──
 function xpRowHTML(h, gained, up) {
   const need = xpNeed(h.lvl), to = clamp(h.xp / need, 0, 1), from = up ? 0 : clamp((h.xp - (gained || 0)) / need, 0, 1), left = Math.ceil(need - h.xp);
-  return `<div class="xpr ${up ? "up" : ""}">${canvasSlot("xp:" + h.id, 40, 40)}<div class="xpb"><div class="row sp" style="flex-wrap:nowrap"><b>${esc(h.name.split(" ")[0])}</b><span class="tiny ${up ? "gold" : to >= .75 ? "good" : "dim"}">${up ? `Niveau ${h.lvl} !` : to >= .75 ? `encore ${fmt(left)} xp` : `niv. ${h.lvl}`}</span></div><div class="xpt"><i style="--a:${(from * 100).toFixed(1)}%;--b:${(to * 100).toFixed(1)}%"></i></div></div></div>`;
+  return `<div class="xpr ${up ? "up" : ""}">${canvasSlot("xp:" + h.id, 40, 40)}<div class="xpb"><div class="row sp" style="flex-wrap:nowrap"><b>${esc(h.name.split(" ")[0])}</b><span class="tiny ${up ? "gold" : to >= .75 ? "good" : "dim"}">${up ? `Niv. ${h.lvl} !` : to >= .75 ? `reste ${fmt(left)}` : `niv. ${h.lvl}`}</span></div><div class="xpt"><i style="--a:${(from * 100).toFixed(1)}%;--b:${(to * 100).toFixed(1)}%"></i></div></div></div>`;
 }
 const xpPaint = root => fillCanvases(root, (c, id) => { const p = id.split(":"); const h = heroById(p[1]); if (h) paintHero(c, h); });
 
@@ -101,7 +101,8 @@ const COACH_TIPS = {
     if (el && C) el.innerHTML = frTypo(el.innerHTML);
     // première étape : une attaque est toujours sélectionnée, même si c'est un soigneur qui commence
     if (C && C.act && CB.actor && CB.B && !(CB.sel && CB.sel.sk && ["e", "ae"].includes(CB.sel.sk.t || "e"))) { const sk = CB.actor.skills.find(k => (k.t || "e") === "e" && canUse(CB.B, CB.actor, k)); if (sk) selectSkill(sk); else if (el) { const q = el.querySelector("p"); if (q) q.innerHTML = "Votre compétence est déjà choisie. <b>Touchez un personnage cerclé.</b>"; } }
-    if (el && C && C.act) { const b = el.querySelector('[data-a="coachNext"]'); if (b) b.remove(); el.classList.add("act"); }
+    if (el && C && C.act) { const b = el.querySelector('[data-a="coachNext"]'); if (b) b.remove(); el.classList.add("act");
+      const sk = el.querySelector('[data-a="coachSkip"]'), hd = el.querySelector(".row.sp"); if (sk && hd) { const old = sk.closest(".row"); sk.className = "coachskip"; hd.appendChild(sk); if (old && old !== hd && !old.querySelector("button,.gl")) old.remove(); } } // une phrase, et « Passer » en petit
     document.body.classList.toggle("coach1", !!(C && C.act)); return r; }; }
 function coachTip(k) {
   if (!S || !S.tuto || UI.coach != null || $("#coach") || (S.tuto.tips = S.tuto.tips || {})[k]) return false; const T = COACH_TIPS[k]; S.tuto.tips[k] = 1; save();

@@ -6,7 +6,7 @@
 > Attache le dépôt, clone-le dans `/home/claude/ash-crown`, puis lis **en entier** `CLAUDE.md` (surtout les sections de décembre 2026) et `source/REPRISE.md` avant de toucher à quoi que ce soit. Réponds toujours en français.
 > Ce que je veux modifier : …
 
-## 2. État au 24 décembre 2026 (v0.284)
+## 2. État au 24 décembre 2026 (v0.285)
 
 - Jeu complet : 15 classes (paliers I–V + 2 voies VI–X chacune), 20 chapitres + l'Abîme, 63 compagnons, cycles de nouvelle partie, Bastion à 7 bâtiments. Illustrations en haute résolution (v0.279).
 - Interface simplifiée (v0.280 à v0.284) : une seule action évidente par écran, le détail replié, aucune mécanique de pression. Butin unique au Bastion, Forge par héros, relique au choix après chaque élite, fiche du gardien courte, veillée « Faire au mieux ».
@@ -14,9 +14,10 @@
 - Vanilla JS + Canvas 2D, PWA. Code dans `source/src/` (`NN_XXX_nom.js`, concaténé par ordre de nom : 00–08 logique testable sous node, 10–39 rendu et interface). `test/dups.js` refuse une fonction déclarée deux fois : envelopper ou modifier l'original.
 
 ### En attente
-- 18 monstres abîmés, coupés ou hors thème à refaire avec Canva, en deux planches 3×3. **Rien n'est intégré sans l'accord de l'utilisateur.**
-  - Planche A : générée (MAHeoy5yEKU, posée page 81 de `DAHcKJo9J4U`, recadrage (840,0,3000,2160) sur l'export 3840). Chérubin creux, L'Enfant de la Graine, Feu follet, Molosse de cendre, Vautour calciné, Courtisan masqué, Copiste aveugle, Harponneur calciné, Nymphe de sève.
-  - Planche B : à lancer au prochain « Go ». Bourreau de Morvaine, Chevalier de la Couronne, Horloger Fou, Chauve-souris des puits, Fondeur maudit, Cerf Pendu, Prêtre des profondeurs, Contremaître de fer, Père des Corbeaux.
+- Monstres refaits avec Canva. **Rien n'est intégré sans l'accord de l'utilisateur.**
+  - Planche A (MAHeoy5yEKU, page 81 de `DAHcKJo9J4U`) : 8 monstres intégrés ; L'Enfant de la Graine garde son image actuelle.
+  - Planche B (MAHepCh7cbA, page 82) : montrée le 24 déc., en attente de réponse. Bourreau de Morvaine, Chevalier de la Couronne, Horloger Fou, Chauve-souris des puits, Fondeur maudit (à retourner), Cerf Pendu, Prêtre des profondeurs, Contremaître de fer, Père des Corbeaux.
+  - Chaîne : `greycut.py` → `mkmon.py` → `cx1.py` (voir CLAUDE.md).
 - Après intégration d'un monstre : hauteur 800 (gardiens 1280), `cx.json`, cadrage de la tête dans `art/faces_fix.json` et `faces.json`, `flip.txt`.
 
 ## 3. Commandes

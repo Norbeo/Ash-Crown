@@ -6,7 +6,7 @@
 const EASY_RESTART = ["bourg", "foret"];
 function canEasyRestart() { return !!(S && S.run && CB.snap && EASY_RESTART.includes(S.run.region) && !S.ironman); }
 { const hub0 = ACT.cbHub; ACT.cbHub = function () { const r = hub0.apply(this, arguments);
-    if (canEasyRestart()) { const col = document.querySelector("#modal .col"); if (col && !col.querySelector('[data-a="cbRestart"]')) col.insertAdjacentHTML("afterbegin", `<button class="choice" data-a="cbRestart"><b>${ico("dice", "#e8c878", 14)} Recommencer ce combat</b><div class="tiny">Chapitres I et II : le combat repart de son début, sans aucune pénalité.</div></button>`); }
+    if (canEasyRestart()) { const col = document.querySelector("#modal .col"); if (col && !col.querySelector('[data-a="cbRestart"]')) col.insertAdjacentHTML("afterbegin", `<button class="btn choice" data-a="cbRestart"><b>${ico("dice", "#e8c878", 14)} Recommencer ce combat</b><div class="tiny">Chapitres I et II : le combat repart de son début, sans aucune pénalité.</div></button>`); }
     return r; }; }
 ACT.cbRestart = () => { if (!canEasyRestart()) return closeModal(); const snap = CB.snap, spec = CB.snapNode; closeModal();
   let S2 = null; try { S2 = JSON.parse(snap); } catch (e) { } if (!S2 || !S2.run) return;
@@ -100,7 +100,7 @@ function gSearchResults(q) { q = norm(q).trim(); if (q.length < 2) return []; co
   const seen = (S.seen && S.seen.monsters) || {}; let nm2 = 0; for (const k in seen) { const M = MONSTERS[k]; if (M && has(M.n) && nm2++ < 15) out.push({ g: "Créatures", n: esc(M.n), a: "gsMon", v: k }); }
   return out.slice(0, 80); }
 function gSearchList(q) { const R = gSearchResults(q); if (!R.length) return `<p class="small dim" style="text-align:center">${norm(q).trim().length < 2 ? "Tapez au moins deux lettres." : "Aucun résultat."}</p>`;
-  let g = "", s = ""; for (const r of R) { if (r.g !== g) { g = r.g; s += `<div class="tiny gold" style="margin:8px 0 3px;text-transform:uppercase;letter-spacing:.08em">${g}</div>`; } s += r.a ? `<button class="choice" style="padding:6px 10px;text-align:left" data-a="${r.a}" data-v="${r.v}">${r.n}</button>` : `<div class="card" style="cursor:default;padding:6px 10px">${r.n}</div>`; }
+  let g = "", s = ""; for (const r of R) { if (r.g !== g) { g = r.g; s += `<div class="tiny gold" style="margin:8px 0 3px;text-transform:uppercase;letter-spacing:.08em">${g}</div>`; } s += r.a ? `<button class="btn choice" style="padding:6px 10px;text-align:left" data-a="${r.a}" data-v="${r.v}">${r.n}</button>` : `<div class="card" style="cursor:default;padding:6px 10px">${r.n}</div>`; }
   return `<div class="col" style="gap:4px">${s}</div>`; }
 ACT.gSearch = () => { modal(`<h2>${SRCH_SVG} Rechercher</h2><input id="gsq" class="uk_input" type="search" autocomplete="off" placeholder="Héros, objet, terme, bâtiment, créature…" value="${esc(UI.gsq || "")}" style="width:100%;font-size:16px;padding:8px 10px;box-sizing:border-box"><div id="gsr" style="margin-top:6px">${gSearchList(UI.gsq || "")}</div>`);
   const i = $("#gsq"); if (!i) return; let t = 0; i.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { UI.gsq = i.value; const r = $("#gsr"); if (r) r.innerHTML = gSearchList(i.value); }, 120); }); setTimeout(() => { try { i.focus(); } catch (e) { } }, 60); };

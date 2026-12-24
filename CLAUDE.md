@@ -263,7 +263,15 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - `src/08_360_relicpick.js` + `src/37_680_expe3_ui.js` : relique garantie par élite (hors Abîme), choix parmi trois (`relicOffer`, `run.relicPend` gardé dans la sauvegarde, `relicResume`) ; carte auto et séries gardent le tirage simple (`relicManual`). Veillée : `vigilPlan`/`ACT.vigilAuto`. Fiche du gardien : `bossBriefing` (37_000), ordres compris.
 - `17_000` : `want` = image demandée par l'écran (passe en tête de file) ; `artChanged` ne repeint que pour elles. Marche entre salles : images reconstruites si le cache a été libéré, et suite automatique en secours.
 - `35_000` : `cbWatchBar` (ResizeObserver sur `#cbar`) : ne plus mesurer la barre à la main après un changement de contenu.
-- 18 monstres à refaire (Canva, planches A et B, voir la conversation) : ne rien intégrer sans l'accord de l'utilisateur. Planche A générée : MAHeoy5yEKU (cherubin_creux, enfant_graine, follet, chien_cendre, vautour_calcine, courtisan_masque, copiste_aveugle, harponneur, nymphe_seve). Planche B à lancer : bourreau_morvaine, chevalier_couronne, horloger_fou, chauve_souris, fondeur_maudit, cerf_pendu, pretre_abysses, contremaitre, pere_corbeaux.
+- Monstres refaits (Canva) : planche A (MAHeoy5yEKU) intégrée sauf L'Enfant de la Graine, gardé tel quel. Planche B (MAHepCh7cbA, page 82 de DAHcKJo9J4U) montrée à l'utilisateur, EN ATTENTE de son accord : bourreau_morvaine, chevalier_couronne, horloger_fou, chauve_souris, fondeur_maudit (à retourner), cerf_pendu, pretre_abysses, contremaitre, pere_corbeaux.
+- Chaîne pour une planche 3×3 sur fond gris : `art/pipeline/greycut.py planche.png dossier clé… [--marge 4]` (détourage par couleur du fond, fumées et flammes gardées translucides) → `mkmon.py dossier 800 clé…` (1280 pour un gardien) → `cx1.py mon_clé…` → cadrage de tête dans faces_fix.json et faces.json.
+
+## Rythme de l'expédition (24 déc. 2026, v0.285)
+- `src/08_370_elan.js` : élan (`run.elan`, `elanOf`, `ELAN_STEP` 5 %, `ELAN_MAX` 6), remis à zéro par une agonie ou une fuite ; `R.elan` dans la récompense.
+- `src/37_690_flow_ui.js` : `vband` (victoire sans butin ni niveau = bandeau, pas de fenêtre), `elanTagHTML` (même ligne que les reliques, `.expr`, visible en Immersion), `firstRunOnly` (veillée et ordres masqués à la 1re expédition), `healNeed`/`ACT.healGo` (« Soigner » dans l'objectif), `trainSpot` (« S'entraîner » si l'écart de niveau est ≥ 3).
+- Consignes (`#coach`) : à la place de la description des compétences en portrait. Événements de combat (`cevtShow`) sans compte à rebours.
+- Marche entre salles : point de départ du décor propre à chaque salle (`roadAt`), un tableau sur deux en miroir.
+- Test « nouveau joueur » : `test/tour/neuf.js <dossier> [pas]` joue une partie neuve avec de vrais touchers et capture chaque écran.
 
 ## Haute résolution (23 déc. 2026, v0.279)
 - Cause de la pixellisation : images réduites à 430–470 px de haut, décors dessinés en 1280 × 720 puis étirés, densité plafonnée à 2, sprites du Bastion / de la marche / du compagnon et vignettes dessinés sans la densité.

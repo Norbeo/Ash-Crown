@@ -119,7 +119,9 @@ function imgSprite(im, o) {
   x.restore();
   if (o.hue) { const cp = document.createElement("canvas"); cp.width = W; cp.height = H; cp.getContext("2d").drawImage(x.canvas, 0, 0); x.save(); x.globalCompositeOperation = "color"; x.fillStyle = o.hue; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "destination-in"; x.drawImage(cp, 0, 0); x.restore(); } // tenue : recoloration qui garde les ombres
   if (o.tint) { x.save(); x.globalCompositeOperation = "source-atop"; x.fillStyle = o.tint; x.fillRect(0, 0, W, H); x.restore(); }
-  cv.ax = ax; cv.ay = ay; cv.sc = sc; cv.art = 1; return cv;
+  cv.ax = ax; cv.ay = ay; cv.sc = sc; cv.art = 1;
+  if (o.nm) cv.rig = { nm: o.nm, key: o.key || o.hue || "", im, iw, ih, cx: o.flip ? 1 - (o.cx || .5) : o.cx || .5, flip: o.flip, hue: o.hue }; // poses de combat (35_020_pose_ui.js)
+  return cv;
 }
 // illustration d'un héros : sa voie d'évolution si elle est peinte, sinon son palier d'armure
 // l'illustration de la voie n'apparaît qu'avec une armure de palier VI (ascendante) ; avant, palier d'armure
@@ -135,13 +137,13 @@ function heroImgSprite(L, pose, sc, o = {}) {
   const nm = heroShownName(L);
   if (L.outfit && typeof chromaArt === "function") im = chromaArt(im, nm, L.outfit);
   const hurt = pose.lean < -.25 && pose.hx < 0, agony = pose.hy > 15;
-  return imgSprite(im, { sc, cx: ART_CX[nm], h: 182, maxW: 165, top: Math.min(HERO_TOP_MAX, ART_META[nm] || ART_META["hero_" + L.cls + "_t3"] || 0), flip: ART_FLIP.has(nm),
+  return imgSprite(im, { sc, nm, key: (L.outfit || "") + (L.tint || ""), cx: ART_CX[nm], h: 182, maxW: 165, top: Math.min(HERO_TOP_MAX, ART_META[nm] || ART_META["hero_" + L.cls + "_t3"] || 0), flip: ART_FLIP.has(nm),
     pose: Object.assign({}, pose, { agony, cast: pose.free || pose.aBs > 1.5 }), tint: o.tint || (agony ? "rgba(70,8,8,.38)" : hurt ? "rgba(160,20,20,.16)" : null), hue: L.tint || null });
 }
 function petImgSprite(id0, o, sc) {
   const P = PETS[id0], id = (P && P.artOf) || id0; // familier légendaire : illustration de son modèle, recolorée
   const n = "pet_" + id + (o.evo ? "_evo" : ""), im = artImg(n) || artImg("pet_" + id); if (!im) return null;
-  return imgSprite(im, { sc, cx: ART_CX[artHas(n) ? n : "pet_" + id], h: (PET_H[id] || 100) * (o.evo ? 1.25 : 1) * (P && P.legend ? 1.15 : 1), maxW: o.evo ? 150 : 120, flip: ART_FLIP.has(n), pose: { atk: o.atk }, hue: (P && P.hue) || null });
+  return imgSprite(im, { sc, nm: artImg(n) ? n : "pet_" + id, cx: ART_CX[artHas(n) ? n : "pet_" + id], h: (PET_H[id] || 100) * (o.evo ? 1.25 : 1) * (P && P.legend ? 1.15 : 1), maxW: o.evo ? 150 : 120, flip: ART_FLIP.has(n), pose: { atk: o.atk }, hue: (P && P.hue) || null });
 }
 // fond de région peint : recadré en 16/9 (la ligne de sol reste dans le tiers bas)
 function regionArt(id, w, h) {

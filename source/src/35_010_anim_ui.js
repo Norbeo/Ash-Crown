@@ -46,6 +46,8 @@ function animPose(u, v, pose, t) {
   } else if (pose === "cast" || pose === "buff") {
     const dur = v.ptMax || .6, s = 1 - pt / dur, p = _bump(s, .3);
     o.lift = (pose === "cast" ? 12 : 7) * p; o.sy = 1 + .045 * p; o.lean -= .05 * p; o.rip = 1 + 1.5 * p;
+  } else if (pose === "guard" || pose === "brace") { o.lean -= .06; o.sy = .96; o.sx = 1.02;
+  } else if (pose === "dodge") { o.lean -= .24; o.sy = .97;
   } else if (pose === "hurt") {
     const k = clamp(pt / .35, 0, 1), heavy = Math.abs(v.kick || 0) > 20;
     o.lean -= (heavy ? .22 : .15) * k; o.sy = 1 - (heavy ? .07 : .05) * k; o.sx = 1 + .03 * k;

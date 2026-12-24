@@ -49,7 +49,7 @@ function monImgSprite(key, pose, sc) {
   const big = (M.sz || 1) > 1, f = pose.fig || {}, boss = M.boss || big, elite = M.elite;
   const h0 = MON_H[M.art || key] || (boss ? 335 : elite ? 240 : 190);
   const h = boss || elite ? h0 : Math.max(140, Math.min(225, 190 + (h0 - 190) * .5)), maxW = boss ? 320 : elite ? 210 : Math.round(185 * h / 190);
-  return imgSprite(im, { sc, cx: ART_CX[n], h, maxW, flip: !ART_FLIP.has(n),
+  return imgSprite(im, { sc, nm: n, cx: ART_CX[n], h, maxW, flip: !ART_FLIP.has(n),
     pose: { atk: pose.atk, lean: f.lean, hx: f.hx }, tint: f.lean < 0 ? "rgba(170,20,20,.16)" : null, hue: M.hue || null });
 }
 

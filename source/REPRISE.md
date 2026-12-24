@@ -6,7 +6,7 @@
 > Attache le dépôt, clone-le dans `/home/claude/ash-crown`, puis lis **en entier** `CLAUDE.md` (surtout les sections de décembre 2026) et `source/REPRISE.md` avant de toucher à quoi que ce soit. Réponds toujours en français.
 > Ce que je veux modifier : …
 
-## 2. État au 24 décembre 2026 (v0.285)
+## 2. État au 24 décembre 2026 (v0.286)
 
 - Jeu complet : 15 classes (paliers I–V + 2 voies VI–X chacune), 20 chapitres + l'Abîme, 63 compagnons, cycles de nouvelle partie, Bastion à 7 bâtiments. Illustrations en haute résolution (v0.279).
 - Interface simplifiée (v0.280 à v0.284) : une seule action évidente par écran, le détail replié, aucune mécanique de pression. Butin unique au Bastion, Forge par héros, relique au choix après chaque élite, fiche du gardien courte, veillée « Faire au mieux ».
@@ -16,7 +16,7 @@
 ### En attente
 - Monstres refaits avec Canva. **Rien n'est intégré sans l'accord de l'utilisateur.**
   - Planche A (MAHeoy5yEKU, page 81 de `DAHcKJo9J4U`) : 8 monstres intégrés ; L'Enfant de la Graine garde son image actuelle.
-  - Planche B (MAHepCh7cbA, page 82) : montrée le 24 déc., en attente de réponse. Bourreau de Morvaine, Chevalier de la Couronne, Horloger Fou, Chauve-souris des puits, Fondeur maudit (à retourner), Cerf Pendu, Prêtre des profondeurs, Contremaître de fer, Père des Corbeaux.
+  - Planche B (MAHepCh7cbA, page 82) : 7 monstres intégrés le 24 déc. (v0.286). Horloger fou et Père des corbeaux gardés tels quels.
   - Chaîne : `greycut.py` → `mkmon.py` → `cx1.py` (voir CLAUDE.md).
 - Après intégration d'un monstre : hauteur 800 (gardiens 1280), `cx.json`, cadrage de la tête dans `art/faces_fix.json` et `faces.json`, `flip.txt`.
 
@@ -50,8 +50,9 @@ Règles validées par l'utilisateur :
 Outils (dans `source/art/pipeline/`) — attention, `/tmp` est vidé d'une session à l'autre :
 - `cut.py` a besoin du modèle ISNet `/tmp/claude-0/models/isnet.onnx` (à retélécharger, ex. `isnet-general-use.onnx` des versions de rembg sur GitHub) et de `onnxruntime`.
 - `integ.py "<url export>" <préfixe> nom:a-b …` → `fixcut.py <nom>` → garder la plus grande composante, hauteurs de la section « Haute résolution » de CLAUDE.md → `cx.py`, `headtop.py`.
+- **Poses de combat** (v0.286) : après toute nouvelle illustration de héros, refaire son masque d'arme (`rig/points.py` → `rig/masks.py '^classe'` → `rig/view.py` → `rig/build.py`). Il faut MobileSAM dans `/tmp/sam` (dépôt ChaoningZhang/MobileSAM + `mobile_sam.pt`). Détail dans CLAUDE.md, section « Poses de combat ».
 - Tenues : `HUEMAP` / `HUEZ` dans `src/37_250_chroma5_ui.js`. Trous : `holefill.py <noms>`. Agrandissement : `hd/sr.py`.
-- Captures de test : `source/test/tour/` (Playwright + Chrome : `tour.js`, `combat.js`, servir `dist/` sur le port 8765).
+- Captures de test : `source/test/tour/` (Playwright + Chrome : `tour.js`, `combat.js`, `poses.js` (planche de poses), `film.js` (combat réel), servir `dist/` sur le port 8765).
 
 ## 5. Limites à connaître
 

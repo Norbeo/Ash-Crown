@@ -263,7 +263,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - `src/08_360_relicpick.js` + `src/37_680_expe3_ui.js` : relique garantie par élite (hors Abîme), choix parmi trois (`relicOffer`, `run.relicPend` gardé dans la sauvegarde, `relicResume`) ; carte auto et séries gardent le tirage simple (`relicManual`). Veillée : `vigilPlan`/`ACT.vigilAuto`. Fiche du gardien : `bossBriefing` (37_000), ordres compris.
 - `17_000` : `want` = image demandée par l'écran (passe en tête de file) ; `artChanged` ne repeint que pour elles. Marche entre salles : images reconstruites si le cache a été libéré, et suite automatique en secours.
 - `35_000` : `cbWatchBar` (ResizeObserver sur `#cbar`) : ne plus mesurer la barre à la main après un changement de contenu.
-- Monstres refaits (Canva) : planche A (MAHeoy5yEKU) intégrée sauf L'Enfant de la Graine, gardé tel quel. Planche B (MAHepCh7cbA, page 82 de DAHcKJo9J4U) montrée à l'utilisateur, EN ATTENTE de son accord : bourreau_morvaine, chevalier_couronne, horloger_fou, chauve_souris, fondeur_maudit (à retourner), cerf_pendu, pretre_abysses, contremaitre, pere_corbeaux.
+- Monstres refaits (Canva) : planche A (MAHeoy5yEKU) intégrée sauf L'Enfant de la Graine, gardé tel quel. Planche B (MAHepCh7cbA, page 82 de DAHcKJo9J4U) intégrée le 24 déc. (7 monstres) ; Horloger fou et Père des corbeaux gardés tels quels, les anciens étaient meilleurs.
 - Chaîne pour une planche 3×3 sur fond gris : `art/pipeline/greycut.py planche.png dossier clé… [--marge 4]` (détourage par couleur du fond, fumées et flammes gardées translucides) → `mkmon.py dossier 800 clé…` (1280 pour un gardien) → `cx1.py mon_clé…` → cadrage de tête dans faces_fix.json et faces.json.
 
 ## Rythme de l'expédition (24 déc. 2026, v0.285)
@@ -272,6 +272,14 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Consignes (`#coach`) : à la place de la description des compétences en portrait. Événements de combat (`cevtShow`) sans compte à rebours.
 - Marche entre salles : point de départ du décor propre à chaque salle (`roadAt`), un tableau sur deux en miroir.
 - Test « nouveau joueur » : `test/tour/neuf.js <dossier> [pas]` joue une partie neuve avec de vrais touchers et capture chaque écran.
+
+## Poses de combat (24 déc. 2026, v0.286)
+- Aucune illustration de plus : `src/35_020_pose_ui.js` anime les images existantes. Deux couches par héros (corps, arme) grâce à `assets/rig_atlas.webp` (masques d'armes) et `art/rig.json` → `window.RIG` (prise, pointe, mains, bouclier, main libre ; repère : 1 = hauteur de l'image, regard à droite). `poseRig` découpe à la volée (donc toutes les tenues marchent) et repeint le corps derrière l'arme ; `poseWarp` = maillage souple 14 × 22 (jambes, buste, bras, bouclier, tissus) ; `posePass` rend tout le monde en WebGL une fois par image, `poseBlit` recopie. Sans WebGL ou si c'est trop lent : ancienne animation par bandes (35_010).
+- Gestes par arme : `POSE_STYLE` (image → style) et `POSE_SET` (w = armer, s = frapper, g = se défendre, c = incanter ; angles 0 = devant, −90 = en l'air). Poses jouées : windup, strike, cast, buff, guard, brace, dodge, hurt, agony ; au repos, une part de la garde (plus forte pour le héros dont c'est le tour). `POSE_FLY` = ailes et flottement. Monstres et compagnons : maillage seul (style `bete`).
+- NOUVELLE ILLUSTRATION DE HÉROS (ou arme changée) : points de l'arme dans `art/pipeline/rig/points.py`, puis `python3 art/pipeline/rig/masks.py '^classe'` (MobileSAM), contrôle avec `view.py`, `python3 art/pipeline/rig/build.py`, build. Sans cela l'arme reste collée au corps, ou un ancien masque découpe au mauvais endroit.
+- Voir le résultat : `node test/tour/poses.js sortie.jpg "templier::5,mon:chauve_souris" idle,windup,strike,guard,cast,hurt` ; vrai combat : `node test/tour/film.js sortie t|p monstre1,monstre2 24` (Playwright + serveur sur 8765 ; `window.POSE_FORCE = 1` garde le rendu même sur une machine sans carte graphique).
+- Ordre d'affichage : premier rang devant, attaquant devant tout le monde (`units.sort` dans drawCombat). Arrêt à l'impact : `CB.slow`.
+- Poses dessinées par Canva (écarté pour l'instant) : 225 illustrations de héros × 2 poses = 450 images, soit environ 90 planches de 5 et 90 « Go », avec des armures qui varient d'une pose à l'autre.
 
 ## Haute résolution (23 déc. 2026, v0.279)
 - Cause de la pixellisation : images réduites à 430–470 px de haut, décors dessinés en 1280 × 720 puis étirés, densité plafonnée à 2, sprites du Bastion / de la marche / du compagnon et vignettes dessinés sans la densité.

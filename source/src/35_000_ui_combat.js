@@ -36,9 +36,10 @@ function cbLayout() {
     let r = 1; for (const u of B.heroes) { pos[u.uid] = [mid - gap * .85 - gap * (r - 1), gy]; r += 1; }
     r = 1; for (const u of B.enemies) { const s = u.sz || 1; pos[u.uid] = [mid + gap * .85 + gap * (r - 1 + (s - 1) / 2), gy]; r += s; }
   } else {
-    const colW = W / 4.1, colH = B.pet ? W / 5.05 : colW, eY = H * .47, hY = H * .89; // avec un compagnon, les héros se resserrent pour lui laisser la place à gauche
-    CB.scale = Math.min((hY - eY) * .68 / 200, colW / 82); CB.hScale = Math.min(CB.scale, colH / 70); CB.ground = hY; CB.petX = W - colH * 4.5 - W * .012;
-    const cx = rk => colW * (rk - .5) + W * .012 /* portrait : rang 1 ennemi (tank) à gauche, distance à droite */, hx = rk => W - colH * (rk - .5) - W * .012;
+    const colW = W / 4.1, colH = B.pet ? W / 5.2 : W / 4.2, eY = H * .47, hY = H * .89; // avec un compagnon, les héros se resserrent pour lui laisser la place à gauche
+    CB.scale = Math.min((hY - eY) * .68 / 200, colW / 82); CB.hScale = Math.min(CB.scale, colH / 70); CB.ground = hY; CB.petX = W - colH * 4.5 - W * .035;
+    const cx = rk => colW * (rk - .5) + W * .012 /* portrait : rang 1 ennemi (tank) à gauche, distance à droite */, hx = rk => W - colH * (rk - .5) - W * .035; // marge : le bouclier du premier rang reste à l'écran
+   
     let r = 1; for (const u of B.heroes) { pos[u.uid] = [hx(r), hY]; r++; }
     const tot = B.enemies.reduce((a, u) => a + (u.sz || 1), 0), sh = Math.max(0, 4 - tot) * colW; // peu d'ennemis : calés à droite, bien visibles
     r = 1; for (const u of B.enemies) { const s = u.sz || 1; pos[u.uid] = [cx(r + (s - 1) / 2) + sh, eY]; r += s; }
@@ -255,16 +256,17 @@ async function playEvents(ev) {
         cur = e; const u = U(e.u); if (!u) break; const v = V(e.u); srcCol = skillColor(u, e.sk);
         if (e.anim === "idle" || e.anim === "move") { popText(e.u, e.sk, "#c8b8a0"); break; }
         if (typeof animActFx === "function") animActFx(u, v, e);
+        for (const k of targetsAfter(ev, i)) { const w = V(k), q = U(k); if (w && q && q.side !== u.side && (w.pose || "idle") === "idle") { w.pose = "brace"; w.pt = .75; } } // les cibles se mettent en garde
         if (e.ult) { sfx("ult"); if (v && !S.opts.quick && !S.opts.calm) CB.cam = { x: v.x, y: v.y - 110 * CB.scale, z: .16, dur: 1.6, t: 1.6 }; await showBanner(e.sk, u.name, srcCol, 1000); CB.flash = .6; }
         const tgt = e.tgt ? V(e.tgt) : null;
         if (e.anim === "melee" || e.anim === "leap") {
-          v.pose = "windup"; v.pt = .25; await wait(170);
+          v.pose = "windup"; v.pt = .34; await wait(240);
           const dx = tgt ? (tgt.x - v.x) * (CB.port && tgt.y !== v.y ? .55 : .62) : (u.side === "h" ? 60 : -60);
           const dy = tgt && CB.port ? (tgt.y - v.y) * .5 : 0;
-          v.off = dx; v.offy = dy; v.pose = "strike"; v.pt = .5; sfx(u.side === "e" && (u.sz || 1) > 1 ? "heavy" : u.side === "h" && CLASSES[u.cls] && CLASSES[u.cls].wpn === "arbalete" ? "shoot" : "slash"); CB.shake = .15;
+          v.off = dx; v.offy = dy; v.pose = "strike"; v.pt = .62; sfx(u.side === "e" && (u.sz || 1) > 1 ? "heavy" : u.side === "h" && CLASSES[u.cls] && CLASSES[u.cls].wpn === "arbalete" ? "shoot" : "slash"); CB.shake = .15;
           await wait(120);
         } else if (e.anim === "shoot") {
-          v.pose = u.side === "h" ? "strike" : "strike"; v.pt = .45; sfx("shoot");
+          v.pose = "windup"; v.pt = .3; await wait(130); v.pose = "strike"; v.pt = .45; sfx("shoot");
           for (const t of targetsAfter(ev, i)) projectile(v, V(t), "bolt", srcCol);
           await wait(220);
         } else if (e.anim === "cast") {
@@ -282,7 +284,7 @@ async function playEvents(ev) {
       case "hit": {
         const v = V(e.u), u = U(e.u); if (!v) break;
         if (e.self) { popText(e.u, "-" + e.dmg, "#ff8a7a"); break; }
-        v.pose = "hurt"; v.pt = .35; v.flash = 1; v.kick = (u && u.side === "h" ? -1 : 1) * (e.crit ? 26 : 16);
+        v.pose = "hurt"; v.pt = .42; v.flash = 1; v.kick = (u && u.side === "h" ? -1 : 1) * (e.crit ? 26 : 16);
         if (e.crit) buzz(u && u.side === "h" ? [40, 30, 40] : 25); else if (u && u.side === "h" && e.dmg >= u.hpMax * .25) buzz(30);
         if (!e.dot) CB.fx.push({ slash: 1, x: v.x, y: v.y - 105 * CB.scale, r: (e.crit ? 64 : 48) * CB.scale, a: (u && u.side === "h" ? Math.PI : 0) + (Math.random() - .5) * .8, col: e.crit ? "#ffd04a" : "#ffb08a", t: 0, life: e.crit ? .45 : .32 });
         if (e.crit) CB.flash = Math.max(CB.flash || 0, .25);
@@ -292,11 +294,12 @@ async function playEvents(ev) {
         if (e.crit) { CB.shake = .35; sfx("crit"); popText(e.u, "CRITIQUE", "#ffd04a"); if (cur && U(cur.u) && U(cur.u).side === "h") bark(cur.u, "crit"); } else sfx("hit");
         const big = e.crit && u && u.side !== "h" && (e.dmg >= u.hpMax * .3 || u.hp <= 0); // coup spectaculaire : zoom, éclair et ralenti
         if (big && !S.opts.quick) { if (!S.opts.calm) { CB.cam = { x: v.x, y: v.y - 100 * CB.scale, z: .08, dur: .7, t: .7 }; CB.slow = Math.max(CB.slow || 0, .35); } const sc = $("#scene"); if (sc) { sc.classList.remove("bigcrit"); void sc.offsetWidth; sc.classList.add("bigcrit"); } CB.flash = .55; CB.shake = .6; burst(v.x, v.y - 100 * CB.scale, "#fff4c0", 40, { sp: 380 }); popText(e.u, "DÉVASTATEUR", "#ffb030", true); }
-        await wait(big && !S.opts.quick ? 520 : e.crit ? 220 : 130);
+        else if (!e.dot && !S.opts.quick && !S.opts.calm) CB.slow = Math.max(CB.slow || 0, e.crit ? .16 : .08); // temps suspendu à l'impact : on sent le coup
+        await wait(big && !S.opts.quick ? 520 : e.crit ? 260 : 150);
         break;
       }
-      case "miss": popText(e.u, "Esquive", "#c8c8d8"); sfx("miss"); { const v = V(e.u); if (v) v.kick = (U(e.u) && U(e.u).side === "h" ? -1 : 1) * 22; } await wait(120); break;
-      case "absorb": popText(e.u, "Bloqué " + e.v, "#a0c8ff"); sfx("block"); await wait(60); break;
+      case "miss": popText(e.u, "Esquive", "#c8c8d8"); sfx("miss"); { const v = V(e.u); if (v) { v.kick = (U(e.u) && U(e.u).side === "h" ? -1 : 1) * 22; v.pose = "dodge"; v.pt = .42; } } await wait(120); break;
+      case "absorb": popText(e.u, "Bloqué " + e.v, "#a0c8ff"); sfx("block"); { const v = V(e.u); if (v) { v.pose = "guard"; v.pt = .5; burst(v.x + (U(e.u) && U(e.u).side === "h" ? 34 : -34) * CB.scale, v.y - 100 * CB.scale, "#cfe4ff", 12, { sp: 220, life: .35, r: 2 }); } } await wait(60); break;
       case "dot": { const v = V(e.u); popText(e.u, "-" + e.dmg, ST_INFO[e.st].c); if (v) { v.flash = .6; burst(v.x, v.y - 90 * CB.scale, ST_INFO[e.st].c, 8, { up: 120, g: -40 }); } sfx(e.st === "burn" ? "fire" : e.st === "poison" ? "poison" : e.st === "bleed" ? "bleed" : "hit"); await wait(260); break; }
       case "heal": if (e.v > 0) { popText(e.u, "+" + e.v, "#8fe07a"); const v = V(e.u); if (v) burst(v.x, v.y - 80 * CB.scale, "#8fe07a", e.regen ? 5 : 10, { up: 90, g: -60, sp: 60 }); } await wait(e.regen ? 200 : 90); break;
       case "st": { const u = U(e.u); if (!u) break; const neg = NEG.has(e.st); popText(e.u, ST_INFO[e.st].n, ST_INFO[e.st].c); if (e.st === "stun") sfx("stun"); else if (neg && e.st !== "mark") sfx("debuff"); await wait(70); break; }
@@ -306,7 +309,7 @@ async function playEvents(ev) {
       case "cls": popText(e.u, e.txt, e.c || "#ffd27a", true); await wait(S.opts.quick ? 60 : 220); break;
       case "stunned": popText(e.u, "Étourdi", "#ffd84a"); await wait(320); break;
       case "cleanse": popText(e.u, "Purifié", "#e8f0ff"); break;
-      case "guard": popText(e.u, "Protège !", "#c0d0e0"); await wait(120); break;
+      case "guard": popText(e.u, "Protège !", "#c0d0e0"); { const v = V(e.u); if (v) { v.pose = "guard"; v.pt = .7; } } await wait(120); break;
       case "riposte": popText(e.u, "Riposte !", "#e0c080"); { const v = V(e.u); if (v) { v.pose = "strike"; v.pt = .35; v.off = (U(e.u).side === "h" ? 30 : -30); } } sfx("slash"); await wait(150); break;
       case "thorns": popText(e.u, "Épines", "#e07a3a"); break;
       case "detonate": { const v = V(e.u); if (v) { burst(v.x, v.y - 90 * CB.scale, ST_INFO[e.st].c, 30, { sp: 280 }); CB.shake = .3; } sfx("crit"); await wait(150); break; }
@@ -396,8 +399,11 @@ function drawCombat(x, t, dt) {
   const lg = x.createRadialGradient(W * .3, stH * .7, 10, W * .3, stH * .7, W * .8); lg.addColorStop(0, `rgba(255,150,70,${.06 + B.light / 1000})`); lg.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = lg; x.fillRect(0, 0, W, stH);
   if ([...B.heroes, ...B.enemies].some(u => !CB.vis[u.uid])) cbLayout(); // renfort invoqué pas encore placé : on le place avant de dessiner (sinon l'écran devenait noir)
   const units = [...B.heroes, ...B.enemies, ...B.fallen.filter(f => CB.vis[f.uid] && CB.vis[f.uid].a > .02), ...(B.dead || []).filter(d => CB.vis[d.uid] && CB.vis[d.uid].a > .02)];
-  units.sort((a, b) => (CB.vis[a.uid].ty || 0) - (CB.vis[b.uid].ty || 0));
+  // qui passe devant : celui qui agit, puis la ligne du bas, puis le premier rang (avant : le 4e rang recouvrait le 1er)
+  { const rk = new Map(); B.heroes.forEach((u, i) => rk.set(u, i)); B.enemies.forEach((u, i) => rk.set(u, i)); const act = u => { const p = (CB.vis[u.uid] || {}).pose; return p === "windup" || p === "strike" ? 1 : 0; }, R = u => rk.has(u) ? rk.get(u) : 9;
+    units.sort((a, b) => act(a) - act(b) || (CB.vis[a.uid].ty || 0) - (CB.vis[b.uid].ty || 0) || R(b) - R(a)); }
   const tg = CB.sel ? CB.sel.tg : [];
+  if (typeof posePass === "function") posePass(units, t, dt); // poses de combat (35_020_pose_ui.js)
   for (const u of units) {
     const v = CB.vis[u.uid]; if (!v || v.tx == null) continue;
     v.x += (v.tx - v.x) * Math.min(1, dt * 7); v.y += (v.ty - v.y) * Math.min(1, dt * 7);
@@ -414,7 +420,7 @@ function drawCombat(x, t, dt) {
     if (isTg) { const pc = u.side === "e" ? "#c8342a" : "#d8c08a"; const pulse = .5 + Math.sin(t * 6) * .3; x.strokeStyle = rgba(pc, .6 + pulse * .4); x.lineWidth = 2.5; x.beginPath(); x.ellipse(v.x, v.y, 46 * CB.scale * (u.sz || 1), 12 * CB.scale, 0, 0, 7); x.stroke(); if (CB.hoverU === u) glow(x, v.x, v.y - 80 * CB.scale, 110 * CB.scale, pc, .25); }
     // sprite
     let pose = v.pose || "idle"; if (u.side === "h" && u.agony && pose === "idle") pose = "agony";
-    const sp = unitSprite(u, pose);
+    const sp = unitSprite(u, typeof POSE !== "undefined" && POSE.cells.has(u.uid) ? "idle" : pose); // en poses de combat, une seule image suffit
     if (pose === "idle" || v.top == null) { const bb = spriteBox(sp); if (bb) v.top = py - (sp.ay - bb.y) / (sp.hd || 1); } // haut réel de l'illustration (intentions, cible)
     if (CB.port && u.side === "e" && pose === "idle" && v.top != null && !v.dying) { const lim = hudFloor(v.x, 30 * CB.scale) + 8; if (v.top < lim && (v.fit || 1) > .72 && py - v.top > 20) { v.fit = Math.max(.72, (v.fit || 1) * Math.max(.6, (py - lim) / (py - v.top))); v.cache = {}; v.top = null; } }
     x.save(); x.globalAlpha = v.a;
@@ -547,6 +553,6 @@ function drawPetInCombat(x, t, dt) {
   CB.petCache = CB.petCache && CB.petCache.k === P.id + P.evo + CB.scale + CB.port + SC.dpr ? CB.petCache : { k: P.id + P.evo + CB.scale + CB.port + SC.dpr, cv: petSprite(P.id, { evo: P.evo }, 0, (CB.port ? CB.hScale * .72 : CB.scale * .9) * SC.dpr), cva: petSprite(P.id, { evo: P.evo, atk: 1 }, .3, (CB.port ? CB.hScale * .72 : CB.scale * .9) * SC.dpr) };
   let atk = 0, lunge = 0; if (CB.petAct) { CB.petAct.t += dt * (CB.speed || 1); atk = CB.petAct.t < .5 ? 1 : 0; lunge = CB.petAct.t < .6 ? Math.sin(Math.PI * CB.petAct.t / .6) : 0; if (CB.petAct.t > 1) CB.petAct = null; }
   const cv = atk ? CB.petCache.cva : CB.petCache.cv;
-  x.save(); x.translate(px + lunge * 150 * CB.scale, py + Math.sin(t * 2.5) * 1.5 - lunge * 18 * CB.scale); x.fillStyle = "rgba(0,0,0,.4)"; x.beginPath(); x.ellipse(0, 0, 34 * CB.scale, 6 * CB.scale, 0, 0, 7); x.fill(); x.transform(1, 0, -lunge * .18, 1, 0, 0); x.scale(1 + lunge * .06, 1 + Math.sin(t * 2.3) * .018 - lunge * .04); x.scale(1 / SC.dpr, 1 / SC.dpr); x.drawImage(cv, -cv.ax, -cv.ay); x.restore();
+  x.save(); x.translate(px + lunge * 150 * CB.scale, py + Math.sin(t * 2.5) * 1.5 - lunge * 18 * CB.scale); x.fillStyle = "rgba(0,0,0,.4)"; x.beginPath(); x.ellipse(0, 0, 34 * CB.scale, 6 * CB.scale, 0, 0, 7); x.fill(); x.transform(1, 0, -lunge * .18, 1, 0, 0); x.scale(1 + lunge * .06, 1 + Math.sin(t * 2.3) * .018 - lunge * .04); x.scale(1 / SC.dpr, 1 / SC.dpr); if (!(typeof poseBlit === "function" && poseBlit(x, "PET"))) x.drawImage(cv, -cv.ax, -cv.ay); x.restore();
   if (CB.petAct && CB.petAct.t < .9) { x.save(); x.font = "700 13px 'Grenze Gotisch', Cinzel, serif"; x.textAlign = "center"; x.lineWidth = 3; x.strokeStyle = "#000"; x.strokeText(CB.petAct.name, px, py - 90 * CB.scale); x.fillStyle = "#c8f0a0"; x.fillText(CB.petAct.name, px, py - 90 * CB.scale); x.restore(); }
 }

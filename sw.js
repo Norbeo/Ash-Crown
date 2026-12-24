@@ -5,7 +5,7 @@
                  (avant le 11 déc., toute modification d'une image vidait les ~50 Mo du cache) ;
    - ART_CACHE : illustrations demandées sans empreinte (change quand assets/ change) ;
    - SFX_CACHE : sons (change seulement quand sfx/ change). */
-const CACHE = "couronne-cendres-2fe4e526c9", ART_CACHE = "couronne-cendres-art-21b1948e", SFX_CACHE = "couronne-cendres-sfx-7e888558", IMM = "couronne-cendres-imm";
+const CACHE = "couronne-cendres-47305a52a7", ART_CACHE = "couronne-cendres-art-21b1948e", SFX_CACHE = "couronne-cendres-sfx-7e888558", IMM = "couronne-cendres-imm";
 const KEEP = [CACHE, ART_CACHE, SFX_CACHE, IMM];
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./favicon-64.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

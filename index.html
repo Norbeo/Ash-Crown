@@ -771,12 +771,12 @@ input[type=range]{accent-color:#a8783a;width:min(200px,45vw)}
 <style>
 /* ===== Clarté (23 déc.) ===== */
 :root{--title:"Cinzel",serif}
-#modal .stickgo,#modal .box>.row:last-child:has(>.btn.main,>.btn.gold){box-shadow:0 18px 0 #17110e}
+#modal .stickgo,#modal .box>.row:not(.card):last-child:has(>.btn.main,>.btn.gold){box-shadow:0 18px 0 #17110e}
 body[data-scr=bastion]:has(#nextgoal) #toasts{bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 84px)!important}
 body[data-scr=map] #toasts{bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 150px)!important}
 @media (max-width:700px){.hubrail .hrail>span{font-size:9.5px!important;letter-spacing:0!important}}
 .stickgo{position:sticky;bottom:-10px;z-index:4;justify-content:flex-end;margin:10px -4px -10px;padding:16px 4px 12px;background:linear-gradient(#17110e00,#17110e 34%)}
-#modal .box>.row:last-child:has(>.btn.main,>.btn.gold):not(.stickgo){position:sticky;bottom:-10px;z-index:4;margin-bottom:-10px;padding:14px 0 12px;background:linear-gradient(#17110e00,#17110e 34%)}
+#modal .box>.row:not(.card):last-child:has(>.btn.main,>.btn.gold):not(.stickgo){position:sticky;bottom:-10px;z-index:4;margin-bottom:-10px;padding:14px 0 12px;background:linear-gradient(#17110e00,#17110e 34%)}
 #view .stickgo{bottom:0;background:linear-gradient(#0b080600,#0b0806f2 38%)}
 .rchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 8px}
 .rchip{display:flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid #6a4e2e;border-radius:4px;background:#0c0908b0;animation:popin .4s cubic-bezier(.2,1.5,.4,1) var(--d,0ms) both}
@@ -855,6 +855,39 @@ body.coach1 #cb-skills{outline:none;box-shadow:none}
 @media (max-width:480px){body[data-scr=bastion] #hud .title{display:none}}
 #modal .btake+.nearc,#modal .nearc+.nearc{margin-top:6px}.near>.nearc+.nearc{margin-top:0!important}
 #view .stickgo{flex-wrap:nowrap;gap:8px;background:linear-gradient(#0f0b0900,#0f0b09 22%)!important;padding-top:22px}
+
+/* ===== Tous les écrans simplifiés (24 déc.) ===== */
+@media (max-width:700px){
+ body .chips:not(:has(>:nth-child(5))):not(:has(>span)),body .xp3 .xptabs{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;gap:4px}
+ body .chips:has(>:nth-child(5)):not(:has(>:nth-child(7))):not(:has(>span)){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;gap:4px}
+ body .chips:not(:has(>:nth-child(7))):not(:has(>span))>.btn,body .xp3 .xptabs>.btn{min-width:0;width:auto;padding-left:0;padding-right:0;font-size:12px;letter-spacing:0;justify-content:center;text-align:center;white-space:normal;line-height:1.1;border-width:8px 7px!important}
+ body .chips:has(>:nth-child(4)):not(:has(>:nth-child(5))):not(:has(>span))>.btn{font-size:11px;letter-spacing:-.02em}
+ body .chips:not(:has(>:nth-child(7))):not(:has(>span))>.btn .ic,body .xp3 .xptabs>.btn .ic{display:none!important}
+ .reccard{padding:7px 9px!important;grid-template-columns:76px 1fr!important}.reccard>canvas{width:76px!important}.reccard>.tiny.dim{display:none}.reccard h3{font-size:15px;min-height:0!important;display:block!important;text-align:left}.reccard>.row{flex-wrap:nowrap}.reccard .btn{padding-left:4px;padding-right:4px}
+ .petbox .grid{grid-template-columns:1fr 1fr!important;gap:7px}.petbox .grid>.card{padding:7px 5px}.petbox .grid>.card>canvas{width:100%!important;height:auto!important}.petbox .grid>.card>p.tiny.dim{display:none}.petbox .grid>.card h3{font-size:14px}.petbox .grid>.card>br{display:none}.petbox .grid>.card .btn{font-size:11.5px;padding-left:3px;padding-right:3px}.petbox .atfold{grid-column:1/-1}
+}
+.recwhy{grid-column:1/-1;color:#ffd27a;font-size:12.5px;font-weight:700;margin-bottom:4px}
+.heroeslist.few>.row:has([data-a=heroTab]),.heroeslist.few>.row:has([data-a=heroSort]){display:none!important}.heroeslist .card [data-a=hubShow]{display:none}
+.fhs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:7px;margin-top:8px}
+.fh{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid #5a4228;border-radius:4px;background:#0d0a08c0}.fh>canvas{flex:none;border-radius:4px}.fhm{flex:1;min-width:0}.fhg{display:flex;gap:5px;margin:5px 0}.fhg .slot{width:40px;height:40px;min-width:0;flex:none}.fhm>.btn{width:100%}
+.pow{position:relative;white-space:nowrap}.pow b{color:#ffd27a;font-variant-numeric:tabular-nums}
+.powpop{position:absolute;right:0;top:-4px;color:#9ae07a;font-weight:800;font-size:19px;text-shadow:0 1px 3px #000,0 0 10px #6ac04a;pointer-events:none;animation:powup 1.1s ease-out both}@keyframes powup{0%{opacity:0;transform:translateY(8px) scale(.6)}25%{opacity:1;transform:translateY(-4px) scale(1.25)}100%{opacity:0;transform:translateY(-26px)}}
+.hstep{margin:8px 0;padding:10px 12px;border:1px solid #8a6230;border-radius:4px;background:radial-gradient(120% 160% at 50% 100%,#5a381844,#0d0a08d0 70%)}
+.hgo{display:flex;justify-content:center;margin:8px 0}.hgo .btn{font-size:14px}
+.xprize{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;margin-top:8px;padding-top:7px;border-top:1px solid #5a422855;font-size:13px;color:#ffe9c0}.xprize>span{display:inline-flex;align-items:center;gap:5px}.xprize>.gold{letter-spacing:.06em}
+.xpmini{display:flex;gap:4px;padding:0;border:0;background:none;cursor:pointer}.xpmini>span{position:relative;width:42px;height:42px;border:1px solid #7a5a34;border-radius:4px;overflow:hidden;background:#0d0a08}.xpmini i{position:absolute;right:1px;bottom:0;font:700 11px var(--f-body);color:#ffe9c0;text-shadow:0 0 3px #000,0 1px 2px #000}.xpmini .hurt{border-color:#c03a2a}.xpmini .none{display:grid;place-items:center;color:#8a7a6a;font-size:20px}
+.xpbar{gap:6px 12px!important}.xppot{display:flex;gap:10px;align-items:center}
+.optsect{cursor:pointer}.optsect::after{content:"▾";float:right;color:#c89a48}.optsect.shut::after{content:"▸"}
+@media (prefers-reduced-motion:reduce){.powpop{animation-duration:.01s}}
+@media (max-width:700px){
+ body .chips:not(:has(>:nth-child(7))):not(:has(>span))>.btn{border-image-width:8px 7px!important}
+ #view .wrap[data-htabs] .panel:has(>canvas){padding:6px!important}#view .wrap[data-htabs] .panel>canvas:first-child{width:150px!important;height:187px!important}
+ .reccard>.recwhy{grid-column:2;margin:0}.reccard>.row{flex-wrap:wrap}.reccard>.row:last-child{flex-wrap:nowrap}.reccard>.row:last-child .btn{flex:1;min-width:0;white-space:nowrap}.reccard .btn .ic:first-child{display:none}.reccard>canvas{grid-row:1/span 6!important}
+ .petbox .grid>.card .btn[data-a=petInfo] .ic{display:none}.petbox .grid>.card .tag{font-size:11px;padding:1px 5px}
+ .xprize{display:grid;grid-template-columns:1fr;justify-items:start;gap:3px;padding-left:4px}
+}
+@media (max-height:500px){#modal .bldft{position:static;margin-top:14px;box-shadow:none}.xpbar{position:sticky!important;bottom:0!important;flex-wrap:nowrap!important;padding:6px 10px!important;margin-top:6px!important}.xpmini>span{width:34px;height:34px}.xpmini canvas{width:34px!important;height:34px!important}}
+@media (max-width:700px){.reccard>.row:last-child .btn{font-size:11.5px;letter-spacing:0}}
 </style>
 </head><body>
 <canvas id="scene"></canvas>
@@ -11766,8 +11799,9 @@ ACT.closeModal = () => navClose();
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
 { const g0 = go; go = function () { MNAV.stack = []; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.281";
+const GAME_VERSION = "0.282";
 const CHANGELOG = [
+  { v: "0.282", d: "24 déc. 2026", add: ["Forge : on arrive sur ses héros, avec leur équipement, leur puissance et la prochaine amélioration à un toucher. Forger, objets et atelier sont dans les onglets voisins ; le palier conseillé passe en premier.", "Fiche du héros : un bouton Renforcer, ce que le prochain niveau apporte, les compétences équipées montées ensemble et les talents répartis pour vous.", "La Porte : ce que la victoire rapporte (chapitre, compagnon, menace), la compagnie visible et la série de victoires en cours.", "Taverne : la recrue qui manque à votre groupe est signalée en premier. Ménagerie sur deux colonnes, Compagnie sans filtres inutiles, Options repliées."], fix: ["Onglets coupés sur téléphone, dernier objet de la liste qui recouvrait les autres dans le choix d'équipement."] },
   { v: "0.281", d: "24 déc. 2026", add: ["Un seul bouton « Butin » au Bastion remplace les cinq menus : tout ce qui est prêt se prend d'un geste, et les objets se dévoilent un à un.", "« Renforcer la compagnie » : meilleur équipement, talents et arbre du Bastion en un geste, avec la puissance avant et après.", "Légendaire assuré : au plus tard au 4e gardien d'affilée sans objet Légendaire. Le compteur est visible.", "Bilan : le bouton principal mène à la suite (chapitre suivant, menace suivante ou repartir), et l'on voit ce que le prochain niveau débloque.", "Bâtiments : plus de fenêtre d'explication à l'entrée, amélioration résumée en une ligne."], fix: ["Un jour d'absence ne remet plus à zéro les récompenses quotidiennes, et un changement de saison n'efface plus les paliers gagnés.", "Texte superposé en bas des bâtiments, objectif coupé, bouton des défis qui ne menait nulle part."] },
   { v: "0.280", d: "23 déc. 2026", add: ["Premiers pas refaits : plus de longues fenêtres de texte, la Porte est montrée du doigt et le premier combat s'apprend en jouant (3 étapes). L'ultime, l'agonie et le moral s'expliquent la première fois qu'ils arrivent.", "Victoire en un écran : gains en jetons, barres d'expérience, et pour chaque objet le héros à qui il profite le plus, à équiper d'un toucher. La comparaison complète reste à un toucher.", "Bilan d'expédition : « Et maintenant ? » montre les progrès les plus proches (niveau, bâtiment, défi) ; les chiffres du combat sont repliés.", "Prochain objectif toujours visible au Bastion, même en mode Immersion.", "Combat sur téléphone : compétences plus grandes et lisibles, commandes du haut nommées."], fix: ["Fenêtres à moitié vides sur téléphone, bouton principal hors de l'écran, noms de compétences qui débordaient, messages posés sur l'objectif."] },
   { v: "0.279", d: "23 déc. 2026", add: ["Toutes les illustrations refaites en haute résolution : héros, monstres, compagnons, bâtiments, décors, portraits et icônes de compétences.", "Affichage net sur tous les écrans : décors, personnages, compagnon et vignettes dessinés à la vraie densité de l'écran."], fix: ["Un fin liseré apparaissait par moments sur le bord gauche du décor.", "Libellé du trait Hémophile sur la fiche du héros."] },
@@ -14307,23 +14341,31 @@ function butinBadge() { const b = document.querySelector(".immlamp"); if (!b) re
 
 // ── 2 bis · « Renforcer la compagnie » : équipement, talents et arbre du Bastion en un geste, puis la puissance avant → après ──
 const TAL_ROLE = { tank: ["def", "def", "off", "vol"], soin: ["mas", "mas", "def", "vol"], soutien: ["vol", "mas", "off", "def"], dps: ["off", "off", "omb", "def"] };
-function powerPending() {
+// meilleur objet de l'inventaire pour ce héros : mieux adapté à son rôle ET puissance jamais en baisse
+function gearBetter(h, kind) {
+  const free = (kind === "tr" ? ["tr1", "tr2"] : [kind]).filter(s => !(h.gear[s] && h.gear[s].lock)); if (!free.length) return null;
+  const L = S.inv.filter(it => it.kind === kind && canEquip(h, it) && !(kind === "tr" && [h.gear.tr1, h.gear.tr2].some(x => x && x.key === it.key))).sort((a, b) => (b.rar + b.tier * 2 + b.up * .5) - (a.rar + a.tier * 2 + a.up * .5)).slice(0, 14);
+  const p0 = heroPower(h); let best = null;
+  for (const slot of free) { const old = h.gear[slot]; for (const it of L) { h.gear[slot] = it; const p = heroPower(h); h.gear[slot] = old; if (p <= p0) continue; const sc = (kind === "tr" ? 0 : bestScore(h, it)); if (kind !== "tr" && sc <= 1) continue; const v = sc + (p - p0); if (!best || v > best.v) best = { it, slot, v }; }
+    if (!old) for (const it of L) { const v = 1e4 + it.rar; if (!best || v > best.v) best = { it, slot, v }; } } // emplacement vide : toujours rempli
+  return best;
+}
+function gearBest(h) { let n = 0, g = 0; for (const kind of ["wpn", "arm", "tr"]) { let b; while (g++ < 12 && (b = gearBetter(h, kind))) { if (!equip(h, b.it, b.slot)) break; n++; } } return n; }
+function powerPending(only) {
   let gear = 0, tal = 0, tree = 0;
-  for (const h of S.heroes) { tal += Math.max(0, talentPoints(h) - talentSpent(h));
-    for (const kind of ["wpn", "arm", "tr"]) { const L = kind === "tr" ? ["tr1", "tr2"] : [kind]; if (L.every(s => h.gear[s] && h.gear[s].lock)) continue;
-      if (S.inv.some(it => it.kind === kind && canEquip(h, it) && !(kind === "tr" && L.some(s => h.gear[s] && h.gear[s].key === it.key)) && bestScore(h, it) > 1 && (kind !== "tr" || L.some(s => !h.gear[s]) || bestScore(h, it) > Math.min(...L.map(s => bestScore(h, h.gear[s])))))) gear++; } }
-  try { if (gateOpen(GATE_BY.btreeAdd)) tree = btreeFree(); } catch (e) { }
+  for (const h of only ? S.heroes.filter(x => only.includes(x.id)) : S.heroes) { tal += Math.max(0, talentPoints(h) - talentSpent(h)); for (const kind of ["wpn", "arm", "tr"]) if (gearBetter(h, kind)) gear++; }
+  try { if (!only && gateOpen(GATE_BY.btreeAdd)) tree = btreeFree(); } catch (e) { }
   return { gear, tal, tree, n: gear + tal + tree };
 }
-function powerAll() {
-  const P0 = S.heroes.map(h => [h, heroPower(h)]);
-  for (const h of S.heroes) { const W = TAL_ROLE[CLASSES[h.cls].role] || TAL_ROLE.dps; let n = talentSpent(h), g = 0; while (talentPoints(h) > talentSpent(h) && g++ < 2000) if (!talentAdd(h, W[n++ % W.length])) break; }
-  try { if (gateOpen(GATE_BY.btreeAdd)) { const K = ["vigueur", "or", "xp", "potion", "lueur"]; let g = 0; while (btreeFree() > 0 && g++ < 500) { const k = K.filter(x => btree(x) < BTREE[x].max).sort((a, b) => btree(a) - btree(b))[0]; if (!k || !btreeAdd(k)) break; } } } catch (e) { }
-  const E = autoEquipAll(0);
-  return { items: E.length, L: P0.map(([h, a]) => ({ h, a, b: heroPower(h) })).filter(x => x.b !== x.a).sort((x, y) => (y.b - y.a) - (x.b - x.a)) };
+function powerAll(only) {
+  const T = only ? S.heroes.filter(x => only.includes(x.id)) : S.heroes, P0 = T.map(h => [h, heroPower(h)]);
+  for (const h of T) { const W = TAL_ROLE[CLASSES[h.cls].role] || TAL_ROLE.dps; let n = talentSpent(h), g = 0; while (talentPoints(h) > talentSpent(h) && g++ < 2000) if (!talentAdd(h, W[n++ % W.length])) break; }
+  try { if (!only && gateOpen(GATE_BY.btreeAdd)) { const K = ["vigueur", "or", "xp", "potion", "lueur"]; let g = 0; while (btreeFree() > 0 && g++ < 500) { const k = K.filter(x => btree(x) < BTREE[x].max).sort((a, b) => btree(a) - btree(b))[0]; if (!k || !btreeAdd(k)) break; } } } catch (e) { }
+  const E = T.slice().sort((a, b) => heroPower(b) - heroPower(a)).reduce((a, h) => a + gearBest(h), 0);
+  return { items: E, L: P0.map(([h, a]) => ({ h, a, b: heroPower(h) })).filter(x => x.b !== x.a).sort((x, y) => (y.b - y.a) - (x.b - x.a)) };
 }
-ACT.powerAll = () => {
-  const R = powerAll(); save(); renderHud(); const mx = Math.max(1, ...R.L.map(x => x.b));
+ACT.powerAll = v => {
+  const R = powerAll(v ? String(v).split(",") : null); save(); renderHud(); const mx = Math.max(1, ...R.L.map(x => x.b));
   modal(`<h2>${ico("up", "#8ad06a")} Compagnie renforcée</h2>${R.L.length ? `<div class="xprs one">${R.L.slice(0, 12).map(({ h, a, b }) => `<div class="xpr">${canvasSlot("xp:" + h.id, 40, 40)}<div class="xpb"><div class="row sp" style="flex-wrap:nowrap"><b>${esc(h.name.split(" ")[0])}</b><span class="tiny">Puissance ${fmt(a)} → <b class="${b >= a ? "good" : "bad"}">${fmt(b)}</b></span></div><div class="xpt"><i style="--a:${(100 * a / mx).toFixed(1)}%;--b:${(100 * b / mx).toFixed(1)}%"></i></div></div></div>`).join("")}</div>` : `<p class="small dim">Vos héros sont déjà au mieux.</p>`}
     <p class="tiny dim" style="text-align:center">Meilleur équipement porté (objets verrouillés gardés), talents répartis selon le rôle de chacun.</p>
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false, mount: xpPaint });
@@ -14348,7 +14390,8 @@ function bldFooterLine(k) {
       const panel = re => [...box.querySelectorAll(".panel")].find(p => p.querySelector("h3") && re.test(p.querySelector("h3").textContent));
       if (k === "fonderie") fold(panel(/Marché des éclats/), "Marché des éclats");
       if (k === "menagerie") { const c = box.querySelector("[data-pcoll]"); if (c && det) det.before(c); }
-      if (k === "taverne" && !wheelReady()) { const b = box.querySelector('[data-a="wheel"]'), c = b && b.closest(".card"); if (c) c.remove(); }
+      if (k === "taverne") { // la roue se tourne depuis « Butin »
+        const b = box.querySelector('[data-a="wheel"]'), c = b && b.closest(".card"); if (c) c.remove(); }
     } catch (e) { console.warn("bâtiment", e); } return r; }; }
 { const g0 = go; go = function () { UI._gFirst = null; return g0.apply(this, arguments); }; }
 
@@ -14372,6 +14415,108 @@ function bldFooterLine(k) {
 { const ga = goalsAll; goalsAll = function () { const G = ga.apply(this, arguments), T = G.filter(g => g.a === "goalTalent"); if (T.length < 2) return G; const n = S.heroes.reduce((a, h) => a + Math.max(0, talentPoints(h) - talentSpent(h)), 0), i = G.indexOf(T[0]); const L = G.filter(g => g.a !== "goalTalent"); L.splice(i, 0, Object.assign({}, T[0], { t: `${n} points de talent à dépenser`, d: "Répartis d'un geste selon le rôle de chacun.", a: "powerAll", v: "" })); return L; }; }
 // « Repartir » dit où il mène quand ce n'est pas la destination de l'objectif
 { const nh = nextGoalHTML; nextGoalHTML = function () { const h = nh.apply(this, arguments); try { const g = nextGoal(), P = S.lastExpe; if (h && g && (!P || (/Gardien à votre portée/.test(h) && String(g.v) !== P.region))) return h.replace(/data-a="quickStart"[^>]*>/, m => `data-a="${g.a}" data-v="${esc(String(g.v == null ? "" : g.v))}">`).replace("<b>Repartir</b>", `<b>${g.a === "goalGo" ? "Partir" : "Voir"}</b>`); if (!h || !P || !g || String(g.v).split(":")[0] === P.region) return h; return h.replace("<b>Repartir</b></span>", `<b>Rejouer</b><i class="ngr">${esc(regionById(P.region).n.replace(/^(Le|La|Les) /, ""))}</i></span>`); } catch (e) { return h; } }; }
+// ===== Tous les écrans simplifiés (24 déc. 2026) =====
+// 1 Forge par héros · 2 fiche du héros : un bouton qui le rend plus fort · 3 Taverne et Ménagerie compactes
+// 4 Compagnie sans filtres inutiles · 5 Porte : l'équipe et ce qu'il y a à gagner · 6 Options repliées
+
+// gain de puissance affiché sur place : « +12 »
+function powPop(el, a, b) { if (!el || b <= a) return; const d = document.createElement("span"); d.className = "powpop"; d.textContent = "+" + fmt(b - a); el.appendChild(d); setTimeout(() => d.remove(), 1200); }
+// prochaine amélioration d'un héros : la moins chère entre son arme et son armure
+function heroNextUp(h) { return ["wpn", "arm"].map(k => h.gear[k]).filter(it => it && it.up < upCap()).map(it => ({ it, c: upCost(it) })).sort((a, b) => a.c.gold - b.c.gold)[0] || null; }
+function heroUpBtn(h) {
+  const u = gateOpen(GATE_BY["bldTab:forge:up"]) ? heroNextUp(h) : null; if (!u) return "";
+  return `<button class="btn sm ${canPay(u.c) ? "gold" : "ghost off"}" data-a="heroUp" data-v="${h.id}">${u.it.kind === "wpn" ? "Arme" : "Armure"} +${u.it.up + 1} · ${fmt(u.c.gold)} ${ico("coin", "#e8c060", 13)}</button>`;
+}
+ACT.heroUp = id => {
+  const h = heroById(id), u = h && heroNextUp(h); if (!u) return toast("Équipement au maximum de votre Forge.", "bad"); const a = heroPower(h), r = upgradeItem(u.it); if (!r || r.err) return toast((r && r.err) || "Impossible.", "bad");
+  sfx("forge"); buzz(15); save(); renderHud(); const b = heroPower(h);
+  if (!$("#modal").hidden && UI.bldOpen === "forge") { const y = $("#modal .box").scrollTop; openBuilding("forge", "hero"); $("#modal .box").scrollTop = y; } else refresh();
+  requestAnimationFrame(() => powPop(document.querySelector(`[data-pow="${id}"]`), a, b));
+};
+
+// ── 1 · Forge : on arrive sur ses héros ; forger, inventaire et atelier restent à un toucher ──
+function forgeHeroesHTML() {
+  const P = powerPending(), L = S.heroes.slice().sort((a, b) => heroPower(b) - heroPower(a)), N = UI.fhAll ? L.length : 6;
+  return `${P.gear ? `<button class="nearc ok" data-a="powerAll">${ico("up", "#8ad06a", 22)}<span class="nct"><b>Renforcer la compagnie</b><small>${P.gear} meilleur${P.gear > 1 ? "s" : ""} objet${P.gear > 1 ? "s" : ""} à porter</small></span><span class="ncp">Un geste</span></button>` : `<p class="small good" style="text-align:center;margin:4px 0 8px">✓ Vos héros portent leur meilleur équipement.</p>`}
+    <div class="fhs">${L.slice(0, N).map(h => `<div class="fh">${canvasSlot("h:" + h.id, 54, 54)}<div class="fhm"><div class="row sp" style="flex-wrap:nowrap"><b>${esc(h.name.split(" ")[0])}</b><span class="tiny pow" data-pow="${h.id}">Puissance <b>${fmt(heroPower(h))}</b></span></div><div class="fhg">${["wpn", "arm", "tr1", "tr2"].map(s => slotHTML(h.gear[s], "gearSlot", h.id + ":" + s)).join("")}</div>${heroUpBtn(h)}</div></div>`).join("")}</div>
+    ${L.length > N ? `<button class="btn ghost sm" style="display:block;margin:8px auto 0" data-a="fhAll">Voir les ${L.length} héros</button>` : ""}`;
+}
+ACT.fhAll = () => { UI.fhAll = 1; openBuilding("forge", "hero"); };
+{ const ob = openBuilding; openBuilding = function (k, tab) {
+    if (k !== "forge") return ob.apply(this, arguments);
+    const eff = tab || (UI._bldLast === k ? UI.bldTab : "") || "hero", hero = eff === "hero", r = ob.call(this, k, hero ? "craft" : eff);
+    try { const box = $("#modal .box"), bar = box && [...box.querySelectorAll(".tabs")].find(t => t.querySelector('[data-v="forge:craft"]')); if (!bar) return r;
+      const up = [...bar.querySelectorAll("button")].find(b => /^forge:(up|tr|sets|gems)$/.test(b.dataset.v)); if (up) up.innerHTML = `${ico("gem")}Atelier`;
+      const inv = bar.querySelector('[data-v="forge:inv"]'); if (inv) inv.innerHTML = `${ico("chest")}Objets`;
+      bar.insertAdjacentHTML("afterbegin", `<button class="btn sm ${hero ? "on" : ""}" data-a="bldTab" data-v="forge:hero">${ico("helm")}Héros</button>`);
+      const foot = box.querySelector("details.lmore, .bldft");
+      if (hero) { UI.bldTab = "hero"; if (typeof MNAV !== "undefined" && MNAV.cur) MNAV.cur.bld = { k, tab: "hero" }; const c = bar.querySelector('[data-v="forge:craft"]'); c.classList.remove("on", "chip-on");
+        let n = bar.nextElementSibling; while (n && n !== foot && !n.classList.contains("gfirst")) { const x = n.nextElementSibling; n.remove(); n = x; } if (n && n.classList.contains("gfirst")) { let m = n.nextElementSibling; while (m && m !== foot) { const x = m.nextElementSibling; m.remove(); m = x; } }
+        const d = document.createElement("div"); d.innerHTML = frTypo(forgeHeroesHTML()); if (foot) foot.before(d); else box.appendChild(d); fillCanvases(d, (c2, id) => { const h = heroById(id.split(":")[1]); if (h) paintHero(c2, h); }); }
+      else if (eff === "craft") { // le meilleur palier portable d'abord, les anciens repliés
+        const cls = UI.forgeCls && S.heroes.some(h => h.cls === UI.forgeCls) ? UI.forgeCls : (S.heroes[0] || {}).cls, lv = Math.max(1, ...S.heroes.filter(h => h.cls === cls).map(h => h.lvl)), top = Math.min(S.bld.forge, Math.max(1, TIER_LVL.filter(l => l <= lv).length - 1));
+        const z = box.querySelector('[data-a="tierZoom"]'), grid = z && z.closest(".grid"); if (grid) { const cards = [...grid.children].filter(c => c.querySelector('[data-a="tierZoom"]')), tOf = c => +c.querySelector('[data-a="tierZoom"]').dataset.v.split(":")[1];
+          const best = cards.find(c => tOf(c) === top), low = cards.filter(c => tOf(c) < top); if (best) { best.classList.add("sel"); const h3 = best.querySelector("h3"); if (h3) h3.insertAdjacentHTML("beforeend", ` <span class="tag good">Conseillé</span>`); grid.prepend(best); }
+          if (low.length) { const d = document.createElement("details"); d.className = "lmore"; d.innerHTML = `<summary>Paliers inférieurs (${low.length})</summary><div class="grid" style="--min:250px"></div>`; low.forEach(c => d.lastChild.appendChild(c)); grid.after(d); } } }
+    } catch (e) { console.warn("forge", e); } return r; }; }
+{ const b0 = ACT.bld; ACT.bld = function (k) { if (k === "forge") { sfx("open"); return openBuilding("forge", "hero"); } return b0.apply(this, arguments); }; }
+
+// ── 2 · fiche du héros : le prochain pas en haut, un geste par onglet ──
+function heroStepHTML(h) {
+  const P = powerPending([h.id]), G = nextGain(h), n = P.gear + P.tal;
+  return `<div class="hstep"><div class="row sp" style="flex-wrap:nowrap"><span class="pow" data-pow="${h.id}">Puissance <b>${fmt(heroPower(h))}</b></span>${G ? `<span class="tiny dim" style="text-align:right">Niveau ${G.lvl} : <b class="gold">${G.t}</b></span>` : ""}</div>
+    <div class="row" style="gap:8px;margin-top:8px;justify-content:center">${n ? `<button class="btn main" data-a="powerAll" data-v="${h.id}">${ico("up", "#8ad06a", 15)}Renforcer</button>` : ""}${heroUpBtn(h)}</div>${n ? `<div class="tiny dim" style="text-align:center;margin-top:5px">${[P.gear ? `${P.gear} meilleur${P.gear > 1 ? "s" : ""} objet${P.gear > 1 ? "s" : ""}` : "", P.tal ? `${P.tal} point${P.tal > 1 ? "s" : ""} de talent` : ""].filter(Boolean).join(" · ")}</div>` : ""}</div>`;
+}
+function skRound(h) { const L = h.skills.map(k => ({ k, r: h.skr[k] || 1 })).filter(x => x.r < 5 && x.r < skillRankMax(h)), lo = Math.min(...L.map(x => x.r)), T = L.filter(x => x.r === lo), c = skillUpCost(lo || 1); return T.length ? { T, r: lo, gold: c.gold * T.length, essence: c.essence * T.length } : null; }
+ACT.skAll = id => { const h = heroById(id), R = h && skRound(h); if (!R) return; const a = heroPower(h); let n = 0; for (const x of R.T) { const r = skillUp(h, x.k); if (r.err) { if (!n) toast(r.err, "bad"); break; } n++; } if (!n) return; sfx("level"); save(); renderHud(); refresh(); toast(`${n} compétence${n > 1 ? "s" : ""} au rang ${R.r + 1}`, "good"); };
+{ const hm = SCREENS.hero.mount; SCREENS.hero.mount = function (id) { const r = hm.apply(this, arguments);
+    try { const h = heroById(id), w = $("#view .wrap"); if (!h || !w) return r; const h1 = w.querySelector("h1"), bar = h1 && h1.nextElementSibling; if (bar) { const lore = h1.parentElement.querySelector("p.lore"); (lore || bar).insertAdjacentHTML("beforebegin", frTypo(heroStepHTML(h))); if (lore) lore.classList.add("bldlore"); }
+      const h2 = [...w.children].find(e => e.tagName === "H2" && /Compétences/.test(e.textContent)), R = skRound(h);
+      if (h2 && R) { const d = document.createElement("div"); d.className = "hgo"; const ok = canPay({ gold: R.gold, essence: R.essence }); d.innerHTML = `<button class="btn ${ok ? "main" : "ghost off"}" data-a="skAll" data-v="${h.id}">Équipées au rang ${R.r + 1} · ${fmt(R.gold)}&nbsp;${ico("coin", "#e8c060", 14)}${R.essence ? ` ${R.essence} ${ico("essence", "#7ad0ff", 14)}` : ""}</button>`; if (h2.nextElementSibling) h2.nextElementSibling.prepend(d); }
+      const tp = w.querySelector('[data-a="talentAdd"]'), pan = tp && tp.closest(".panel"); if (pan && talentPoints(h) > talentSpent(h)) { const g = pan.querySelector(".grid"); g.insertAdjacentHTML("beforebegin", `<div class="hgo"><button class="btn main" data-a="talAuto" data-v="${h.id}">Répartir pour moi</button></div>`); }
+      const lock = [...w.querySelectorAll('[data-a="setOutfit"].off')]; if (lock.length > 2) { const d = document.createElement("details"); d.className = "lmore"; d.style.width = "100%"; d.innerHTML = `<summary>Tenues à débloquer (${lock.length})</summary><div class="row" style="gap:4px;flex-wrap:wrap"></div>`; const row = lock[0].parentElement; lock.forEach(b => d.lastChild.appendChild(b)); row.appendChild(d); }
+      const ds = w.querySelector('[data-a="dismiss"]'); if (ds) ds.insertAdjacentHTML("beforebegin", hubShowBtn(h));
+    } catch (e) { console.warn("fiche", e); } return r; }; }
+ACT.talAuto = id => { const h = heroById(id); if (!h) return; const W = TAL_ROLE[CLASSES[h.cls].role] || TAL_ROLE.dps, a = heroPower(h); let n = talentSpent(h), g = 0; while (talentPoints(h) > talentSpent(h) && g++ < 2000) if (!talentAdd(h, W[n++ % W.length])) break; sfx("level"); save(); refresh(); toast(`Talents répartis : puissance ${fmt(a)} → ${fmt(heroPower(h))}`, "good"); };
+
+// ── 3 · Taverne : la recrue qui manque au groupe est signalée et placée en tête ──
+function recruitBest() {
+  const roles = new Set(S.heroes.map(h => CLASSES[h.cls].role)), cls = new Set(S.heroes.map(h => h.cls)), miss = ["tank", "soin", "dps", "soutien"].filter(r => !roles.has(r)); let b = null;
+  S.recruits.forEach((h, i) => { const r = CLASSES[h.cls].role, sc = (miss.includes(r) ? 1000 - miss.indexOf(r) * 100 : 0) + (cls.has(h.cls) ? 0 : 40) + h.lvl + (S.gold >= recruitPrice(i) ? 20 : 0); if (!b || sc > b.sc) b = { i, sc, why: miss.includes(r) ? `Il vous manque un ${ROLES[r].n.toLowerCase().replace("dégâts", "attaquant")}` : cls.has(h.cls) ? "La plus forte" : "Nouvelle classe" }; });
+  return b;
+}
+{ const ob = openBuilding; openBuilding = function (k) { const r = ob.apply(this, arguments);
+    try { const box = $("#modal .box"); if (!box) return r;
+      if (k === "taverne" && UI.tavTab === "rec" && S.recruits.length > 1) { const B = recruitBest(), btn = B && box.querySelector(`[data-a="recruit"][data-v="${B.i}"]`), c = btn && btn.closest(".reccard"); if (c) { c.classList.add("sel"); (c.querySelector("canvas") || c.firstChild).insertAdjacentHTML("afterend", `<div class="recwhy">★ ${B.why}</div>`); c.parentElement.prepend(c); } }
+      const mo = k === "taverne" && box.querySelector("[data-month]"), tb = mo && mo.nextElementSibling; if (tb && tb.classList.contains("tabs")) tb.after(mo); // les onglets restent en haut
+      if (k === "menagerie") box.classList.add("petbox"); else box.classList.remove("petbox");
+    } catch (e) { console.warn("taverne", e); } return r; }; }
+
+// ── 4 · Compagnie : filtres et tris seulement quand il y a du monde ──
+{ const hh = SCREENS.heroes.html; SCREENS.heroes.html = function () { if (S.heroes.length <= 8) { UI.heroTab = "all"; } let h = hh.apply(this, arguments);
+    h = h.replace('<div class="wrap">', `<div class="wrap heroeslist${S.heroes.length <= 8 ? " few" : ""}">`);
+    return h.replace(/(data-go="hero" data-arg="([^"]+)"[\s\S]*?)<span class="tiny dim">Puissance ([\d\s\u00a0\u202f]+) · [^<]*<\/span>/g, (m, a, id, p) => { const P = powerPending([id]); return `${a}<span class="tiny">Puissance <b class="gold">${p}</b>${P.gear + P.tal ? ` <span class="tag good">peut être renforcé</span>` : ""}</span>`; }); }; }
+
+// ── 5 · la Porte : ce que cette victoire rapporte, et l'équipe sous les yeux ──
+function xpPrizes(E) {
+  if (E.region === "abime") return []; const i = REGIONS.findIndex(r => r.id === E.region), p = S.prog[E.region], t = E.threat || 0, done = p && p.clears && t <= (p.threat || 0), L = [];
+  if (done) return [["gem", `Légendaire assuré ${sureLeft() === 1 ? "au prochain gardien" : `dans ${sureLeft()} gardiens au plus`}`]];
+  if (!t && REGIONS[i + 1]) L.push(["map", `Chapitre suivant : ${REGIONS[i + 1].n}`]);
+  const pet = PET_IDS.find(id => PETS[id].unl && PETS[id].unl[0] === i && PETS[id].unl[1] === t + 1 && !S.pets.owned.includes(id)); if (pet) L.push(["paw", `Compagnon : ${PETS[pet].n}`]);
+  if (t < 4) L.push(["skull", `Menace ${THREAT_N[t + 1]}, butin plus riche`]); if (!t) L.push(["shard", "3 éclats et de l'or en plus"]);
+  return L.slice(0, 3);
+}
+{ const xl = xpLevelHTML; xpLevelHTML = function (E) { const h = xl.apply(this, arguments); try { const L = xpPrizes(E); if (!h || !L.length) return h;
+      return h.replace(/<div class="tiny dim" style="text-align:center;margin-top:4px">Les menaces[^<]*<\/div>/, "").replace(/<\/div>$/, `<div class="xprize"><span class="tiny gold">À gagner</span>${L.map(([i, t]) => `<span>${ico(i, "#ffd27a", 15)}${t}</span>`).join("")}</div></div>`); } catch (e) { return h; } }; }
+{ const eh = SCREENS.expe.html; SCREENS.expe.html = function () { const h = eh.apply(this, arguments); if (S.run || !UI.expe || xpCur() !== "map") return h; const E = UI.expe, st = AD().streak || 0;
+    const mini = `<button class="xpmini" data-a="xp3" data-v="team" title="Changer la compagnie">${[3, 2, 1, 0].map(i => { const x = heroById(E.party[i]); return x ? `<span class="${isInjured(x) ? "hurt" : ""}">${canvasSlot("ro:" + x.id, 42, 42)}<i>${x.lvl}</i></span>` : `<span class="none">+</span>`; }).join("")}</button>`;
+    return h.replace('<div class="stickybar">', () => `<div class="stickybar xpbar">${mini}${st > 1 ? `<span class="small gold xpst">Série de ${st} : +${Math.round(streakMul() * 100)} % d'or</span>` : ""}`); }; }
+
+// ── 6 · Options : le son et le jeu ouverts, le reste replié ──
+{ const om = SCREENS.options.mount; SCREENS.options.mount = function () { const r = om && om.apply(this, arguments);
+    try { const H = [...document.querySelectorAll("#view .optsect")]; UI.optOpen = UI.optOpen || {};
+      H.forEach((h, i) => { const n = h.textContent.trim(), L = []; let e = h.nextElementSibling; while (e && !e.classList.contains("optsect") && !e.classList.contains("sep")) { L.push(e); e = e.nextElementSibling; }
+        const set = () => { const on = UI.optOpen[n] != null ? UI.optOpen[n] : i < 2; h.classList.toggle("shut", !on); L.forEach(x => x.classList.toggle("athid", !on)); }; h.setAttribute("role", "button"); h.tabIndex = 0; h.onclick = () => { UI.optOpen[n] = h.classList.contains("shut"); set(); }; set(); }); } catch (e) { } return r; }; }
 /* PlayDrop : actif seulement dans la version publiée sur PlayDrop (window.CC_PD, posé par pd/mkpd.sh, qui charge aussi le SDK).
    – sauvegarde en ligne : la partie suit le joueur d'un appareil à l'autre (sdk.me.appData, code compressé CC1) ;
    – classements : profondeur de l'Abîme, niveau d'aventure, chapitres vaincus ;

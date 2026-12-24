@@ -254,6 +254,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - `src/37_650_simple_ui.js` : `ACT.butin` (remplace la lanterne ; `butinReady`, tuiles tirées de `RAIL_STORE`), `butinTakeAll`/`ACT.butinTake` (révélation), `powerPending`/`powerAll` (équipement + talents selon `TAL_ROLE` + `BTREE`), `nextGain`, `sureHTML`, `bldFooterLine` (pied des bâtiments sur une ligne), guides de bâtiment dans la page (`guideShow` désactivé), suite logique au bilan. `src/08_350_sure.js` : Légendaire assuré (`SURE_N` 4, `S.sure`), connexion sans remise à zéro, paliers de saison encaissés au changement.
 - Nouveau système au Bastion : une tuile dans « À visiter », jamais une icône de plus sur l'écran.
 
+## Tous les écrans simplifiés (24 déc. 2026, v0.282)
+- `src/37_660_simple2_ui.js` : Forge › onglet `hero` par défaut (`forgeHeroesHTML`, `heroNextUp`, `ACT.heroUp`, gain affiché par `powPop` sur `[data-pow]`), « Améliorer » devient Atelier ; fiche du héros (`heroStepHTML`, `ACT.skAll`, `ACT.talAuto`, `powerAll("id")`) ; Taverne (`recruitBest`) ; Porte (`xpPrizes` = gains de la première victoire, `.xpmini` = compagnie) ; Options repliées (`UI.optOpen`). `gearBetter`/`gearBest` (37_650) : « Renforcer » ne pose un objet que si la puissance du héros monte.
+- Onglets sur téléphone : jusqu'à 6 onglets = grille sans défilement (CSS seul, fin de head.html). Ne pas dépasser 6 onglets par rangée, libellés courts.
+
 ## Haute résolution (23 déc. 2026, v0.279)
 - Cause de la pixellisation : images réduites à 430–470 px de haut, décors dessinés en 1280 × 720 puis étirés, densité plafonnée à 2, sprites du Bastion / de la marche / du compagnon et vignettes dessinés sans la densité.
 - 716 images refaites (héros 800 px, monstres 800, gardiens 1280, compagnons ×1,7, bâtiments 1008, décors 2912 × 1632, événements 1680, planches de compétences ×1,6) : couleurs reprises des originaux Canva, découpe (alpha) du jeu gardée. Outils : `art/pipeline/hd/` (`match.py` retrouve chaque image dans les pages exportées, `hd.py <motif>` reconstruit, `sr.py` agrandit avec Real-ESRGAN `realesr-general-x4v3.pth`, à retélécharger depuis GitHub + torch CPU).

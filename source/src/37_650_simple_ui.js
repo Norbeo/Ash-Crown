@@ -78,23 +78,31 @@ function butinBadge() { const b = document.querySelector(".immlamp"); if (!b) re
 
 // ── 2 bis · « Renforcer la compagnie » : équipement, talents et arbre du Bastion en un geste, puis la puissance avant → après ──
 const TAL_ROLE = { tank: ["def", "def", "off", "vol"], soin: ["mas", "mas", "def", "vol"], soutien: ["vol", "mas", "off", "def"], dps: ["off", "off", "omb", "def"] };
-function powerPending() {
+// meilleur objet de l'inventaire pour ce héros : mieux adapté à son rôle ET puissance jamais en baisse
+function gearBetter(h, kind) {
+  const free = (kind === "tr" ? ["tr1", "tr2"] : [kind]).filter(s => !(h.gear[s] && h.gear[s].lock)); if (!free.length) return null;
+  const L = S.inv.filter(it => it.kind === kind && canEquip(h, it) && !(kind === "tr" && [h.gear.tr1, h.gear.tr2].some(x => x && x.key === it.key))).sort((a, b) => (b.rar + b.tier * 2 + b.up * .5) - (a.rar + a.tier * 2 + a.up * .5)).slice(0, 14);
+  const p0 = heroPower(h); let best = null;
+  for (const slot of free) { const old = h.gear[slot]; for (const it of L) { h.gear[slot] = it; const p = heroPower(h); h.gear[slot] = old; if (p <= p0) continue; const sc = (kind === "tr" ? 0 : bestScore(h, it)); if (kind !== "tr" && sc <= 1) continue; const v = sc + (p - p0); if (!best || v > best.v) best = { it, slot, v }; }
+    if (!old) for (const it of L) { const v = 1e4 + it.rar; if (!best || v > best.v) best = { it, slot, v }; } } // emplacement vide : toujours rempli
+  return best;
+}
+function gearBest(h) { let n = 0, g = 0; for (const kind of ["wpn", "arm", "tr"]) { let b; while (g++ < 12 && (b = gearBetter(h, kind))) { if (!equip(h, b.it, b.slot)) break; n++; } } return n; }
+function powerPending(only) {
   let gear = 0, tal = 0, tree = 0;
-  for (const h of S.heroes) { tal += Math.max(0, talentPoints(h) - talentSpent(h));
-    for (const kind of ["wpn", "arm", "tr"]) { const L = kind === "tr" ? ["tr1", "tr2"] : [kind]; if (L.every(s => h.gear[s] && h.gear[s].lock)) continue;
-      if (S.inv.some(it => it.kind === kind && canEquip(h, it) && !(kind === "tr" && L.some(s => h.gear[s] && h.gear[s].key === it.key)) && bestScore(h, it) > 1 && (kind !== "tr" || L.some(s => !h.gear[s]) || bestScore(h, it) > Math.min(...L.map(s => bestScore(h, h.gear[s])))))) gear++; } }
-  try { if (gateOpen(GATE_BY.btreeAdd)) tree = btreeFree(); } catch (e) { }
+  for (const h of only ? S.heroes.filter(x => only.includes(x.id)) : S.heroes) { tal += Math.max(0, talentPoints(h) - talentSpent(h)); for (const kind of ["wpn", "arm", "tr"]) if (gearBetter(h, kind)) gear++; }
+  try { if (!only && gateOpen(GATE_BY.btreeAdd)) tree = btreeFree(); } catch (e) { }
   return { gear, tal, tree, n: gear + tal + tree };
 }
-function powerAll() {
-  const P0 = S.heroes.map(h => [h, heroPower(h)]);
-  for (const h of S.heroes) { const W = TAL_ROLE[CLASSES[h.cls].role] || TAL_ROLE.dps; let n = talentSpent(h), g = 0; while (talentPoints(h) > talentSpent(h) && g++ < 2000) if (!talentAdd(h, W[n++ % W.length])) break; }
-  try { if (gateOpen(GATE_BY.btreeAdd)) { const K = ["vigueur", "or", "xp", "potion", "lueur"]; let g = 0; while (btreeFree() > 0 && g++ < 500) { const k = K.filter(x => btree(x) < BTREE[x].max).sort((a, b) => btree(a) - btree(b))[0]; if (!k || !btreeAdd(k)) break; } } } catch (e) { }
-  const E = autoEquipAll(0);
-  return { items: E.length, L: P0.map(([h, a]) => ({ h, a, b: heroPower(h) })).filter(x => x.b !== x.a).sort((x, y) => (y.b - y.a) - (x.b - x.a)) };
+function powerAll(only) {
+  const T = only ? S.heroes.filter(x => only.includes(x.id)) : S.heroes, P0 = T.map(h => [h, heroPower(h)]);
+  for (const h of T) { const W = TAL_ROLE[CLASSES[h.cls].role] || TAL_ROLE.dps; let n = talentSpent(h), g = 0; while (talentPoints(h) > talentSpent(h) && g++ < 2000) if (!talentAdd(h, W[n++ % W.length])) break; }
+  try { if (!only && gateOpen(GATE_BY.btreeAdd)) { const K = ["vigueur", "or", "xp", "potion", "lueur"]; let g = 0; while (btreeFree() > 0 && g++ < 500) { const k = K.filter(x => btree(x) < BTREE[x].max).sort((a, b) => btree(a) - btree(b))[0]; if (!k || !btreeAdd(k)) break; } } } catch (e) { }
+  const E = T.slice().sort((a, b) => heroPower(b) - heroPower(a)).reduce((a, h) => a + gearBest(h), 0);
+  return { items: E, L: P0.map(([h, a]) => ({ h, a, b: heroPower(h) })).filter(x => x.b !== x.a).sort((x, y) => (y.b - y.a) - (x.b - x.a)) };
 }
-ACT.powerAll = () => {
-  const R = powerAll(); save(); renderHud(); const mx = Math.max(1, ...R.L.map(x => x.b));
+ACT.powerAll = v => {
+  const R = powerAll(v ? String(v).split(",") : null); save(); renderHud(); const mx = Math.max(1, ...R.L.map(x => x.b));
   modal(`<h2>${ico("up", "#8ad06a")} Compagnie renforcée</h2>${R.L.length ? `<div class="xprs one">${R.L.slice(0, 12).map(({ h, a, b }) => `<div class="xpr">${canvasSlot("xp:" + h.id, 40, 40)}<div class="xpb"><div class="row sp" style="flex-wrap:nowrap"><b>${esc(h.name.split(" ")[0])}</b><span class="tiny">Puissance ${fmt(a)} → <b class="${b >= a ? "good" : "bad"}">${fmt(b)}</b></span></div><div class="xpt"><i style="--a:${(100 * a / mx).toFixed(1)}%;--b:${(100 * b / mx).toFixed(1)}%"></i></div></div></div>`).join("")}</div>` : `<p class="small dim">Vos héros sont déjà au mieux.</p>`}
     <p class="tiny dim" style="text-align:center">Meilleur équipement porté (objets verrouillés gardés), talents répartis selon le rôle de chacun.</p>
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false, mount: xpPaint });
@@ -119,7 +127,8 @@ function bldFooterLine(k) {
       const panel = re => [...box.querySelectorAll(".panel")].find(p => p.querySelector("h3") && re.test(p.querySelector("h3").textContent));
       if (k === "fonderie") fold(panel(/Marché des éclats/), "Marché des éclats");
       if (k === "menagerie") { const c = box.querySelector("[data-pcoll]"); if (c && det) det.before(c); }
-      if (k === "taverne" && !wheelReady()) { const b = box.querySelector('[data-a="wheel"]'), c = b && b.closest(".card"); if (c) c.remove(); }
+      if (k === "taverne") { // la roue se tourne depuis « Butin »
+        const b = box.querySelector('[data-a="wheel"]'), c = b && b.closest(".card"); if (c) c.remove(); }
     } catch (e) { console.warn("bâtiment", e); } return r; }; }
 { const g0 = go; go = function () { UI._gFirst = null; return g0.apply(this, arguments); }; }
 

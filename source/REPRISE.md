@@ -6,7 +6,7 @@
 > Attache le dépôt, clone-le dans `/home/claude/ash-crown`, puis lis **en entier** `CLAUDE.md` (surtout les sections de décembre 2026) et `source/REPRISE.md` avant de toucher à quoi que ce soit. Réponds toujours en français.
 > Ce que je veux modifier : …
 
-## 2. État au 25 décembre 2026 (v0.304)
+## 2. État au 26 décembre 2026 (v0.305)
 
 - Jeu complet : 15 classes (paliers I–V + 2 voies VI–X chacune), 20 chapitres + l'Abîme, 63 compagnons, cycles de nouvelle partie, Bastion à 7 bâtiments. Illustrations en haute résolution (v0.279).
 - Interface simplifiée (v0.280 à v0.284) : une seule action évidente par écran, le détail replié, aucune mécanique de pression. Butin unique au Bastion, Forge par héros, relique au choix après chaque élite, fiche du gardien courte, veillée « Faire au mieux ».
@@ -17,7 +17,8 @@
 - Combat stable (v0.288) : barre du bas de hauteur fixe, récit de l'action pendant le tour des autres, textes sans chevauchement. Cartes de la Ménagerie et de la Taverne à un seul bouton, « Voir la suite » dans les longues listes.
 - Finitions (v0.290) : messages un par un et nouvelles réunies au Bastion, carte de chapitre qui montre ce qui s'ouvre, « Acheter et équiper » chez le colporteur, compétence apprise dans la fenêtre de victoire, première ouverture deux fois plus légère.
 - v0.291 : combat à un pouce (compétence conseillée déjà choisie, la retoucher la lance sur l'anneau d'or), marchand en deux onglets, compagnie en pied sur PC, compétences au combat et réserve.
-- v0.304 : 96 illustrations de Noël intégrées, poches de gris retirées de 30 anciennes images, ménage des fichiers inutilisés, historique de `main` repris à zéro (cloner avec `--single-branch` ; 11 vieilles branches d'essai restent à supprimer sur GitHub si l'utilisateur est d'accord).
+- v0.305 : tour complet du jeu, libellé manquant corrigé dans le détail des bonus, test `texte.js` (cherche undefined/NaN dans tous les textes).
+- v0.304 : 96 illustrations de Noël intégrées, poches de gris retirées de 30 anciennes images, ménage des fichiers inutilisés, historique de `main` repris à zéro (cloner avec `--single-branch` ; 11 vieilles branches d'essai restent à supprimer sur github.com/Norbeo/Ash-Crown/branches : l'utilisateur est d'accord, mais l'espace de travail ne peut pas le faire).
 - v0.303 : fins de raid, d'Arène, d'Épreuve et d'Abîme dites clairement, bilan plus court, test automatique des modes spéciaux.
 - v0.302 : ennemi juré mis en avant (entrée, prime, carte « Venger »), butin des premiers niveaux toujours utile, fiche du héros à quatre onglets avant le niveau 15.
 - v0.301 : fiche de compagnon refaite, synergies à former d'un bouton, défis de classe.

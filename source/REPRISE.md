@@ -17,7 +17,7 @@
 - Combat stable (v0.288) : barre du bas de hauteur fixe, récit de l'action pendant le tour des autres, textes sans chevauchement. Cartes de la Ménagerie et de la Taverne à un seul bouton, « Voir la suite » dans les longues listes.
 - Finitions (v0.290) : messages un par un et nouvelles réunies au Bastion, carte de chapitre qui montre ce qui s'ouvre, « Acheter et équiper » chez le colporteur, compétence apprise dans la fenêtre de victoire, première ouverture deux fois plus légère.
 - v0.291 : combat à un pouce (compétence conseillée déjà choisie, la retoucher la lance sur l'anneau d'or), marchand en deux onglets, compagnie en pied sur PC, compétences au combat et réserve.
-- v0.304 : 96 illustrations de Noël intégrées, poches de gris retirées de 30 anciennes images, ménage des fichiers inutilisés et de l'historique Git.
+- v0.304 : 96 illustrations de Noël intégrées, poches de gris retirées de 30 anciennes images, ménage des fichiers inutilisés, historique de `main` repris à zéro (cloner avec `--single-branch` ; 11 vieilles branches d'essai restent à supprimer sur GitHub si l'utilisateur est d'accord).
 - v0.303 : fins de raid, d'Arène, d'Épreuve et d'Abîme dites clairement, bilan plus court, test automatique des modes spéciaux.
 - v0.302 : ennemi juré mis en avant (entrée, prime, carte « Venger »), butin des premiers niveaux toujours utile, fiche du héros à quatre onglets avant le niveau 15.
 - v0.301 : fiche de compagnon refaite, synergies à former d'un bouton, défis de classe.

@@ -1,0 +1,85 @@
+// ── Améliorations du 6 nov. (matin), interface ──
+const insertAfterLore = (html) => { const box = $("#modal .box"); if (!box) return; const p = box.querySelector("p.lore") || box.querySelector("h2"); if (p) p.insertAdjacentHTML("afterend", html); };
+
+// 1 · ordres tactiques : boutons dans la fiche du gardien (37_680_expe3_ui.js)
+ACT.setOrder = x => { const [k, v] = x.split("|"), run = S.run; if (!run) return; run.order = run.order === k ? null : k; save(); const [c, i] = v.split(":").map(Number); bossBriefing(run, run.map[c][i], v); };
+
+// 2 · 4 · points faibles et défi annoncés au début du combat
+if (typeof startCombat === "function") { const sc0 = startCombat; startCombat = (...a) => { const r = sc0(...a); setTimeout(() => { const B = CB.B; if (!B) return; const msg = [];
+  if (B.chal && CHALLENGES[B.chal]) msg.push(`${ico("trophy", "#e8c878", 13)} Défi <b>${CHALLENGES[B.chal].n}</b> : ${CHALLENGES[B.chal].d} (or ×2 et un objet)`);
+  for (const e of B.enemies) if (e.wp) msg.push(`${ico("aim", "#ff9a6a", 13)} ${esc(e.name)} : point faible <b>${e.wp.n}</b> (${e.wp.hits} critiques)`);
+  if (B.tactic) msg.push(`${ico("banner", "#e8c878", 13)} Ordre : <b>${ORDERS[B.tactic].n}</b>`);
+  if (msg.length) toast(msg.join("<br>")); }, 1600); return r; }; }
+// lignes de récompense : défi, champion, légende, relique renforcée
+if (typeof rewardModal === "function") { const rm0 = rewardModal; rewardModal = (title, text, R, ups, onClose) => { rm0(title, text, R, ups, onClose); const L = [];
+  if (R.chal) L.push(`${ico("trophy", "#e8c878", 22)}<b>Défi réussi : ${CHALLENGES[R.chal].n}</b> — or doublé et un objet en plus`);
+  if (R.champ) L.push(`${ico("crown", "#ff9a6a", 22)}<b>Champion vaincu</b> — butin Épique`);
+  if (R.legend) L.push(`${ico("star", "#ffd27a", 22)}<b>Légende de la semaine accomplie</b> — +5 éclats et un objet Mythique`);
+  if (R.gem && typeof gemName === "function") L.push(`${ico("gem", "#e8a0ff", 22)}<b>Gemme : ${gemName(R.gem)}</b>`);
+  if (R.relic && S.run && (S.run.relicUp || {})[R.relic]) L.push(`<span class="icbig">${icoOr("rel_" + R.relic, "gem", "#e8c878", 22)}</span><b>Relique renforcée : ${RELICS[R.relic].n}</b> (+50 % d'effet)`);
+  if (L.length) { const h2 = $("#modal .box h2"); if (h2) h2.insertAdjacentHTML("afterend", L.map(l => `<div class="reward" style="color:var(--gold2)">${l}</div>`).join("")); } }; }
+
+// 5 · spécialisation du compagnon évolué (fiche du compagnon)
+ACT.petSpec = v => { const [id, k] = v.split(":"); (S.petSpec = S.petSpec || {})[id] = k; save(); toast(`${PETS[id].n} : ${PET_SPECS[k].n}.`, "good"); petSheet(id); };
+
+// 6 · héritage annoncé à l'embauche
+{ const ar0 = ACT.recruit; ACT.recruit = i => { const n0 = (S.legacies || []).length, L = n0 ? S.legacies[0] : null; ar0(i); if (L && (S.legacies || []).length < n0) toast(`Héritage de <b>${esc(L.name)}</b> : la recrue reçoit le trait <b>${TRAITS[L.trait].n}</b>.`, "epic"); }; }
+
+// 8 · arbre du Bastion (dans la Salle des maîtres) · 10 · contrats (dans la Taverne)
+function btreeHTML() { const free = btreeFree();
+  return `<div class="panel" style="padding:10px;margin:8px 0"><div class="row sp"><h3 style="margin:0">${ico("tree", "#8ad06a", 15)} Arbre du Bastion</h3><span class="tiny ${free ? "good" : "dim"}">${free} point${free > 1 ? "s" : ""} libre${free > 1 ? "s" : ""} (1 par niveau d'aventure)</span></div>
+  <div class="col" style="margin-top:6px">${Object.entries(BTREE).map(([k, B]) => `<div class="row sp"><span class="small"><b>${B.n}</b> <span class="tiny dim">${B.d}</span></span><span class="row" style="gap:4px"><span class="tiny gold">${btree(k)}/${B.max}</span><button class="btn sm ${free && btree(k) < B.max ? "gold" : "ghost off"}" data-a="btreeAdd" data-v="${k}">+1</button></span></div>`).join("")}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost sm" data-a="btreeReset">Réinitialiser (gratuit)</button></div></div>`; }
+ACT.btreeAdd = k => { if (!btreeAdd(k)) return toast("Plus de point libre.", "bad"); save(); renderHud(); openBuilding("academie"); };
+ACT.btreeReset = () => { btreeReset(); save(); openBuilding("academie"); };
+// une quête : l'objectif, l'avancement, la récompense ; le bouton n'apparaît que s'il y a quelque chose à prendre
+function questRow(q) { const ok = q.got >= q.goal; return `<div class="qrow ${ok && !q.done ? "ok" : ""} ${q.done ? "done" : ""}"><div class="qrt"><div class="row sp" style="flex-wrap:nowrap"><b>${q.n}</b><span class="qrw">${q.rew}</span></div>${q.done ? "" : `<div class="qrb"><div class="bar xp"><i style="width:${Math.min(100, 100 * q.got / q.goal)}%"></i></div><span class="tiny dim">${Math.min(q.got, q.goal)} / ${q.goal}</span></div>`}</div>${q.done ? '<span class="tag good">Reçu</span>' : ok ? `<button class="btn sm gold" data-a="${q.act}" data-v="${q.v}">Prendre</button>` : ""}</div>`; }
+function tavContractsHTML() { const C = tavContracts();
+  return `<div class="panel" style="padding:10px;margin:8px 0"><h3 style="margin:0">${ico("quest", "#b48cff", 15)} Contrats du jour</h3><div class="col" style="margin-top:6px">${C.list.map((c, i) => { const T = TAV_CONTRACTS.find(t => t.k === c.k), ok = c.got >= c.n;
+    return questRow({ n: T.d(c.n), got: c.got, goal: c.n, done: c.done, act: "tavClaim", v: i, rew: `${fmt(c.gold)} or${c.shards ? " · " + c.shards + " éclat" + (c.shards > 1 ? "s" : "") : ""}` }); }).join("")}</div></div>`; }
+ACT.tavClaim = i => { const r = tavContractClaim(+i); if (!r) return toast("Contrat pas encore rempli.", "bad"); sfx("coin"); save(); renderHud(); toast(`Contrat rempli : +${r.gold} or${r.shards ? `, +${r.shards} éclats` : ""}.`, "good"); openBuilding("taverne"); };
+if (typeof openBuilding === "function") { const ob0 = openBuilding; openBuilding = (k, tab) => { ob0(k, tab); if (k === "academie") insertAfterLore(btreeHTML()); if (k === "taverne" && UI.tavTab === "quest") insertAfterLore(tavContractsHTML()); }; }
+
+// 9 · légende de la semaine · 13 · séries d'expéditions (préparation)
+function legendWeekHTML(E) { const L = legendWeek(); if (!L || E.region !== L.region || E.daily || E.rush) return "";
+  const d = `Gardien imposé : <b>${L.boss ? esc(MONSTERS[L.boss].n) : "—"}</b> · ${LEGEND_RULES[L.rule]} · 5 éclats et un objet Mythique (une fois par semaine).`;
+  return L.done ? `<div class="row" style="margin-top:6px"><button class="btn sm ghost" data-a="noop" data-v="done">${ico("star", "#ffd27a", 14)}Légende de la semaine</button><span class="tiny dim">Accomplie. Une nouvelle arrive lundi.</span></div>` : `<div class="row" style="margin-top:6px"><button class="btn sm ${E.legend ? "gold" : "ghost"}" data-a="toggleLegend">${ico("star", "#ffd27a", 14)}Légende de la semaine</button><span class="tiny dim">${d}</span></div>`; }
+ACT.seriesEvo = () => { UI.seriesEvo = !UI.seriesEvo; refresh(); };
+if (typeof nightToggleHTML === "function") { const nt0 = nightToggleHTML; nightToggleHTML = E => nt0(E) + legendWeekHTML(E) + seriesHTML(E); }
+ACT.toggleLegend = () => { UI.expe.legend = !UI.expe.legend; refresh(); };
+ACT.seriesN = v => { UI.seriesN = +v; refresh(); };
+{ const L0 = ACT.launch; ACT.launch = (...a) => { const E = UI.expe, had = !!S.run; L0(...a); if (!had && S.run) { if (E.legend) E.legend = false; if (UI.seriesN && !S.repeat) S.repeat = { left: UI.seriesN - 1, cfg: { region: E.region, party: E.party.slice(), pet: E.pet, threat: E.threat, night: E.night }, evo: !!UI.seriesEvo }; if (S.repeat) { S.run.autoMap = 1; save(); if (typeof autoMapLoop === "function") setTimeout(autoMapLoop, 500); } } }; }
+
+// 11 · champions sur la carte (libellé) — voir 34_ui_expe (n.champ)
+// 12 · visiteurs du Bastion (barre d'icônes)
+if (typeof hubRailHTML === "function") { const hr0 = hubRailHTML; hubRailHTML = () => { const V = visitorToday(), D = VISITORS[V.k]; return hr0().replace(/<\/div>\s*$/, `<button class="hrail" data-a="visitor" title="${D.n}">${ico("cloak", "#c8a0e0", 22)}<span>Visiteur</span>${V.bought.length < D.offers.length && S.visitorSeen !== dayKey() ? "<i>!</i>" : ""}</button></div>`); }; }
+ACT.visitor = () => { const V = visitorToday(), D = VISITORS[V.k]; if (S.visitorSeen !== dayKey()) { S.visitorSeen = dayKey(); save(); const b = document.querySelector('.hrail[data-a="visitor"] i'); if (b) b.remove(); }
+  modal(`${D.por && artHas(D.por) ? `<img src="assets/${D.por}.webp" alt="" style="float:right;width:min(140px,30vw);margin:0 0 6px 10px;border-radius:4px">` : ""}<h2>${ico("cloak", "#c8a0e0")} ${D.n}</h2><p class="lore">${D.d}</p><p class="tiny dim">Un visiteur différent chaque jour.</p>
+  <div class="col">${D.offers.map((O, i) => { const c = O.price ? O.price() : O.cost, done = V.bought.includes(i); return `<div class="row sp card" style="cursor:default"><div><b>${O.n}</b><div class="tiny dim">${O.d}</div></div>${done ? '<span class="tag good">Acheté</span>' : `<button class="btn sm ${S.gold >= c ? "gold" : "ghost off"}" data-a="visitBuy" data-v="${i}">${costIc({ gold: c })}</button>`}</div>`; }).join("")}</div>`); };
+ACT.visitBuy = i => { const r = visitorBuy(+i); if (r.err) return toast(r.err, "bad"); sfx("coin"); save(); renderHud(); toast(r.r && r.r.name ? `${esc(r.r.name)} rejoint la caserne.` : `${r.ok.n} : acheté.`, "good"); ACT.visitor(); };
+
+// 14 · comparer les équipes enregistrées
+if (typeof teamsHTML === "function") { const th0 = teamsHTML; teamsHTML = E => th0(E) + ((S.teams || []).filter(Boolean).length >= 2 ? `<button class="btn ghost sm" style="margin-top:6px" data-a="teamCmp">${ico("link")}Comparer les équipes</button>` : ""); }
+ACT.teamCmp = () => { const T = (S.teams || []).map((t, i) => t && { i, hs: t.party.map(heroById).filter(Boolean), pet: t.pet }).filter(Boolean);
+  modal(`<h2>${ico("link")} Comparer les équipes</h2><div class="grid" style="--min:200px">${T.map(t => { const roles = t.hs.map(h => CLASSES[h.cls].role), syn = activeSynergies(t.hs.map(h => h.cls)), fm = formationsOf(roles), pw = t.hs.reduce((a, h) => a + heroPower(h), 0), lv = t.hs.length ? Math.round(t.hs.reduce((a, h) => a + h.lvl, 0) / t.hs.length) : 0;
+    return `<div class="card" style="cursor:default"><h3 style="margin:0">Équipe ${t.i + 1}</h3><div class="tiny">${t.hs.map(h => esc(h.name.split(" ")[0]) + " (" + CLASSES[h.cls].n + " " + h.lvl + ")").join(", ")}</div><div class="statgrid" style="margin-top:6px"><div>Puissance <b>${fmt(pw)}</b></div><div>Niveau moyen <b>${lv}</b></div><div>Synergies <b>${syn.length}</b></div><div>Formations <b>${fm.length}</b></div></div><div class="tiny dim">${syn.map(k => SYNERGIES[k].n).concat(fm.map(k => FORMATIONS[k].n)).join(" · ") || "—"}</div><button class="btn sm" style="margin-top:6px" data-a="teamLoad" data-v="${t.i}">Choisir</button></div>`; }).join("")}</div>`, { wide: 1 }); };
+
+// 15 · journal du Bastion (Archives)
+function journalHTML() { const J = S.journal || []; if (!J.length) return `<div class="empty">Aucune expédition encore consignée.</div>`;
+  const out = { victory: ["Victoire", "good"], wipe: ["Déroute", "bad"], retreat: ["Retraite", "dim"] };
+  return `<div class="col">${J.map(j => { const R = regionById(j.region), o = out[j.outcome] || [j.outcome, "dim"]; return `<div class="card" style="cursor:default;padding:8px"><div class="row sp"><b>${R ? R.n : j.region}${j.region === "abime" ? " · prof. " + j.floor : ""}</b><span class="tag ${o[1]}">${o[0]}</span></div><div class="tiny dim">${new Date(j.t).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })} · ${j.party.join(", ")}</div><div class="tiny">${fmt(j.gold)} or · ${j.loot} objet${j.loot > 1 ? "s" : ""} · ${j.kills} ennemis${j.boss ? " · gardien : " + esc(j.boss) : ""}${j.fallen.length ? ` · <span class="bad">tombés : ${j.fallen.join(", ")}</span>` : ""}</div></div>`; }).join("")}</div>`; }
+
+// 16 · raccourcis clavier (PC) : 1 à 5 compétences, A auto, P potion, Espace passer, R retarder ; sur la carte, Entrée = mode auto
+if (HASWIN) document.addEventListener("keydown", e => {
+  if (e.target && /input|textarea|select/i.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey || !S) return;
+  const k = e.key.toLowerCase();
+  if (UI.screen === "combat") {
+    if (/^[1-6]$/.test(k)) { const b = [...document.querySelectorAll('#cbar [data-a="cbSk"]')][+k - 1]; if (b) { b.click(); e.preventDefault(); } }
+    else if (k === "a") { const b = document.querySelector('[data-a="cbAuto"]'); if (b) b.click(); }
+    else if (k === "p") ACT.cbPotion && ACT.cbPotion();
+    else if (k === " ") { ACT.cbPass && ACT.cbPass(); e.preventDefault(); }
+    else if (k === "r") ACT.cbDelay && ACT.cbDelay();
+  } else if (UI.screen === "map" && k === "enter" && $("#modal").hidden) ACT.mapAuto && ACT.mapAuto();
+  else if (k === "escape" && !$("#modal").hidden) closeModal();
+});
+if (HASWIN) setInterval(() => { try { if (S && S.heroes) seriesTick(); } catch (e) { } }, 1500);

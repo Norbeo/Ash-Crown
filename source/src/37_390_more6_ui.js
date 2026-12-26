@@ -74,6 +74,8 @@ function careerHTML() {
       ["up", "#9ad0ff", "Niveau le plus haut", st.maxlvl || Math.max(1, ...S.heroes.map(h => h.lvl))], ["torch", "#9a6aff", "Abîme : record", (S.abyss && S.abyss.best) || 0],
       ["trophy", "#e8c878", "Succès", ach], ["book", "#c8a070", "Bestiaire complet", `${done}/${C.length} chapitres`], ["heart", "#8ad06a", "Évolutions", st.evos || 0], ["skull", "#a09080", "Héros tombés", (S.graves || []).length]
     ].map(a => box(...a)).join("")}</div>
+    <h3 style="margin-top:14px">${ico("swords", "#ffb050")} Exploits de combat</h3>
+    <div class="col">${Object.entries(FEATS).map(([k, F]) => { const n = (S.feats || {})[k] || 0; return `<div class="row card featrow${n ? "" : " dim"}" style="--fc:${F.c}">${ico(F.ic, n ? F.c : "#7a6a5a", 24)}<div style="flex:1;min-width:0"><b>${F.n}</b><div class="tiny">${F.d} <span class="nowrap">+${Math.round((F.gold || F.xp) * 100)} % ${F.gold ? "d'or" : "d'expérience"}</span></div></div><b class="featn">${n ? fmt(n) : "—"}</b></div>`; }).join("")}</div>
     <h3 style="margin-top:14px">${ico("skull", "#c8a070")} Tableau de chasse <span class="tiny dim">${kills.length} espèces</span></h3>
     <div class="col">${kills.slice(0, 15).map(([k, n], i) => `<div class="row sp card" style="cursor:pointer;padding:6px 10px" data-a="monSheet" data-v="${k}"><span class="small">${i + 1}. ${esc(MONSTERS[k].n)}</span><b class="small">${fmt(n)}</b></div>`).join("") || `<div class="empty">Aucune créature vaincue pour l'instant.</div>`}</div>`;
 }

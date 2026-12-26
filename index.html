@@ -1107,6 +1107,19 @@ body[data-scr=codex] #hud .title,body[data-scr=options] #hud .title{visibility:h
 .cbr-h{position:absolute;right:12px;top:9px;font-size:13px;color:#b89a6a;font-style:italic}
 .lshort{margin-top:3px;font-size:14.5px;line-height:1.35;color:#e2d6bf}
 .obsp{background:linear-gradient(90deg,rgba(14,10,9,.93) 45%,rgba(14,10,9,.45)),var(--ban) 60% 40%/cover}
+.box.seen *,.box.seen *::before,.box.seen *::after{animation-duration:.001s!important;animation-delay:0s!important}
+/* butin Légendaire et mieux : carte scellée puis ouverte */
+.lgrand{animation:popin .45s cubic-bezier(.2,1.3,.4,1) var(--d,0ms) both,lgglow 1.5s ease-out calc(var(--d,0ms) + 760ms) 1 both!important}
+.lgrand::before{content:attr(data-q);position:absolute;inset:0;z-index:7;pointer-events:none;display:grid;place-items:center;font:700 20px/1 var(--f-head);letter-spacing:.16em;text-transform:uppercase;color:#fff3d8;text-shadow:0 0 14px var(--rc),0 0 30px var(--rc);background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--rc) 55%,#1a100c),color-mix(in srgb,var(--rc) 20%,#0c0908) 55%,#0c0908 100%);animation:lgseal .95s ease-in calc(var(--d,0ms) + 80ms) 1 both}
+@keyframes lgseal{0%{opacity:1;filter:brightness(.7)}35%{filter:brightness(1.1)}72%{opacity:1;filter:brightness(1.5);transform:none}80%{opacity:1;filter:brightness(4)}100%{opacity:0;filter:brightness(5);transform:scale(1.06)}}
+@keyframes lgglow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rc) 90%,#fff)}18%{box-shadow:0 0 34px 6px color-mix(in srgb,var(--rc) 85%,#fff)}100%{box-shadow:0 0 14px 0 color-mix(in srgb,var(--rc) 45%,#0000)}}
+@media (prefers-reduced-motion:reduce){.lgrand,.lgrand::before{animation:none!important}.lgrand::before{display:none}}
+/* exploits de combat */
+.feat{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border:1px solid color-mix(in srgb,var(--fc) 60%,#2a1e16);border-radius:20px;background:color-mix(in srgb,var(--fc) 14%,#0c0908);animation:featin .5s cubic-bezier(.2,1.6,.4,1) .35s both}
+.feat b{font-family:var(--f-head);color:var(--fc);font-size:15px;letter-spacing:.03em}.feat small{font-size:13.5px;color:#d8ccb4}
+.featl{text-align:center;margin:8px 0 2px}#vband .feat{margin-top:4px}
+.featrow{gap:10px;padding:8px 12px;cursor:default;flex-wrap:nowrap}.featrow b{color:var(--fc)}.featrow.dim b{color:#a89880}.featn{font-family:var(--f-head);font-size:20px}
+@keyframes featin{from{opacity:0;transform:scale(1.7) rotate(-3deg)}to{opacity:1;transform:none}}
 </style>
 </head><body>
 <canvas id="scene"></canvas>
@@ -7446,6 +7459,38 @@ function paceAb(run, e) { if (PACE.ab) return PACE.ab; const L = PACE_AB.l, T = 
 { const bf = battleFor; battleFor = function (run) { const B = bf.apply(this, arguments); if (!B || !run) return B;
     for (const e of B.enemies) { const P = paceOf(run, e); if (!P) continue; e.hpMax = Math.max(1, Math.round(e.hpMax * P[0])); e.hp = Math.max(1, Math.round(e.hp * P[0])); e.dmgLo = Math.max(1, Math.round(e.dmgLo * P[1])); e.dmgHi = Math.max(1, Math.round(e.dmgHi * P[1])); }
     return B; }; }
+/* Exploits de combat (26 déc.) : la manière de gagner compte. Un seul exploit par combat, le plus fort ; rien à activer, rien à perdre.
+   L'exploit est reconnu à la fin du combat (featOf), payé avec la récompense (R.feat) et compté dans S.feats (Archives › Carrière). */
+const FEATS = {
+  intact: { n: "Intouchables", d: "Aucun héros n'a perdu un seul point de vie.", ic: "guard", c: "#9ad0ff", gold: .3 },
+  fil: { n: "Sur le fil", d: "Victoire avec un seul héros debout, ou une compagnie à bout de forces.", ic: "heart", c: "#ff8a7a", xp: .4 },
+  retour: { n: "Renversement", d: "Victoire malgré deux héros tombés à l'agonie.", ic: "rage", c: "#ffb050", xp: .3 },
+  eclair: { n: "Foudroyant", d: "Quatre ennemis balayés en 2 tours (3 contre une élite, 7 contre un gardien).", ic: "bolt", c: "#ffe07a", gold: .2 },
+  coup: { n: "D'un seul coup", d: "Une seule frappe a dépassé toute la vie de l'ennemi le plus solide.", ic: "flare", c: "#ff9a4a", gold: .15 },
+};
+const FEAT_ROUNDS = { combat: 2, elite: 3, boss: 7 };
+function featOf(B, kind) {
+  const H = B.heroes || [], all = [...H, ...(B.fallen || [])], T = B.tally || {}, up = H.filter(u => u.hp > 0), taken = Object.values(T.taken || {}).reduce((a, b) => a + b, 0), ag = all.filter(u => u.agonyN || u.agony || u.fallen).length;
+  if (!taken && !ag) return "intact";
+  if (all.length > 1 && (up.length === 1 || up.length && up.reduce((a, u) => a + u.hp / u.hpMax, 0) / up.length < .42)) return "fil";
+  if (ag >= 2) return "retour";
+  if ((kind !== "combat" || (B._n0 || 0) >= 4) && (B.round || 1) <= (FEAT_ROUNDS[kind] || 2)) return "eclair";
+  if (T.best && B._topHp && T.best.v >= B._topHp * 1.5) return "coup";
+  return null;
+}
+{ const nb = newBattle; newBattle = function () { const B = nb.apply(this, arguments); try { B._topHp = Math.max(...B.enemies.map(e => e.hpMax)); B._n0 = B.enemies.length; } catch (e) { } return B; }; }
+let FEAT_B = null; // dernier combat gagné (jamais dans la sauvegarde)
+{ const ab = afterBattle; afterBattle = function (run, B) { const r = ab.apply(this, arguments); FEAT_B = run && B && (B.enemies.length === 0 || B.enemies.every(e => e.hp <= 0)) ? B : null; return r; }; }
+{ const rw = rewardFor; rewardFor = function (run, node) { const R = rw.apply(this, arguments);
+    try { const B = FEAT_B; FEAT_B = null; const k = R && B && node && ["combat", "elite", "boss"].includes(node.type) && featOf(B, node.type), D = k && FEATS[k];
+      if (D) { if (D.gold) R.gold = Math.round(R.gold * (1 + D.gold)); if (D.xp) R.xp = Math.round(R.xp * (1 + D.xp)); R.feat = k; if (S) { S.feats = S.feats || {}; S.feats[k] = (S.feats[k] || 0) + 1; S.stats.feats = (S.stats.feats || 0) + 1; S.stats.featKinds = Object.keys(S.feats).length; } } } catch (e) { }
+    return R; }; }
+ACHIEVEMENTS.push(
+  { id: "feat10", n: "L'art et la manière", d: "Accomplir 10 exploits de combat.", k: "feats", v: 10, gold: 400 },
+  { id: "feat5k", n: "Toute la palette", d: "Accomplir au moins une fois les cinq exploits de combat.", k: "featKinds", v: 5, gold: 600, shards: 5 },
+  { id: "feat100", n: "Virtuoses de la lame", d: "Accomplir 100 exploits de combat.", k: "feats", v: 100, gold: 2500, shards: 3 },
+  { id: "feat500", n: "On en fera des chansons", d: "Accomplir 500 exploits de combat.", k: "feats", v: 500, gold: 8000, shards: 10 },
+);
 /* ═══════════════════════ Outils de dessin (effets de combat, lueurs, dégradés) ═══════════════════════
    Tout l'art du jeu est peint (assets/) ; il ne reste ici que les utilitaires des effets. */
 function hexRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -7577,7 +7622,9 @@ function itAtlasCut(n, e) {
 }
 function artPump() {
   while (PIC.busy < 6 && PIC.queue.length) {
-    const n = PIC.queue.shift(), e = PIC.img[n] || (PIC.img[n] = { ok: 0 });
+    const n = PIC.queue[0], e = PIC.img[n] || (PIC.img[n] = { ok: 0 }), now = e.want || (PIC.prio && PIC.prio.has(n)) || /atlas$/.test(n);
+    if (!now && PIC.prio && typeof document !== "undefined" && document.readyState !== "complete") { if (!PIC.onl) { PIC.onl = 1; addEventListener("load", () => setTimeout(artPump, 0), { once: true }); } break; } // le fond attend que la page soit chargée (sinon le navigateur affiche « chargement » pendant toute la file)
+    PIC.queue.shift();
     if (e.started) continue;
     if (uiAtlasIdx(n) != null) { // icône de la planche
       if (atlasCut(n, e)) { e.started = 1; PIC.done++; artProgress(); continue; }
@@ -7586,7 +7633,7 @@ function artPump() {
       if (itAtlasCut(n, e)) { e.started = 1; PIC.done++; artProgress(); continue; }
       const af = itAtlasFile(n), A = PIC.img[af] || (PIC.img[af] = { ok: 0 }); (A.wait = A.wait || []).push(n); if (!A.started) PIC.queue.unshift(af); e.started = 1; continue; }
     e.started = 1; PIC.busy++;
-    const im = new Image(); im.decoding = "async"; if (typeof window !== "undefined" && window.CC_PD) im.crossOrigin = "anonymous";
+    const im = new Image(); im.decoding = "async"; im.fetchPriority = now ? "high" : "low"; if (typeof window !== "undefined" && window.CC_PD) im.crossOrigin = "anonymous";
     im.onload = () => { e.im = im; e.ok = 1; PIC.busy--; PIC.done++; if (n === "ui_atlas" && e.wait) { for (const w of e.wait.splice(0)) { atlasCut(w, PIC.img[w]); PIC.done++; } } if ((n === "it_atlas" || n.startsWith("hx_") || n.startsWith("mx_") || n.startsWith("px_")) && e.wait) { for (const w of e.wait.splice(0)) { itAtlasCut(w, PIC.img[w]); PIC.done++; } } artProgress(); if (e.want || /atlas$/.test(n)) artChanged(); artPump(); }; // préchargée sans être affichée : rien à repeindre
     im.onerror = () => { e.fail = 1; PIC.busy--; PIC.done++; artProgress(); artPump(); };
     im.src = "assets/" + n + ".webp" + (typeof window !== "undefined" && window.ART_V && window.ART_V[n] ? "?v=" + window.ART_V[n] : "");
@@ -11835,7 +11882,7 @@ ACT.ngNo = () => { const R = S.repeat; closeModal(); if (!R) return; const rep =
 ACT.itemLock = id => { const it = findItem(id); if (!it) return; it.lock = !it.lock; save(); toast(it.lock ? `${gearName(it)} verrouillé.` : `${gearName(it)} déverrouillé.`); ACT.itemInfo(id); };
 ACT.upXfer = id => { const src = findItem(id); if (!src) return; const L = allGearTr().map(g => g).filter(g => g.it !== src && g.it.kind === src.kind && g.it.up < src.up).sort((a, b) => !!b.h - !!a.h || b.it.rar - a.it.rar || b.it.tier - a.it.tier);
   modal(`<h2>${ico("swap")} Transférer +${src.up}</h2><p class="small">L'amélioration de <b class="rar${src.rar}">${gearName(src)}</b> passe sur l'objet choisi (qui garde ses autres qualités) ; l'objet d'origine retombe à +0.</p><div class="col">${L.length ? L.map(({ it, h }) => `<div class="row card" style="gap:10px;cursor:pointer" data-a="upXferDo" data-v="${src.id}|${it.id}">${slotHTML(it, "upXferDo", src.id + "|" + it.id)}<div style="flex:1;min-width:150px"><b class="rar${it.rar}">${gearName(it)}</b> <span class="tiny dim">${h ? "porté par " + esc(h.name) : "inventaire"}</span></div><button class="btn sm gold${upTransferCost(src, it) > S.gold ? " off" : ""}" data-a="upXferDo" data-v="${src.id}|${it.id}">Transférer ${costIc({ gold: upTransferCost(src, it) })}</button></div>`).join("") : '<div class="empty">Aucun objet du même type avec une amélioration plus faible.</div>'}</div>`); };
-ACT.upXferDo = (v, el, e) => { e && e.stopPropagation && e.stopPropagation(); const [a, b] = v.split("|"), all = allGearTr().map(g => g.it), src = all.find(x => x.id === a), dst = all.find(x => x.id === b); const r = upTransfer(src, dst); if (r.err) return toast(r.err, "bad"); sfx("forge"); save(); renderHud(); toast(`${gearName(dst)} : amélioration transférée.`, "good"); ACT.itemInfo(dst.id); };
+ACT.upXferDo = (v, el, e) => { e && e.stopPropagation && e.stopPropagation(); const [a, b] = v.split("|"), all = allGearTr().map(g => g.it), src = all.find(x => x.id === a), dst = all.find(x => x.id === b); const r = upTransfer(src, dst); if (r.err) return toast(r.err, "bad"); sfx("forge"); save(); renderHud(); toast(`${gearName(dst)} : amélioration transférée.`, "good"); if (typeof MNAV !== "undefined" && MNAV.cur) MNAV.cur.skip = true; /* la liste est périmée : le retour la saute */ ACT.itemInfo(dst.id); };
 { const sc0 = salvCandidates; salvCandidates = function () { return sc0.apply(this, arguments).filter(it => !it.lock); }; }
 { const sl0 = ACT.salv; ACT.salv = id => { const it = findItem(id); if (it && it.lock) return toast("Objet verrouillé : déverrouillez-le d'abord.", "bad"); sl0(id); }; }
 { const ms0 = merchantSellHTML; merchantSellHTML = function () { const inv = S.inv; S.inv = inv.filter(it => !it.lock); try { return ms0.apply(this, arguments); } finally { S.inv = inv; } }; }
@@ -12438,7 +12485,7 @@ function navRestore(p) {
     if (UI.modalOut === closeModal) UI.modalOut = navClose;
   }; }
 { const c0 = closeModal; closeModal = function () { if (!$("#modal").hidden) { MNAV.pc = Date.now(); if (MNAV.cur && UI.inBld) MNAV.cur.bld = { k: UI.bldOpen, tab: UI.bldTab }; MNAV.closed = MNAV.cur; } return c0.apply(this, arguments); }; }
-function heldBack() { const H = MNAV.held, M = $("#modal"); if (!H || !M.hidden) return false; MNAV.held = null; MNAV.stack = []; UI.inBld = false; M.replaceChildren(H.box); M.hidden = false; H.box.scrollTop = H.top; UI.modalClose = H.close; UI.modalOut = H.out; MNAV.cur = H.cur; MNAV.closed = null; return true; }
+function heldBack() { const H = MNAV.held, M = $("#modal"); if (!H || !M.hidden) return false; MNAV.held = null; MNAV.stack = []; UI.inBld = false; H.box.classList.add("seen"); M.replaceChildren(H.box); M.hidden = false; H.box.scrollTop = H.top; UI.modalClose = H.close; UI.modalOut = H.out; MNAV.cur = H.cur; MNAV.closed = null; return true; }
 { const c1 = closeModal; closeModal = function () { const r = c1.apply(this, arguments); if (MNAV.held && !MNAV.pop) setTimeout(heldBack, MNAV.stack.length ? 40 : 0); return r; }; }
 ACT.closeModal = () => navClose();
 { const b0 = bldBack; bldBack = function () { const f = b0.apply(this, arguments); if (f) f._bld = 1; return f; }; }
@@ -12447,8 +12494,9 @@ ACT.closeModal = () => navClose();
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
 { const g0 = go; go = function () { MNAV.stack = []; MNAV.held = null; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.308";
+const GAME_VERSION = "0.309";
 const CHANGELOG = [
+  { v: "0.309", d: "26 déc. 2026", add: ["Grandes trouvailles : un objet Légendaire ou mieux arrive scellé, annonce sa qualité, puis s'ouvre dans un éclat de lumière.", "Exploits de combat : la manière de gagner rapporte (Intouchables, Sur le fil, Renversement, Foudroyant, D'un seul coup). Leur compte est dans Archives › Carrière, avec quatre succès.", "Premier lancement : les images de l'écran passent avant toutes les autres."], fix: ["Après un transfert d'amélioration, le retour ne rouvre plus une liste périmée."] },
   { v: "0.308", d: "26 déc. 2026", add: ["Butin lisible d'un coup d'œil : les trois effets les plus forts et l'effet unique ; toucher l'objet ouvre sa fiche complète.", "Transférer une amélioration : objets portés en premier, prix exact sur chaque bouton."], fix: ["Regarder un objet depuis la fenêtre de victoire ramène bien au butin (avant, la fenêtre se fermait, et l'expédition pouvait rester en suspens après un gardien).", "Nouvelle partie : la fiche des héros tirés au sort s'ouvre de nouveau.", "Changer de posture pendant le tour d'un ennemi ne bloque plus la barre de compétences.", "Taverne : portrait de la légende du mois affiché."] },
   { v: "0.307", d: "26 déc. 2026", add: ["Combat plus vif : touchez l'écran pendant que les autres jouent, la suite accélère jusqu'à votre prochain choix.", "Moins de temps morts : fins de combat, débuts de combat et marche entre les salles raccourcis (environ 20 % d'attente en moins par tour).", "Téléphone moins sollicité : le décor est dessiné moins souvent dans les menus et derrière les fenêtres, et les écrans rapides ne le font plus tourner pour rien."], fix: [] },
   { v: "0.306", d: "26 déc. 2026", add: ["Chaque lieu a son bandeau peint : Forge, Chapelle, Salle des maîtres, Ménagerie, Taverne, Fonderie, marchand, Butin, trophées.", "278 icônes éclaircies et cernées d'un filet clair : épée, patte, sac, enclume, armes et bibelots se lisent enfin d'un coup d'œil.", "Salle des trophées : les têtes prises et la silhouette de celles qui manquent, chapitre par chapitre, variantes comprises.", "Récompense du jour : sept cases en images, la grande au septième jour.", "Bastion au téléphone : bâtiments du fond plus grands, niveau écrit en chiffres."], fix: ["Fiche détaillée d'un héros : caractéristiques d'abord, longue liste de traits repliée.", "Interrupteurs dorés quand ils sont allumés (ils étaient rouges).", "Combat au téléphone : un ennemi seul et large ne dépasse plus du bord."] },
@@ -13603,6 +13651,8 @@ function careerHTML() {
       ["up", "#9ad0ff", "Niveau le plus haut", st.maxlvl || Math.max(1, ...S.heroes.map(h => h.lvl))], ["torch", "#9a6aff", "Abîme : record", (S.abyss && S.abyss.best) || 0],
       ["trophy", "#e8c878", "Succès", ach], ["book", "#c8a070", "Bestiaire complet", `${done}/${C.length} chapitres`], ["heart", "#8ad06a", "Évolutions", st.evos || 0], ["skull", "#a09080", "Héros tombés", (S.graves || []).length]
     ].map(a => box(...a)).join("")}</div>
+    <h3 style="margin-top:14px">${ico("swords", "#ffb050")} Exploits de combat</h3>
+    <div class="col">${Object.entries(FEATS).map(([k, F]) => { const n = (S.feats || {})[k] || 0; return `<div class="row card featrow${n ? "" : " dim"}" style="--fc:${F.c}">${ico(F.ic, n ? F.c : "#7a6a5a", 24)}<div style="flex:1;min-width:0"><b>${F.n}</b><div class="tiny">${F.d} <span class="nowrap">+${Math.round((F.gold || F.xp) * 100)} % ${F.gold ? "d'or" : "d'expérience"}</span></div></div><b class="featn">${n ? fmt(n) : "—"}</b></div>`; }).join("")}</div>
     <h3 style="margin-top:14px">${ico("skull", "#c8a070")} Tableau de chasse <span class="tiny dim">${kills.length} espèces</span></h3>
     <div class="col">${kills.slice(0, 15).map(([k, n], i) => `<div class="row sp card" style="cursor:pointer;padding:6px 10px" data-a="monSheet" data-v="${k}"><span class="small">${i + 1}. ${esc(MONSTERS[k].n)}</span><b class="small">${fmt(n)}</b></div>`).join("") || `<div class="empty">Aucune créature vaincue pour l'instant.</div>`}</div>`;
 }
@@ -14827,6 +14877,10 @@ function itemShort(it) {
   return L.slice(0, n).map(o => `<b>+${o.pct ? Math.round(o.v * 100) + " %" : Math.round(o.v)}</b> ${o.n}`).join(" · ") + (L.length > n ? ` <span class="dim">+ ${L.length - n} autre${L.length - n > 1 ? "s" : ""}</span>` : "")
     + (it.mod && ITEM_MODS[it.mod] ? `<br><b style="color:#ffb848">✦ ${ITEM_MODS[it.mod].n}</b>` : "") + (it.set && SETS[it.set] ? `${it.mod ? " · " : "<br>"}<b style="color:${SETS[it.set].c}">❖ ${SETS[it.set].n}</b>` : "");
 }
+// Légendaire et mieux : la carte arrive scellée (nom de la qualité), puis s'ouvre dans un éclat ; coupé en animations rapides ou mode apaisé
+function grandMin() { const L = S.heroes.slice().sort((a, b) => b.lvl - a.lvl).slice(0, 4).flatMap(h => Object.values(h.gear || {})).filter(Boolean), m = L.length ? L.reduce((a, g) => a + g.rar, 0) / L.length : 0; return Math.min(9, Math.max(4, m >= 3.5 ? Math.round(m) + 1 : 4)); } // en fin de partie, seulement ce qui dépasse l'équipement porté : l'éclat reste rare
+const grandOn = i => i.rar >= 4 && !S.opts.quick && !S.opts.calm && i.rar >= grandMin(), grandCls = i => grandOn(i) ? " lgrand" : "", grandAttr = i => grandOn(i) ? ` data-q="${RARITY[i.rar].n}"` : "";
+function grandReveal(root) { for (const c of (root || document).querySelectorAll(".lgrand")) { const d = parseInt(c.style.getPropertyValue("--d")) || 0; setTimeout(() => { if (c.isConnected) sfx("dark"); }, d + 60); setTimeout(() => { if (!c.isConnected) return; sfx(c.matches(".r4") ? "bell" : "holy"); buzz([25, 30, 70]); }, d + 820); } }
 const itemHead = i => `<div data-a="itemInfo" data-v="${i.id}"><b class="rar${i.rar}">${gearName(i)}</b><div class="tiny dim">${RARITY[i.rar].n}${i.cls ? " · " + CLASSES[i.cls].n : ""}</div><div class="tiny lshort">${itemShort(i)}</div></div>`;
 rewardModal = function (title, text, R, ups = [], onClose) {
   const run = S.run, chips = [], chip = (ic, c, v, n, cls = "") => chips.push(`<span class="rchip ${cls}" style="--d:${chips.length * 70}ms">${ico(ic, c, 20)}<b data-count="${v}">+${fmt(v)}</b><small>${n}</small></span>`);
@@ -14842,15 +14896,18 @@ rewardModal = function (title, text, R, ups = [], onClose) {
   if (R.gem && typeof gemName === "function") N.push([ico("gem", "#e8a0ff", 20), `Gemme : ${gemName(R.gem)}`, "À sertir à la Forge."]);
   if (R.relic) N.push([`<span class="icbig">${icoOr("rel_" + R.relic, "gem", "#c87aff", 22)}</span>`, `Relique : ${RELICS[R.relic].n}`, gl(RELICS[R.relic].d) + (run && (run.relicUp || {})[R.relic] ? " (renforcée : +50 %)" : "")]);
   const party = R.xp && run ? runParty().filter(h => !run.fallen.includes(h.id)) : [], loot = (R.loot || []).slice().sort((a, b) => b.rar - a.rar);
+  const card = (i, k) => `<div class="lootc r${i.rar}${grandCls(i)}"${grandAttr(i)} style="--rc:${RARITY[i.rar].c};--d:${250 + k * (i.rar >= 4 ? 620 : 160)}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${lootAdviceHTML(i)}</div></div>`;
   modal(`<h2>${ico("chest", "#e8c878")} ${title}</h2>${text ? `<p class="lore">${text}</p>` : ""}
     ${chips.length ? `<div class="rchips">${chips.join("")}</div>` : ""}
+    ${loot.filter(grandOn).map(card).join("")}
     ${party.length ? `<div class="xprs">${party.map(h => xpRowHTML(h, R.xp, ups.includes(h))).join("")}</div>` : ""}
     ${ups.filter(h => h.lvl === EVO_LVL).map(h => `<div class="reward gold">${ico("up", "#e8c878", 20)}<b>${esc(h.name)} peut choisir sa voie !</b></div>`).join("")}
     ${N.map(([i, t, d]) => `<div class="reward">${i}<div style="min-width:0"><b class="gold">${t}</b><div class="tiny">${d}</div></div></div>`).join("")}
-    ${loot.map((i, k) => `<div class="lootc r${i.rar}" style="--rc:${RARITY[i.rar].c};--d:${250 + k * 160}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${lootAdviceHTML(i)}</div></div>`).join("")}
+    ${loot.filter(i => !grandOn(i)).map(card).join("")}
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false, mount: xpPaint, onClose: onClose || (() => refresh()) });
   countUp($("#modal"));
-  if (ups.length) sfx("level"); if (loot.some(i => i.rar >= 3)) { setTimeout(() => sfx("win"), 350); buzz([20, 40, 60]); }
+  grandReveal($("#modal"));
+  if (ups.length) sfx("level"); if (loot.some(i => i.rar === 3) || loot.some(i => i.rar > 3 && !grandOn(i))) { setTimeout(() => sfx("win"), 350); buzz([20, 40, 60]); }
 };
 // les montants défilent jusqu'à leur valeur (coupé en animations rapides ou mode apaisé)
 function countUp(root) {
@@ -14983,10 +15040,10 @@ ACT.butinTake = () => {
   const slow = S.opts.quick ? 0 : 1, best = {}; // meilleur porteur de chaque objet
   for (const it of R.items) { const L = S.heroes.filter(h => canEquip(h, it)).map(h => ({ h, D: gearDelta(h, it) })).sort((a, b) => b.D.score - a.D.score)[0]; if (L && L.D.score > 0) best[it.id] = L.h; }
   modal(`<h2>${ico("chest", "#e8c878")} ${R.chest && R.chest.tenth ? "Dixième coffre !" : "Votre butin"}</h2>${chips.length ? `<div class="rchips">${chips.join("")}</div>` : ""}
-    ${R.items.map((i, k) => { const D = slow * (450 + k * 380), h = best[i.id]; return `<div class="lootc rev r${i.rar}" style="--rc:${RARITY[i.rar].c};--d:${D}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${h ? `<div style="margin-top:6px"><button class="btn sm gold" data-a="butinEquip" data-v="${i.id}:${h.id}">${ico("up", "#8ad06a", 12)}Équiper ${esc(h.name.split(" ")[0])}</button></div>` : ""}</div></div>`; }).join("")}
+    ${R.items.map((i, k) => { const D = slow * (450 + k * 380), h = best[i.id]; return `<div class="lootc rev r${i.rar}${grandCls(i)}"${grandAttr(i)} style="--rc:${RARITY[i.rar].c};--d:${D}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${h ? `<div style="margin-top:6px"><button class="btn sm gold" data-a="butinEquip" data-v="${i.id}:${h.id}">${ico("up", "#8ad06a", 12)}Équiper ${esc(h.name.split(" ")[0])}</button></div>` : ""}</div></div>`; }).join("")}
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false });
   countUp($("#modal")); sfx("open"); if (R.gold) setTimeout(() => sfx("coin"), 260);
-  R.items.forEach((i, k) => { if (i.rar >= 3) setTimeout(() => { if (!$("#modal").hidden) { sfx(i.rar >= 5 ? "level" : "win"); buzz(i.rar >= 5 ? [30, 40, 80] : [20]); } }, slow * (450 + k * 380) + 120); });
+  grandReveal($("#modal")); R.items.forEach((i, k) => { if (i.rar >= 3 && !grandOn(i)) setTimeout(() => { if (!$("#modal").hidden) { sfx(i.rar >= 5 ? "level" : "win"); buzz(i.rar >= 5 ? [30, 40, 80] : [20]); } }, slow * (450 + k * 380) + 120); });
 };
 ACT.butinEquip = (v, el) => { const [iid, hid] = v.split(":"), it = S.inv.find(i => i.id === iid), h = heroById(hid); if (!it || !h || !canEquip(h, it)) return; let sl; if (it.kind === "tr" && h.gear.tr1 && h.gear.tr2) sl = h.gear.tr1.rar <= h.gear.tr2.rar ? "tr1" : "tr2"; const old = h.gear[sl || it.kind]; if (old && old.lock) return toast("L'objet porté est verrouillé.", "bad"); if (equip(h, it, sl) === false) return toast("Ce héros porte déjà ce bibelot.", "bad"); sfx("forge"); save(); const b = document.querySelector(`#modal [data-a="butinEquip"][data-v="${v}"]`); if (b) b.outerHTML = `<span class="small good">✓ Équipé sur ${esc(h.name.split(" ")[0])}</span>`; };
 // le bouton lui-même : un coffre, un nombre quand quelque chose attend
@@ -15291,14 +15348,16 @@ function vband(R, run) {
   const old = $("#vband"); if (old) old.remove(); const el = document.createElement("div"); el.id = "vband";
   const it = (ic, c, v) => `<span>${ico(ic, c, 18)}<b>+${fmt(v)}</b></span>`, M = R.mats || {}, n = elanOf(run);
   el.innerHTML = `<i>Victoire</i>${R.gold ? it("coin", "#e8c060", R.gold) : ""}${R.xp ? it("star", "#e8c878", R.xp) : ""}${M.fer ? it("iron", "#a8a8a8", M.fer) : ""}${M.essence ? it("essence", "#8ab8ff", M.essence) : ""}${R.elan ? `<em>Élan +${Math.round(R.elan * ELAN_STEP * 100)} %</em>` : (run.elan || 0) === 1 ? `<em>L'élan commence</em>` : run.elanLost ? `<em class="lost">Élan perdu</em>` : ""}`;
-  document.body.appendChild(el); setTimeout(() => el.classList.add("out"), 2300); setTimeout(() => el.remove(), 2800);
+  if (R.feat) el.insertAdjacentHTML("beforeend", featHTML(R.feat)), el.classList.add("hasfeat");
+  document.body.appendChild(el); setTimeout(() => el.classList.add("out"), R.feat ? 3000 : 2300); setTimeout(() => el.remove(), R.feat ? 3500 : 2800);
 }
+function featHTML(k) { const F = FEATS[k]; return F ? `<span class="feat" style="--fc:${F.c}" ${tipAttr(F.n, F.d)}>${ico(F.ic, F.c, 18)}<b>${F.n}</b><small>+${Math.round((F.gold || F.xp) * 100)} % ${F.gold ? "d'or" : "d'expérience"}</small></span>` : ""; }
 { const rm = rewardModal; rewardModal = function (title, text, R, ups = [], onClose) {
     const run = S.run, lone = title === "Victoire" && !text && run && UI.screen === "map" && S.tuto && S.tuto.vic && !ups.length && !(R.loot || []).length && !(R.shards || R.tome || R.relic || R.relicPick || R.gem || R.chal || R.champ || R.legend || R.uniq || (R.news || []).length || (R.mats && R.mats.cendre));
     if (lone) { vband(R, run); if (onClose) onClose(); else refresh(); return; }
     if (S.tuto) S.tuto.vic = 1;
     rm.apply(this, arguments);
-    if (R && run && !$("#modal").hidden) { const c = $("#modal .rchips"), e = R.elan ? `Élan : +${Math.round(R.elan * ELAN_STEP * 100)} % d'or et d'expérience` : run.elanLost ? "Élan perdu : un héros a agonisé" : ""; if (c && e) c.insertAdjacentHTML("afterend", `<p class="elanl ${R.elan ? "" : "lost"}">${e}</p>`); } }; }
+    if (R && run && !$("#modal").hidden) { const c = $("#modal .rchips"), e = R.elan ? `Élan : +${Math.round(R.elan * ELAN_STEP * 100)} % d'or et d'expérience` : run.elanLost ? "Élan perdu : un héros a agonisé" : ""; if (c && e) c.insertAdjacentHTML("afterend", `<p class="elanl ${R.elan ? "" : "lost"}">${e}</p>`); if (c && R.feat) c.insertAdjacentHTML("afterend", `<div class="featl">${featHTML(R.feat)}</div>`); } }; }
 { const g3 = go; go = function (scr) { if (scr !== "map") { const e = $("#vband"); if (e) e.remove(); } return g3.apply(this, arguments); }; }
 
 // ── 2 · l'élan sur la carte ──
@@ -15637,13 +15696,13 @@ function evResultHTML(E, res) {
   return `<h2>${ico("quest", "#b48cff")} ${E.n}</h2>${artHas(k) ? `<div class="evart evres" style="background-image:url(assets/${k}.webp)"></div>` : ""}${T.map(t => `<p class="evt">${t}</p>`).join("")}${chips.length ? `<div class="rchips">${chips.join("")}</div>` : ""}
     ${hurt ? `<div class="evhp">${runParty().map(h => { const mx = heroStats(h, relicHooks(S.run)).hp, dead = S.run.fallen.includes(h.id), hp = dead ? 0 : h.hp == null ? mx : h.hp; return `<div>${canvasSlot("xp:" + h.id, 34, 34)}<div class="bar hp"><i style="width:${100 * hp / mx}%"></i></div></div>`; }).join("")}</div>` : ""}
     ${res.relic ? `<div class="reward"><span class="icbig">${icoOr("rel_" + res.relic, "gem", "#c87aff", 22)}</span><div style="min-width:0"><b class="gold">Relique : ${RELICS[res.relic].n}</b><div class="tiny">${gl(RELICS[res.relic].d)}</div></div></div>` : ""}
-    ${it ? `<div class="lootc r${it.rar}" style="--rc:${RARITY[it.rar].c};--d:200ms">${slotHTML(it, "itemInfo", it.id)}<div style="flex:1;min-width:0">${itemHead(it)}${lootAdviceHTML(it)}</div></div>` : ""}
+    ${it ? `<div class="lootc r${it.rar}${grandCls(it)}"${grandAttr(it)} style="--rc:${RARITY[it.rar].c};--d:200ms">${slotHTML(it, "itemInfo", it.id)}<div style="flex:1;min-width:0">${itemHead(it)}${lootAdviceHTML(it)}</div></div>` : ""}
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`;
 }
 ACT.evChoice = i => {
   const n = UI.evNode, run = S.run, E = EVENTS.find(e => e.id === n.ev), res = resolveEvent(run, n.ev, +i); n.done = 1; save(); renderHud();
   if (res.fight) { closeModal(); toast(res.text.join("<br>"), "bad"); go("combat", { node: { c: n.c, i: n.i, type: "combat", ambush: 1 } }); return; }
-  sfx(res.relic || res.item ? "coin" : "click"); modal(evResultHTML(E, res), { close: false, mount: xpPaint, onClose: () => refresh() });
+  sfx(res.relic || res.item ? "coin" : "click"); modal(evResultHTML(E, res), { close: false, mount: xpPaint, onClose: () => refresh() }); grandReveal($("#modal"));
 };
 
 // ── ressources : une ligne mène à l'endroit où la dépenser ──

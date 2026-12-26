@@ -1095,4 +1095,17 @@ body[data-scr=codex] #hud .title,body[data-scr=options] #hud .title{visibility:h
 .cbr-h{position:absolute;right:12px;top:9px;font-size:13px;color:#b89a6a;font-style:italic}
 .lshort{margin-top:3px;font-size:14.5px;line-height:1.35;color:#e2d6bf}
 .obsp{background:linear-gradient(90deg,rgba(14,10,9,.93) 45%,rgba(14,10,9,.45)),var(--ban) 60% 40%/cover}
+.box.seen *,.box.seen *::before,.box.seen *::after{animation-duration:.001s!important;animation-delay:0s!important}
+/* butin Légendaire et mieux : carte scellée puis ouverte */
+.lgrand{animation:popin .45s cubic-bezier(.2,1.3,.4,1) var(--d,0ms) both,lgglow 1.5s ease-out calc(var(--d,0ms) + 760ms) 1 both!important}
+.lgrand::before{content:attr(data-q);position:absolute;inset:0;z-index:7;pointer-events:none;display:grid;place-items:center;font:700 20px/1 var(--f-head);letter-spacing:.16em;text-transform:uppercase;color:#fff3d8;text-shadow:0 0 14px var(--rc),0 0 30px var(--rc);background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--rc) 55%,#1a100c),color-mix(in srgb,var(--rc) 20%,#0c0908) 55%,#0c0908 100%);animation:lgseal .95s ease-in calc(var(--d,0ms) + 80ms) 1 both}
+@keyframes lgseal{0%{opacity:1;filter:brightness(.7)}35%{filter:brightness(1.1)}72%{opacity:1;filter:brightness(1.5);transform:none}80%{opacity:1;filter:brightness(4)}100%{opacity:0;filter:brightness(5);transform:scale(1.06)}}
+@keyframes lgglow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rc) 90%,#fff)}18%{box-shadow:0 0 34px 6px color-mix(in srgb,var(--rc) 85%,#fff)}100%{box-shadow:0 0 14px 0 color-mix(in srgb,var(--rc) 45%,#0000)}}
+@media (prefers-reduced-motion:reduce){.lgrand,.lgrand::before{animation:none!important}.lgrand::before{display:none}}
+/* exploits de combat */
+.feat{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border:1px solid color-mix(in srgb,var(--fc) 60%,#2a1e16);border-radius:20px;background:color-mix(in srgb,var(--fc) 14%,#0c0908);animation:featin .5s cubic-bezier(.2,1.6,.4,1) .35s both}
+.feat b{font-family:var(--f-head);color:var(--fc);font-size:15px;letter-spacing:.03em}.feat small{font-size:13.5px;color:#d8ccb4}
+.featl{text-align:center;margin:8px 0 2px}#vband .feat{margin-top:4px}
+.featrow{gap:10px;padding:8px 12px;cursor:default;flex-wrap:nowrap}.featrow b{color:var(--fc)}.featrow.dim b{color:#a89880}.featn{font-family:var(--f-head);font-size:20px}
+@keyframes featin{from{opacity:0;transform:scale(1.7) rotate(-3deg)}to{opacity:1;transform:none}}
 </style>

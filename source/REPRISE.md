@@ -6,7 +6,7 @@
 > Attache le dépôt, clone-le dans `/home/claude/ash-crown`, puis lis **en entier** `CLAUDE.md` (surtout les sections de décembre 2026) et `source/REPRISE.md` avant de toucher à quoi que ce soit. Réponds toujours en français.
 > Ce que je veux modifier : …
 
-## 2. État au 26 décembre 2026 (v0.308)
+## 2. État au 26 décembre 2026 (v0.309)
 
 - Jeu complet : 15 classes (paliers I–V + 2 voies VI–X chacune), 20 chapitres + l'Abîme, 63 compagnons, cycles de nouvelle partie, Bastion à 7 bâtiments. Illustrations en haute résolution (v0.279).
 - Interface simplifiée (v0.280 à v0.284) : une seule action évidente par écran, le détail replié, aucune mécanique de pression. Butin unique au Bastion, Forge par héros, relique au choix après chaque élite, fiche du gardien courte, veillée « Faire au mieux ».
@@ -19,6 +19,7 @@
 - v0.291 : combat à un pouce (compétence conseillée déjà choisie, la retoucher la lance sur l'anneau d'or), marchand en deux onglets, compagnie en pied sur PC, compétences au combat et réserve.
 - v0.307 : combat plus vif (toucher l'écran accélère les tours des autres), temps morts réduits, décor dessiné moins souvent derrière les fenêtres. Planches Canva en cours : `source/art/pipeline/PLANCHES_INTERIEURS.md` (intérieurs du Bastion prêts, en attente d'accord).
 - v0.308 : butin résumé, fenêtre de victoire qui revient après la fiche d'un objet, fiche des héros à la création, test « singe » (touchers au hasard). Planches G1 et I2 prêtes, en attente d'accord (voir `art/pipeline/PLANCHES_INTERIEURS.md`).
+- v0.309 : exploits de combat, ouverture des grandes trouvailles, chargement de l'écran d'abord.
 - v0.306 : bandeaux peints en tête des bâtiments et fenêtres, 278 icônes rendues lisibles, mur des trophées, récompense du jour en images. Planche Canva suivante proposée : les 6 intérieurs du Bastion (images `in_<bâtiment>.webp`), en attente du « Go ».
 - v0.305 : tour complet du jeu, libellé manquant corrigé dans le détail des bonus, test `texte.js` (cherche undefined/NaN dans tous les textes).
 - v0.304 : 96 illustrations de Noël intégrées, poches de gris retirées de 30 anciennes images, ménage des fichiers inutilisés, historique de `main` repris à zéro (cloner avec `--single-branch` ; 11 vieilles branches d'essai restent à supprimer sur github.com/Norbeo/Ash-Crown/branches : l'utilisateur est d'accord, mais l'espace de travail ne peut pas le faire).

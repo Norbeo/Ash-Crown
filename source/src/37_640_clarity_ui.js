@@ -39,6 +39,10 @@ function itemShort(it) {
   return L.slice(0, n).map(o => `<b>+${o.pct ? Math.round(o.v * 100) + " %" : Math.round(o.v)}</b> ${o.n}`).join(" · ") + (L.length > n ? ` <span class="dim">+ ${L.length - n} autre${L.length - n > 1 ? "s" : ""}</span>` : "")
     + (it.mod && ITEM_MODS[it.mod] ? `<br><b style="color:#ffb848">✦ ${ITEM_MODS[it.mod].n}</b>` : "") + (it.set && SETS[it.set] ? `${it.mod ? " · " : "<br>"}<b style="color:${SETS[it.set].c}">❖ ${SETS[it.set].n}</b>` : "");
 }
+// Légendaire et mieux : la carte arrive scellée (nom de la qualité), puis s'ouvre dans un éclat ; coupé en animations rapides ou mode apaisé
+function grandMin() { const L = S.heroes.slice().sort((a, b) => b.lvl - a.lvl).slice(0, 4).flatMap(h => Object.values(h.gear || {})).filter(Boolean), m = L.length ? L.reduce((a, g) => a + g.rar, 0) / L.length : 0; return Math.min(9, Math.max(4, m >= 3.5 ? Math.round(m) + 1 : 4)); } // en fin de partie, seulement ce qui dépasse l'équipement porté : l'éclat reste rare
+const grandOn = i => i.rar >= 4 && !S.opts.quick && !S.opts.calm && i.rar >= grandMin(), grandCls = i => grandOn(i) ? " lgrand" : "", grandAttr = i => grandOn(i) ? ` data-q="${RARITY[i.rar].n}"` : "";
+function grandReveal(root) { for (const c of (root || document).querySelectorAll(".lgrand")) { const d = parseInt(c.style.getPropertyValue("--d")) || 0; setTimeout(() => { if (c.isConnected) sfx("dark"); }, d + 60); setTimeout(() => { if (!c.isConnected) return; sfx(c.matches(".r4") ? "bell" : "holy"); buzz([25, 30, 70]); }, d + 820); } }
 const itemHead = i => `<div data-a="itemInfo" data-v="${i.id}"><b class="rar${i.rar}">${gearName(i)}</b><div class="tiny dim">${RARITY[i.rar].n}${i.cls ? " · " + CLASSES[i.cls].n : ""}</div><div class="tiny lshort">${itemShort(i)}</div></div>`;
 rewardModal = function (title, text, R, ups = [], onClose) {
   const run = S.run, chips = [], chip = (ic, c, v, n, cls = "") => chips.push(`<span class="rchip ${cls}" style="--d:${chips.length * 70}ms">${ico(ic, c, 20)}<b data-count="${v}">+${fmt(v)}</b><small>${n}</small></span>`);
@@ -54,15 +58,18 @@ rewardModal = function (title, text, R, ups = [], onClose) {
   if (R.gem && typeof gemName === "function") N.push([ico("gem", "#e8a0ff", 20), `Gemme : ${gemName(R.gem)}`, "À sertir à la Forge."]);
   if (R.relic) N.push([`<span class="icbig">${icoOr("rel_" + R.relic, "gem", "#c87aff", 22)}</span>`, `Relique : ${RELICS[R.relic].n}`, gl(RELICS[R.relic].d) + (run && (run.relicUp || {})[R.relic] ? " (renforcée : +50 %)" : "")]);
   const party = R.xp && run ? runParty().filter(h => !run.fallen.includes(h.id)) : [], loot = (R.loot || []).slice().sort((a, b) => b.rar - a.rar);
+  const card = (i, k) => `<div class="lootc r${i.rar}${grandCls(i)}"${grandAttr(i)} style="--rc:${RARITY[i.rar].c};--d:${250 + k * (i.rar >= 4 ? 620 : 160)}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${lootAdviceHTML(i)}</div></div>`;
   modal(`<h2>${ico("chest", "#e8c878")} ${title}</h2>${text ? `<p class="lore">${text}</p>` : ""}
     ${chips.length ? `<div class="rchips">${chips.join("")}</div>` : ""}
+    ${loot.filter(grandOn).map(card).join("")}
     ${party.length ? `<div class="xprs">${party.map(h => xpRowHTML(h, R.xp, ups.includes(h))).join("")}</div>` : ""}
     ${ups.filter(h => h.lvl === EVO_LVL).map(h => `<div class="reward gold">${ico("up", "#e8c878", 20)}<b>${esc(h.name)} peut choisir sa voie !</b></div>`).join("")}
     ${N.map(([i, t, d]) => `<div class="reward">${i}<div style="min-width:0"><b class="gold">${t}</b><div class="tiny">${d}</div></div></div>`).join("")}
-    ${loot.map((i, k) => `<div class="lootc r${i.rar}" style="--rc:${RARITY[i.rar].c};--d:${250 + k * 160}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${lootAdviceHTML(i)}</div></div>`).join("")}
+    ${loot.filter(i => !grandOn(i)).map(card).join("")}
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false, mount: xpPaint, onClose: onClose || (() => refresh()) });
   countUp($("#modal"));
-  if (ups.length) sfx("level"); if (loot.some(i => i.rar >= 3)) { setTimeout(() => sfx("win"), 350); buzz([20, 40, 60]); }
+  grandReveal($("#modal"));
+  if (ups.length) sfx("level"); if (loot.some(i => i.rar === 3) || loot.some(i => i.rar > 3 && !grandOn(i))) { setTimeout(() => sfx("win"), 350); buzz([20, 40, 60]); }
 };
 // les montants défilent jusqu'à leur valeur (coupé en animations rapides ou mode apaisé)
 function countUp(root) {

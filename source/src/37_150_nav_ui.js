@@ -63,7 +63,7 @@ function navRestore(p) {
     if (UI.modalOut === closeModal) UI.modalOut = navClose;
   }; }
 { const c0 = closeModal; closeModal = function () { if (!$("#modal").hidden) { MNAV.pc = Date.now(); if (MNAV.cur && UI.inBld) MNAV.cur.bld = { k: UI.bldOpen, tab: UI.bldTab }; MNAV.closed = MNAV.cur; } return c0.apply(this, arguments); }; }
-function heldBack() { const H = MNAV.held, M = $("#modal"); if (!H || !M.hidden) return false; MNAV.held = null; MNAV.stack = []; UI.inBld = false; M.replaceChildren(H.box); M.hidden = false; H.box.scrollTop = H.top; UI.modalClose = H.close; UI.modalOut = H.out; MNAV.cur = H.cur; MNAV.closed = null; return true; }
+function heldBack() { const H = MNAV.held, M = $("#modal"); if (!H || !M.hidden) return false; MNAV.held = null; MNAV.stack = []; UI.inBld = false; H.box.classList.add("seen"); M.replaceChildren(H.box); M.hidden = false; H.box.scrollTop = H.top; UI.modalClose = H.close; UI.modalOut = H.out; MNAV.cur = H.cur; MNAV.closed = null; return true; }
 { const c1 = closeModal; closeModal = function () { const r = c1.apply(this, arguments); if (MNAV.held && !MNAV.pop) setTimeout(heldBack, MNAV.stack.length ? 40 : 0); return r; }; }
 ACT.closeModal = () => navClose();
 { const b0 = bldBack; bldBack = function () { const f = b0.apply(this, arguments); if (f) f._bld = 1; return f; }; }

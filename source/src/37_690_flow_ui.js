@@ -6,14 +6,16 @@ function vband(R, run) {
   const old = $("#vband"); if (old) old.remove(); const el = document.createElement("div"); el.id = "vband";
   const it = (ic, c, v) => `<span>${ico(ic, c, 18)}<b>+${fmt(v)}</b></span>`, M = R.mats || {}, n = elanOf(run);
   el.innerHTML = `<i>Victoire</i>${R.gold ? it("coin", "#e8c060", R.gold) : ""}${R.xp ? it("star", "#e8c878", R.xp) : ""}${M.fer ? it("iron", "#a8a8a8", M.fer) : ""}${M.essence ? it("essence", "#8ab8ff", M.essence) : ""}${R.elan ? `<em>Élan +${Math.round(R.elan * ELAN_STEP * 100)} %</em>` : (run.elan || 0) === 1 ? `<em>L'élan commence</em>` : run.elanLost ? `<em class="lost">Élan perdu</em>` : ""}`;
-  document.body.appendChild(el); setTimeout(() => el.classList.add("out"), 2300); setTimeout(() => el.remove(), 2800);
+  if (R.feat) el.insertAdjacentHTML("beforeend", featHTML(R.feat)), el.classList.add("hasfeat");
+  document.body.appendChild(el); setTimeout(() => el.classList.add("out"), R.feat ? 3000 : 2300); setTimeout(() => el.remove(), R.feat ? 3500 : 2800);
 }
+function featHTML(k) { const F = FEATS[k]; return F ? `<span class="feat" style="--fc:${F.c}" ${tipAttr(F.n, F.d)}>${ico(F.ic, F.c, 18)}<b>${F.n}</b><small>+${Math.round((F.gold || F.xp) * 100)} % ${F.gold ? "d'or" : "d'expérience"}</small></span>` : ""; }
 { const rm = rewardModal; rewardModal = function (title, text, R, ups = [], onClose) {
     const run = S.run, lone = title === "Victoire" && !text && run && UI.screen === "map" && S.tuto && S.tuto.vic && !ups.length && !(R.loot || []).length && !(R.shards || R.tome || R.relic || R.relicPick || R.gem || R.chal || R.champ || R.legend || R.uniq || (R.news || []).length || (R.mats && R.mats.cendre));
     if (lone) { vband(R, run); if (onClose) onClose(); else refresh(); return; }
     if (S.tuto) S.tuto.vic = 1;
     rm.apply(this, arguments);
-    if (R && run && !$("#modal").hidden) { const c = $("#modal .rchips"), e = R.elan ? `Élan : +${Math.round(R.elan * ELAN_STEP * 100)} % d'or et d'expérience` : run.elanLost ? "Élan perdu : un héros a agonisé" : ""; if (c && e) c.insertAdjacentHTML("afterend", `<p class="elanl ${R.elan ? "" : "lost"}">${e}</p>`); } }; }
+    if (R && run && !$("#modal").hidden) { const c = $("#modal .rchips"), e = R.elan ? `Élan : +${Math.round(R.elan * ELAN_STEP * 100)} % d'or et d'expérience` : run.elanLost ? "Élan perdu : un héros a agonisé" : ""; if (c && e) c.insertAdjacentHTML("afterend", `<p class="elanl ${R.elan ? "" : "lost"}">${e}</p>`); if (c && R.feat) c.insertAdjacentHTML("afterend", `<div class="featl">${featHTML(R.feat)}</div>`); } }; }
 { const g3 = go; go = function (scr) { if (scr !== "map") { const e = $("#vband"); if (e) e.remove(); } return g3.apply(this, arguments); }; }
 
 // ── 2 · l'élan sur la carte ──

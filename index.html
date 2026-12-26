@@ -1133,7 +1133,7 @@ body[data-scr=codex] #hud .title,body[data-scr=options] #hud .title{visibility:h
 .evti{margin:10px 0;text-align:left}.evti .lrnc{cursor:default}.evti .lrnc.ult{grid-column:1/-1;border-color:#c8862a;background:linear-gradient(90deg,#3a1f0c,#140d0a)}
 .evst.calm i,.evst.calm .evrays{animation:none!important}.evst.calm .eva,.evst.calm .evw,.evst.calm .evfl{display:none}
 .evgrid{display:grid;gap:10px;grid-template-columns:1fr 1fr}.evgrid.n1{grid-template-columns:1fr}.evgrid .evst{height:min(30vh,270px);margin:0;border:1px solid #6a4a2a}.evgrid.n1 .evst{height:min(48vh,430px)}.evcell{text-align:center}.evcell b{display:block;font-family:var(--f-head);color:#ffd98a;margin-top:6px}.evcell small{color:#c8b896;font-size:13.5px}
-@media (min-width:701px){.evgrid.n3{grid-template-columns:repeat(3,1fr)}.evgrid.n4{grid-template-columns:repeat(4,1fr)}.evgrid .evst{height:min(46vh,330px)}}
+@media (min-width:701px){.evti.evti{grid-template-columns:repeat(3,1fr)}.evti .lrnc.ult{grid-column:auto}.evgrid.n3{grid-template-columns:repeat(3,1fr)}.evgrid.n4{grid-template-columns:repeat(4,1fr)}.evgrid .evst{height:min(46vh,330px)}}
 @keyframes evoff{to{opacity:0}}@keyframes evon{from{opacity:0}to{opacity:1}}@keyframes evspin{to{rotate:360deg}}
 @keyframes evw1{0%,25%{opacity:0}100%{opacity:1}}@keyframes evw2{0%,30%{opacity:1}100%{opacity:0}}@keyframes evfl{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
 @keyframes evup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes evti{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
@@ -8818,9 +8818,10 @@ function cropDraw(src, W, pad) { // recadre au plus juste puis centre dans un ca
 }
 function itemArt(it) {
   if (!HASWIN || !it) return "";
-  const bust = it.kind === "arm" ? heroArt({ cls: it.cls, tier: it.tier, evo: it.evo }) : null;
-  const wim = it.kind === "wpn" ? artImg(wpnArt(CLASSES[it.cls].wpn, it.tier)) : null, tim = it.kind === "tr" ? artImg("tr_" + trArtKey(it.key)) : null;
-  const key = (it.kind === "tr" ? "tr|" + it.key + "|" + it.rar : [it.kind, it.cls, it.tier, it.rar, it.evo || ""].join("|")) + (bust || wim || tim ? "|i" : "");
+  const uq = it.uniq && it.kind !== "tr" ? "uq_" + (typeof bossBase === "function" ? bossBase(it.uniq) : it.uniq) : null, uim = uq && (itAtlasRect(uq) || ART_SET.has(uq)) ? artImg(uq) : null; // arme ou armure unique d'un gardien : sa propre image
+  const bust = it.kind === "arm" && !uim ? heroArt({ cls: it.cls, tier: it.tier, evo: it.evo }) : null;
+  const wim = it.kind === "wpn" && !uim ? artImg(wpnArt(CLASSES[it.cls].wpn, it.tier)) : null, tim = uim || (it.kind === "tr" ? artImg("tr_" + trArtKey(it.key)) : null);
+  const key = (it.kind === "tr" ? "tr|" + it.key + "|" + it.rar : [it.kind, it.cls, it.tier, it.rar, it.evo || "", uq || ""].join("|")) + (bust || wim || tim ? "|i" : "");
   if (ITEM_ART[key]) return ITEM_ART[key];
   const W = 208; // 24 déc. : 58 px affichés × 3 de densité + marge
   let cv;
@@ -12523,8 +12524,9 @@ ACT.closeModal = () => navClose();
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
 { const g0 = go; go = function () { MNAV.stack = []; MNAV.held = null; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.311";
+const GAME_VERSION = "0.312";
 const CHANGELOG = [
+  { v: "0.312", d: "27 déc. 2026", add: ["Bastion : un bâtiment qui change de visage (niveaux 3, 5, 8 et 10) se transforme sous vos yeux, avec son nouveau nom et ce qu'il apporte."], fix: [] },
   { v: "0.311", d: "26 déc. 2026", add: ["L'évolution d'un héros ou d'un compagnon devient un grand moment : l'ancien aspect se fond dans la lumière et le nouveau en sort, avec son nom et ses compétences.", "Nouvelles allures : au retour au Bastion, les héros qui portent pour la première fois une armure d'un palier supérieur se montrent, avant puis après.", "Les grandes trouvailles s'ouvrent aussi à vitesse ×2, en plus court."], fix: [] },
   { v: "0.310", d: "26 déc. 2026", add: ["Chefs de bande : la même élite ne revient plus deux fois dans une expédition. Une créature du chapitre, promue chef, prend sa place avec la force d'une élite.", "Les grandes trouvailles passent en tête de la fenêtre de victoire, même en vitesse rapide."], fix: [] },
   { v: "0.309", d: "26 déc. 2026", add: ["Grandes trouvailles : un objet Légendaire ou mieux arrive scellé, annonce sa qualité, puis s'ouvre dans un éclat de lumière.", "Exploits de combat : la manière de gagner rapporte (Intouchables, Sur le fil, Renversement, Foudroyant, D'un seul coup). Leur compte est dans Archives › Carrière, avec quatre succès.", "Premier lancement : les images de l'écran passent avant toutes les autres."], fix: ["Après un transfert d'amélioration, le retour ne rouvre plus une liste périmée."] },
@@ -15121,9 +15123,10 @@ ACT.powerAll = v => {
 
 // ── 3 · bâtiments : l'explication tient dans la page à la première visite, l'amélioration sur une ligne ──
 guideShow = () => false;
+const bldGain = (k, l) => ({ taverne: "plus de recrues, mieux aguerries", forge: `palier ${roman(l + 1)}, améliorations jusqu'à +${(l + 1) * 2}`, chapelle: "une potion de plus par expédition", academie: "rang maximal des compétences +1", menagerie: "plus de compagnons", fonderie: `${fmt(fonderieRateAt(l + 1))} or par heure` })[k] || ""; // ce qu'apporte le niveau suivant
 function bldFooterLine(k) {
   const c = bldCost(k), l = S.bld[k]; if (!c) return `<div class="bldft"><b>${bldName(k)}</b><span class="small good">Niveau maximal</span></div>`;
-  const adv = bldAdvOk(k), pay = canPay(c), gain = { taverne: "plus de recrues, mieux aguerries", forge: `palier ${roman(l + 1)}, améliorations jusqu'à +${(l + 1) * 2}`, chapelle: "une potion de plus par expédition", academie: "rang maximal des compétences +1", menagerie: "plus de compagnons", fonderie: `${fmt(fonderieRateAt(l + 1))} or par heure` }[k] || "";
+  const adv = bldAdvOk(k), pay = canPay(c), gain = bldGain(k, l);
   const need = !adv ? `Niveau d'aventure ${bldAdvReq(k)} requis` : !pay ? (S.gold < c.gold ? `Il manque ${fmt(c.gold - S.gold)} or` : `Il manque ${c.shards - (S.shards || 0)} éclats`) : "";
   return `<div class="bldft ${adv && pay ? "ok" : ""}"><div class="bft"><b>Niveau ${l} → ${l + 1}</b><small>${gain}</small>${need ? `<small class="bfn">${need}</small>` : ""}</div><button class="btn sm ${adv && pay ? "gold" : "ghost off"}" data-a="upBld" data-v="${k}">${fmt(c.gold)} ${ico("coin", "#e8c060", 14)}${c.shards ? ` ${c.shards} ${ico("shard", "#c090ff", 14)}` : ""}</button></div>`;
 }
@@ -15824,7 +15827,7 @@ function uiShade(name, box) { // silhouette d'une icône d'interface
 function monSil(k, w, h) { // silhouette d'une créature jamais vue
   const n = "mon_" + ((MONSTERS[k] || {}).art || k); if (!artHas(n)) return `<div style="height:${h}px;display:grid;place-items:center">${uiShade("quest", 40)}</div>`;
   const v = window.ART_V && window.ART_V[n] ? "?v=" + window.ART_V[n] : "", g = `url(assets/${n}.webp${v}) center/contain no-repeat`; return `<i class="monsil" style="width:${w}px;height:${h}px;max-width:100%;-webkit-mask:${g};mask:${g}"></i>`; }
-const albArms = () => Object.keys(window.IT_ATLAS.n).filter(k => k.startsWith("wpn_"));
+const albArms = () => Object.keys(window.IT_ATLAS.n).filter(k => k.startsWith("wpn_") && !/_[acd]$/.test(k));
 function albSprite(key, box, dark, raw) { // icône d'objet prise dans la planche, sans la redessiner (raw = nom exact)
   const nm = raw || "tr_" + trArtKey(key), r = itAtlasRect(nm); if (!r) return ico(dark ? "gem" : (TRINKETS[key] || {}).ic || "gem", dark ? "#4a3a2a" : "#e8c878", box);
   const [W, H] = albSize(), [x, y, w, h] = r, s = box / Math.max(w, h), v = window.ART_V && window.ART_V.it_atlas ? "?v=" + window.ART_V.it_atlas : "", u = `url(assets/${itAtlasFile(nm)}.webp${v})`, g = `${-x * s}px ${-y * s}px / ${W * s}px ${H * s}px no-repeat`;
@@ -15837,7 +15840,7 @@ const ALB = {
   tr: { keys: () => Object.keys(TRINKETS).filter(k => !TRINKETS[k].uniq).sort((a, b) => TRINKETS[a].r - TRINKETS[b].r || TRINKETS[a].n.localeCompare(TRINKETS[b].n)), got: k => trSeen()[k], col: k => RARITY[TRINKETS[k].r].c,
     tile: (k, g) => albSprite(k, 46, !g), rank: k => RARITY[TRINKETS[k].r].n, n: k => TRINKETS[k].n, d: k => gl(TRINKETS[k].d), miss: "Dans les coffres, sur les élites et les gardiens, ou par fusion à la Forge." },
   uniq: { keys: () => { const U = uniqTally(), m = S.beaten || {}; return uniqKeys().sort((a, b) => (U[b] ? 2 : m[b] ? 1 : 0) - (U[a] ? 2 : m[a] ? 1 : 0)); }, got: k => uniqTally()[k], col: () => "#e8a838",
-    tile: (k, g) => { const u = UNIQ[k], A = albArms(); return u.kind === "tr" && TRINKETS["u_" + k] ? albSprite("u_" + k, 46, !g) : u.kind === "wpn" ? albSprite(k, 46, !g, A[hashStr("arme:" + k) % A.length]) : g ? ico("armor", "#ffd27a", 42) : uiShade("armor", 42); },
+    tile: (k, g) => { const u = UNIQ[k], A = albArms(); return u.kind === "tr" && TRINKETS["u_" + k] ? albSprite("u_" + k, 46, !g) : itAtlasRect("uq_" + k) ? albSprite(k, 46, !g, "uq_" + k) : u.kind === "wpn" ? albSprite(k, 46, !g, A[hashStr("arme:" + k) % A.length]) : g ? ico("armor", "#ffd27a", 42) : uiShade("armor", 42); },
     rank: k => ({ wpn: "Arme", arm: "Armure", tr: "Bibelot" })[UNIQ[k].kind] + ((n => n ? " · obtenu " + n + " fois" : "")(uniqTally()[k])), n: k => UNIQ[k].n, met: k => (S.beaten || {})[k],
     d: k => (TRINKETS["u_" + k] && UNIQ[k].kind === "tr" ? gl(TRINKETS["u_" + k].d) + " " : "") + `Laissé par ${esc(leNom(MONSTERS[k].n))}.`, miss: "Gardien inconnu : 30 % de chance à la première victoire, puis 12 %." },
 };
@@ -16121,6 +16124,13 @@ function lookReveal() {
     modal(`<h2>${L.length > 1 ? "Nouvelles allures" : "Nouvelle allure"}</h2><div class="evgrid n${L.length}">${L.map((x, i) => `<div class="evcell">${evStage(x.before, x.after, k, i * .35 * k)}<b>${esc(x.h.name.split(" ")[0])}</b><small>Armure de palier ${TIER_ROM[x.t]}</small></div>`).join("")}</div>${all.length > 4 ? `<p class="tiny dim" style="text-align:center">et ${all.length - 4} autre${all.length > 5 ? "s" : ""} à voir dans la Compagnie</p>` : ""}<div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`);
     sfx("dark"); L.forEach((x, i) => setTimeout(() => { if (document.querySelector("#modal .evgrid")) { sfx(i ? "holy" : "ult"); buzz(30); } }, (1050 + i * 350) * k)); }); }
 { const m0 = SCREENS.bastion.mount; SCREENS.bastion.mount = function () { const r = m0 && m0.apply(this, arguments); if (S && !S.run) setTimeout(() => { try { if (UI.screen === "bastion" && $("#modal").hidden && !$("#cine")) lookReveal(); } catch (e) { console.warn("allure", e.message); } }, 650); return r; }; }
+
+/* Bâtiment qui change de visage (niveaux 3, 5, 8 et 10) : même métamorphose, puis la scène du niveau. */
+{ const ub = ACT.upBld; ACT.upBld = k => { const l0 = S.bld[k], a0 = bldArtName(k, l0), n0 = bldName(k), a1 = bldArtName(k, l0 + 1);
+    if (a0 === a1 || !evK() || (S.opts.speed || 1) >= 4 || !bldCost(k)) return ub(k);
+    const gain = bldGain(k, l0), r = upgradeBld(k); if (r.err) return toast(r.err, "bad"); save(); renderHud(); if (UI.screen === "bastion") refresh();
+    const then = () => { const L = (BLD_SCENES[k] || {})[S.bld[k]]; if (L) showLines(`${bldName(k)} — niveau ${S.bld[k]}`, L, () => openBuilding(k)); else openBuilding(k); }, n1 = bldName(k);
+    if (!evoReveal({ before: a0, after: a1, name: n1 !== n0 ? `${esc(n0)} devient` : `Niveau ${S.bld[k]}`, title: esc(n1), text: gain ? gain.charAt(0).toUpperCase() + gain.slice(1) + "." : "", note: `Niveau ${S.bld[k]}`, onClose: () => setTimeout(then, 0) })) { sfx("forge"); then(); } }; }
 /* PlayDrop : actif seulement dans la version publiée sur PlayDrop (window.CC_PD, posé par pd/mkpd.sh, qui charge aussi le SDK).
    – sauvegarde en ligne : la partie suit le joueur d'un appareil à l'autre (sdk.me.appData, code compressé CC1) ;
    – classements : profondeur de l'Abîme, niveau d'aventure, chapitres vaincus ;

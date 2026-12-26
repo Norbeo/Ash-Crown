@@ -7,7 +7,7 @@ function uiShade(name, box) { // silhouette d'une icône d'interface
 function monSil(k, w, h) { // silhouette d'une créature jamais vue
   const n = "mon_" + ((MONSTERS[k] || {}).art || k); if (!artHas(n)) return `<div style="height:${h}px;display:grid;place-items:center">${uiShade("quest", 40)}</div>`;
   const v = window.ART_V && window.ART_V[n] ? "?v=" + window.ART_V[n] : "", g = `url(assets/${n}.webp${v}) center/contain no-repeat`; return `<i class="monsil" style="width:${w}px;height:${h}px;max-width:100%;-webkit-mask:${g};mask:${g}"></i>`; }
-const albArms = () => Object.keys(window.IT_ATLAS.n).filter(k => k.startsWith("wpn_"));
+const albArms = () => Object.keys(window.IT_ATLAS.n).filter(k => k.startsWith("wpn_") && !/_[acd]$/.test(k));
 function albSprite(key, box, dark, raw) { // icône d'objet prise dans la planche, sans la redessiner (raw = nom exact)
   const nm = raw || "tr_" + trArtKey(key), r = itAtlasRect(nm); if (!r) return ico(dark ? "gem" : (TRINKETS[key] || {}).ic || "gem", dark ? "#4a3a2a" : "#e8c878", box);
   const [W, H] = albSize(), [x, y, w, h] = r, s = box / Math.max(w, h), v = window.ART_V && window.ART_V.it_atlas ? "?v=" + window.ART_V.it_atlas : "", u = `url(assets/${itAtlasFile(nm)}.webp${v})`, g = `${-x * s}px ${-y * s}px / ${W * s}px ${H * s}px no-repeat`;
@@ -20,7 +20,7 @@ const ALB = {
   tr: { keys: () => Object.keys(TRINKETS).filter(k => !TRINKETS[k].uniq).sort((a, b) => TRINKETS[a].r - TRINKETS[b].r || TRINKETS[a].n.localeCompare(TRINKETS[b].n)), got: k => trSeen()[k], col: k => RARITY[TRINKETS[k].r].c,
     tile: (k, g) => albSprite(k, 46, !g), rank: k => RARITY[TRINKETS[k].r].n, n: k => TRINKETS[k].n, d: k => gl(TRINKETS[k].d), miss: "Dans les coffres, sur les élites et les gardiens, ou par fusion à la Forge." },
   uniq: { keys: () => { const U = uniqTally(), m = S.beaten || {}; return uniqKeys().sort((a, b) => (U[b] ? 2 : m[b] ? 1 : 0) - (U[a] ? 2 : m[a] ? 1 : 0)); }, got: k => uniqTally()[k], col: () => "#e8a838",
-    tile: (k, g) => { const u = UNIQ[k], A = albArms(); return u.kind === "tr" && TRINKETS["u_" + k] ? albSprite("u_" + k, 46, !g) : u.kind === "wpn" ? albSprite(k, 46, !g, A[hashStr("arme:" + k) % A.length]) : g ? ico("armor", "#ffd27a", 42) : uiShade("armor", 42); },
+    tile: (k, g) => { const u = UNIQ[k], A = albArms(); return u.kind === "tr" && TRINKETS["u_" + k] ? albSprite("u_" + k, 46, !g) : itAtlasRect("uq_" + k) ? albSprite(k, 46, !g, "uq_" + k) : u.kind === "wpn" ? albSprite(k, 46, !g, A[hashStr("arme:" + k) % A.length]) : g ? ico("armor", "#ffd27a", 42) : uiShade("armor", 42); },
     rank: k => ({ wpn: "Arme", arm: "Armure", tr: "Bibelot" })[UNIQ[k].kind] + ((n => n ? " · obtenu " + n + " fois" : "")(uniqTally()[k])), n: k => UNIQ[k].n, met: k => (S.beaten || {})[k],
     d: k => (TRINKETS["u_" + k] && UNIQ[k].kind === "tr" ? gl(TRINKETS["u_" + k].d) + " " : "") + `Laissé par ${esc(leNom(MONSTERS[k].n))}.`, miss: "Gardien inconnu : 30 % de chance à la première victoire, puis 12 %." },
 };

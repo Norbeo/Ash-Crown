@@ -203,9 +203,10 @@ function cropDraw(src, W, pad) { // recadre au plus juste puis centre dans un ca
 }
 function itemArt(it) {
   if (!HASWIN || !it) return "";
-  const bust = it.kind === "arm" ? heroArt({ cls: it.cls, tier: it.tier, evo: it.evo }) : null;
-  const wim = it.kind === "wpn" ? artImg(wpnArt(CLASSES[it.cls].wpn, it.tier)) : null, tim = it.kind === "tr" ? artImg("tr_" + trArtKey(it.key)) : null;
-  const key = (it.kind === "tr" ? "tr|" + it.key + "|" + it.rar : [it.kind, it.cls, it.tier, it.rar, it.evo || ""].join("|")) + (bust || wim || tim ? "|i" : "");
+  const uq = it.uniq && it.kind !== "tr" ? "uq_" + (typeof bossBase === "function" ? bossBase(it.uniq) : it.uniq) : null, uim = uq && (itAtlasRect(uq) || ART_SET.has(uq)) ? artImg(uq) : null; // arme ou armure unique d'un gardien : sa propre image
+  const bust = it.kind === "arm" && !uim ? heroArt({ cls: it.cls, tier: it.tier, evo: it.evo }) : null;
+  const wim = it.kind === "wpn" && !uim ? artImg(wpnArt(CLASSES[it.cls].wpn, it.tier)) : null, tim = uim || (it.kind === "tr" ? artImg("tr_" + trArtKey(it.key)) : null);
+  const key = (it.kind === "tr" ? "tr|" + it.key + "|" + it.rar : [it.kind, it.cls, it.tier, it.rar, it.evo || "", uq || ""].join("|")) + (bust || wim || tim ? "|i" : "");
   if (ITEM_ART[key]) return ITEM_ART[key];
   const W = 208; // 24 déc. : 58 px affichés × 3 de densité + marge
   let cv;

@@ -102,9 +102,10 @@ ACT.powerAll = v => {
 
 // ── 3 · bâtiments : l'explication tient dans la page à la première visite, l'amélioration sur une ligne ──
 guideShow = () => false;
+const bldGain = (k, l) => ({ taverne: "plus de recrues, mieux aguerries", forge: `palier ${roman(l + 1)}, améliorations jusqu'à +${(l + 1) * 2}`, chapelle: "une potion de plus par expédition", academie: "rang maximal des compétences +1", menagerie: "plus de compagnons", fonderie: `${fmt(fonderieRateAt(l + 1))} or par heure` })[k] || ""; // ce qu'apporte le niveau suivant
 function bldFooterLine(k) {
   const c = bldCost(k), l = S.bld[k]; if (!c) return `<div class="bldft"><b>${bldName(k)}</b><span class="small good">Niveau maximal</span></div>`;
-  const adv = bldAdvOk(k), pay = canPay(c), gain = { taverne: "plus de recrues, mieux aguerries", forge: `palier ${roman(l + 1)}, améliorations jusqu'à +${(l + 1) * 2}`, chapelle: "une potion de plus par expédition", academie: "rang maximal des compétences +1", menagerie: "plus de compagnons", fonderie: `${fmt(fonderieRateAt(l + 1))} or par heure` }[k] || "";
+  const adv = bldAdvOk(k), pay = canPay(c), gain = bldGain(k, l);
   const need = !adv ? `Niveau d'aventure ${bldAdvReq(k)} requis` : !pay ? (S.gold < c.gold ? `Il manque ${fmt(c.gold - S.gold)} or` : `Il manque ${c.shards - (S.shards || 0)} éclats`) : "";
   return `<div class="bldft ${adv && pay ? "ok" : ""}"><div class="bft"><b>Niveau ${l} → ${l + 1}</b><small>${gain}</small>${need ? `<small class="bfn">${need}</small>` : ""}</div><button class="btn sm ${adv && pay ? "gold" : "ghost off"}" data-a="upBld" data-v="${k}">${fmt(c.gold)} ${ico("coin", "#e8c060", 14)}${c.shards ? ` ${c.shards} ${ico("shard", "#c090ff", 14)}` : ""}</button></div>`;
 }

@@ -40,3 +40,10 @@ function lookReveal() {
     modal(`<h2>${L.length > 1 ? "Nouvelles allures" : "Nouvelle allure"}</h2><div class="evgrid n${L.length}">${L.map((x, i) => `<div class="evcell">${evStage(x.before, x.after, k, i * .35 * k)}<b>${esc(x.h.name.split(" ")[0])}</b><small>Armure de palier ${TIER_ROM[x.t]}</small></div>`).join("")}</div>${all.length > 4 ? `<p class="tiny dim" style="text-align:center">et ${all.length - 4} autre${all.length > 5 ? "s" : ""} à voir dans la Compagnie</p>` : ""}<div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`);
     sfx("dark"); L.forEach((x, i) => setTimeout(() => { if (document.querySelector("#modal .evgrid")) { sfx(i ? "holy" : "ult"); buzz(30); } }, (1050 + i * 350) * k)); }); }
 { const m0 = SCREENS.bastion.mount; SCREENS.bastion.mount = function () { const r = m0 && m0.apply(this, arguments); if (S && !S.run) setTimeout(() => { try { if (UI.screen === "bastion" && $("#modal").hidden && !$("#cine")) lookReveal(); } catch (e) { console.warn("allure", e.message); } }, 650); return r; }; }
+
+/* Bâtiment qui change de visage (niveaux 3, 5, 8 et 10) : même métamorphose, puis la scène du niveau. */
+{ const ub = ACT.upBld; ACT.upBld = k => { const l0 = S.bld[k], a0 = bldArtName(k, l0), n0 = bldName(k), a1 = bldArtName(k, l0 + 1);
+    if (a0 === a1 || !evK() || (S.opts.speed || 1) >= 4 || !bldCost(k)) return ub(k);
+    const gain = bldGain(k, l0), r = upgradeBld(k); if (r.err) return toast(r.err, "bad"); save(); renderHud(); if (UI.screen === "bastion") refresh();
+    const then = () => { const L = (BLD_SCENES[k] || {})[S.bld[k]]; if (L) showLines(`${bldName(k)} — niveau ${S.bld[k]}`, L, () => openBuilding(k)); else openBuilding(k); }, n1 = bldName(k);
+    if (!evoReveal({ before: a0, after: a1, name: n1 !== n0 ? `${esc(n0)} devient` : `Niveau ${S.bld[k]}`, title: esc(n1), text: gain ? gain.charAt(0).toUpperCase() + gain.slice(1) + "." : "", note: `Niveau ${S.bld[k]}`, onClose: () => setTimeout(then, 0) })) { sfx("forge"); then(); } }; }

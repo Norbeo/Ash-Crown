@@ -6,7 +6,7 @@
 > Attache le dépôt, clone-le dans `/home/claude/ash-crown`, puis lis **en entier** `CLAUDE.md` (surtout les sections de décembre 2026) et `source/REPRISE.md` avant de toucher à quoi que ce soit. Réponds toujours en français.
 > Ce que je veux modifier : …
 
-## 2. État au 26 décembre 2026 (v0.311)
+## 2. État au 26 décembre 2026 (v0.312)
 
 - Jeu complet : 15 classes (paliers I–V + 2 voies VI–X chacune), 20 chapitres + l'Abîme, 63 compagnons, cycles de nouvelle partie, Bastion à 7 bâtiments. Illustrations en haute résolution (v0.279).
 - Interface simplifiée (v0.280 à v0.284) : une seule action évidente par écran, le détail replié, aucune mécanique de pression. Butin unique au Bastion, Forge par héros, relique au choix après chaque élite, fiche du gardien courte, veillée « Faire au mieux ».
@@ -22,6 +22,7 @@
 - v0.309 : exploits de combat, ouverture des grandes trouvailles, chargement de l'écran d'abord.
 - v0.310 : chefs de bande (plus deux fois la même élite). Planche U1 prête (icônes des bibelots uniques), W1–W3 en cours (armes qui changent d'allure selon le palier).
 - v0.311 : cérémonie d'évolution (héros, compagnons) et « nouvelles allures » au retour au Bastion.
+- v0.312 : bâtiments qui se transforment sous les yeux du joueur.
 - v0.306 : bandeaux peints en tête des bâtiments et fenêtres, 278 icônes rendues lisibles, mur des trophées, récompense du jour en images. Planche Canva suivante proposée : les 6 intérieurs du Bastion (images `in_<bâtiment>.webp`), en attente du « Go ».
 - v0.305 : tour complet du jeu, libellé manquant corrigé dans le détail des bonus, test `texte.js` (cherche undefined/NaN dans tous les textes).
 - v0.304 : 96 illustrations de Noël intégrées, poches de gris retirées de 30 anciennes images, ménage des fichiers inutilisés, historique de `main` repris à zéro (cloner avec `--single-branch` ; 11 vieilles branches d'essai restent à supprimer sur github.com/Norbeo/Ash-Crown/branches : l'utilisateur est d'accord, mais l'espace de travail ne peut pas le faire).

@@ -8,7 +8,7 @@ from PIL import Image
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); A = D + '/assets'
 CLS = json.load(open(D + '/art/classes.json')) if os.path.exists(D + '/art/classes.json') else None
 files = sorted(f[:-5] for f in os.listdir(A) if f.endswith('.webp'))
-groups = {'it_atlas': [n for n in files if n.startswith(('wpn_', 'tr_'))]}
+groups = {'it_atlas': [n for n in files if n.startswith(('wpn_', 'tr_', 'uq_'))]}
 # 23 déc. 2026 : armures de voie, bestiaire et compagnons ne sont plus regroupés en planches (la limite de fichiers ne concernait que
 # l'artefact) : en haute résolution, une planche entière décodée d'un coup saturait la mémoire des téléphones.
 pos, fil = {}, {}

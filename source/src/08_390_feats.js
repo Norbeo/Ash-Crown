@@ -4,7 +4,7 @@ const FEATS = {
   intact: { n: "Intouchables", d: "Aucun héros n'a perdu un seul point de vie.", ic: "guard", c: "#9ad0ff", gold: .3 },
   fil: { n: "Sur le fil", d: "Victoire avec un seul héros debout, ou une compagnie à bout de forces.", ic: "heart", c: "#ff8a7a", xp: .4 },
   retour: { n: "Renversement", d: "Victoire malgré deux héros tombés à l'agonie.", ic: "rage", c: "#ffb050", xp: .3 },
-  eclair: { n: "Foudroyant", d: "Quatre ennemis balayés en 2 tours (3 contre une élite, 7 contre un gardien).", ic: "bolt", c: "#ffe07a", gold: .2 },
+  eclair: { n: "Foudroyant", d: "Quatre ennemis balayés en 2 tours (3 contre une élite, 7 contre un gardien).", ic: "hourglass", c: "#ffe07a", gold: .2 },
   coup: { n: "D'un seul coup", d: "Une seule frappe a dépassé toute la vie de l'ennemi le plus solide.", ic: "flare", c: "#ff9a4a", gold: .15 },
 };
 const FEAT_ROUNDS = { combat: 2, elite: 3, boss: 7 };

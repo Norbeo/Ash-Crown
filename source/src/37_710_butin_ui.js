@@ -42,7 +42,7 @@ ACT.butin = v => {
   const tiles = butinTiles();
   modal(`<h2>${ico("chest", "#e8c878")} Butin</h2><div class="b3"><div class="b3a">
     ${R.length ? `<div class="btake"><div class="btl">${R.map(x => `<span>${ico(x.ic, "#ffd27a", 17)}${x.n}</span>`).join("")}</div><button class="btn main" data-a="butinTake">Tout prendre</button></div>` : `<p class="small dim btnone">${next || "Tout est pris pour l'instant."}</p>`}
-    ${W ? act("wheel", "dice", "#ffb848", "Roue de la Taverne", "Un tirage gratuit", "Tourner") : ""}${P.n ? act("powerAll", "up", "#8ad06a", "Renforcer la compagnie", pw, "Un geste") : ""}
+    ${W ? act("wheel", icoFirst("wheel", "dice"), "#ffb848", "Roue de la Taverne", "Un tirage gratuit", "Tourner") : ""}${P.n ? act("powerAll", "up", "#8ad06a", "Renforcer la compagnie", pw, "Un geste") : ""}
     ${N.length ? `<h3 class="bth">À portée</h3><div class="near">${N.map(o => `<button class="nearc ${o.p >= 1 ? "ok" : ""}" data-a="${o.a || "butin"}" data-v="${esc(String(o.v == null ? "" : o.v))}">${ico(o.ic || "star", "#ffd27a", 20)}<span class="nct"><b>${o.t}</b><small>${o.d || ""}</small>${o.p < 1 ? `<span class="xpt"><i style="--a:0%;--b:${Math.round(o.p * 100)}%"></i></span>` : ""}</span><span class="ncp">${o.p >= 1 ? o.lab || "Prêt" : Math.floor(o.p * 100) + " %"}</span></button>`).join("")}</div>` : ""}
     ${Object.values(S.prog || {}).some(p => p && p.clears) ? sureHTML() : ""}
     ${tiles ? `<h3 class="bth">Aujourd'hui au Bastion</h3><div class="btiles">${tiles}</div>` : ""}</div>

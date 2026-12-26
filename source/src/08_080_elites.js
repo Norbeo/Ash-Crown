@@ -25,8 +25,8 @@ const huntMark = k => eliteStats(k).wins >= HUNT_N;
 // après un combat : victoires, marques de chasse, rancunes (héros mis à terre par une élite)
 function elitesAfterBattle(B, run) {
   const out = { marks: [], grudges: [] };
-  for (const e of [...B.enemies, ...(B.dead || [])]) if (e.elite) eliteStats(e.key).met++;
-  if (B.over === "win") for (const e of B.dead || []) if (e.elite) { const L = eliteStats(e.key); L.wins++; if (L.wins === HUNT_N) out.marks.push(e.name.split(",")[0]); }
+  for (const e of [...B.enemies, ...(B.dead || [])]) if (e.elite && !e.chief) eliteStats(e.key).met++;
+  if (B.over === "win") for (const e of B.dead || []) if (e.elite && !e.chief) { const L = eliteStats(e.key); L.wins++; if (L.wins === HUNT_N) out.marks.push(e.name.split(",")[0]); }
   for (const u of [...B.heroes, ...B.fallen]) { if (!u.agonyN && !u.fallen) continue; const h = heroById(u.hid); const el = [...B.enemies, ...(B.dead || [])].find(e => e.elite); if (h && el) { h.grudge = el.key; out.grudges.push({ h: h.name, e: el.name.split(",")[0] }); } }
   return out;
 }

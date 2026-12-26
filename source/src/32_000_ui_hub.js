@@ -204,7 +204,7 @@ function cropDraw(src, W, pad) { // recadre au plus juste puis centre dans un ca
 function itemArt(it) {
   if (!HASWIN || !it) return "";
   const bust = it.kind === "arm" ? heroArt({ cls: it.cls, tier: it.tier, evo: it.evo }) : null;
-  const wim = it.kind === "wpn" ? artImg("wpn_" + CLASSES[it.cls].wpn) : null, tim = it.kind === "tr" ? artImg("tr_" + trArtKey(it.key)) : null;
+  const wim = it.kind === "wpn" ? artImg(wpnArt(CLASSES[it.cls].wpn, it.tier)) : null, tim = it.kind === "tr" ? artImg("tr_" + trArtKey(it.key)) : null;
   const key = (it.kind === "tr" ? "tr|" + it.key + "|" + it.rar : [it.kind, it.cls, it.tier, it.rar, it.evo || ""].join("|")) + (bust || wim || tim ? "|i" : "");
   if (ITEM_ART[key]) return ITEM_ART[key];
   const W = 208; // 24 déc. : 58 px affichés × 3 de densité + marge
@@ -213,7 +213,7 @@ function itemArt(it) {
     if (wim) { // arme peinte : posée en diagonale, patine selon le palier, lueur selon la rareté
       const s = 300 / wim.height, src0 = mkCanvas(Math.ceil(wim.width * s), 300), x0 = src0.getContext("2d");
       x0.drawImage(wim, 0, 0, src0.width, 300);
-      const pat = ["rgba(70,45,25,.32)", "rgba(70,45,25,.14)", null, "rgba(255,210,140,.10)", "rgba(255,200,90,.18)"][clamp(it.tier || 1, 1, 5) - 1] || null;
+      const pat = ["rgba(70,45,25,.32)", "rgba(70,45,25,.14)", null, "rgba(255,210,140,.10)", "rgba(255,200,90,.18)"][/_[acd]$/.test(wpnArt(CLASSES[it.cls].wpn, it.tier)) ? 2 : clamp(it.tier || 1, 1, 5) - 1] || null;
       if (pat) { x0.globalCompositeOperation = it.tier >= 4 ? "lighter" : "source-atop"; if (it.tier >= 4) { x0.save(); x0.globalCompositeOperation = "source-atop"; x0.fillStyle = pat; x0.fillRect(0, 0, src0.width, 300); x0.restore(); } else { x0.fillStyle = pat; x0.fillRect(0, 0, src0.width, 300); } x0.globalCompositeOperation = "source-over"; }
       const ang = src0.width / src0.height > .8 ? -.15 : .45;
       const src = rotatedCopy(src0, ang);
@@ -239,8 +239,10 @@ function itemArt(it) {
     return url;
   } catch (e) { return ITEM_ART[key] = ""; }
 }
-function trArtKey(k) { const T = TRINKETS[k]; if (!T) return k; if (itAtlasRect("tr_" + k) || ART_SET.has("tr_" + k)) return k; if (T.art) return T.art; return (typeof TR_ART_BY_IC !== "undefined" && TR_ART_BY_IC[T.ic]) || k; }
-function itemIcon(it) { return it.kind === "wpn" ? "wpn_" + CLASSES[it.cls].wpn : it.kind === "arm" ? "armor" : TRINKETS[it.key].ic; }
+function trArtKey(k) { const T = TRINKETS[k]; if (!T) return k; if (itAtlasRect("tr_" + k) || ART_SET.has("tr_" + k)) return k; if (k.startsWith("u_") && typeof bossBase === "function") { const b = "u_" + bossBase(k.slice(2)); if (b !== k && (itAtlasRect("tr_" + b) || ART_SET.has("tr_" + b))) return b; } if (T.art) return T.art; return (typeof TR_ART_BY_IC !== "undefined" && TR_ART_BY_IC[T.ic]) || k; }
+// allure de l'arme selon son palier : I–II fruste (_a), III–V l'image de base, VI–VIII enchantée (_c), IX–X divine (_d) ; repli sur l'allure la plus proche déjà peinte
+function wpnArt(w, tier) { const b = "wpn_" + w, has = n => itAtlasRect(n) || ART_SET.has(n), L = tier <= 2 ? ["_a"] : tier <= 5 ? [] : tier <= 8 ? ["_c"] : ["_d", "_c"]; for (const x of L) if (has(b + x)) return b + x; return b; }
+function itemIcon(it) { return it.kind === "wpn" ? wpnArt(CLASSES[it.cls].wpn, it.tier) : it.kind === "arm" ? "armor" : TRINKETS[it.key].ic; }
 function paintItem(c, it) { if (!it) return; const x = c.getContext("2d"); const g = x.createRadialGradient(c.width / 2, c.height / 2, 2, c.width / 2, c.height / 2, c.width / 2); g.addColorStop(0, RARITY[it.rar].c + "55"); g.addColorStop(1, "#0000"); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); }
 // effets du bibelot avec le bonus de qualité déjà appliqué (+20 % par cran au-dessus de sa qualité de base)
 function trinketText(it) {

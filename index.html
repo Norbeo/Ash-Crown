@@ -3942,7 +3942,7 @@ function newBattle(heroes, enemyKeys, opt = {}) {
   const B = { heroes: heroes.map(h => heroUnit(h, relicH)), enemies: [], fallen: [], round: 0, order: [], turn: -1, morale: clamp(50 + (relicH.morale || 0) + (opt.morale || 0), 0, 100),
     light: opt.light == null ? 100 : opt.light, relicH, pet: null, over: null, log: [], kills: 0, crits: 0, opt, revived: 0, firstRound: true, mods: opt.mods || {} };
   if (typeof applyFormations === "function") applyFormations(B); // formations
-  for (const k of enemyKeys) { const m = Object.assign({}, opt.mods); if (k.f) { m.hp = (m.hp || 1) * k.f.hp; m.dmg = (m.dmg || 1) * k.f.dmg; m.prot = (m.prot || 0) + k.f.prot * .5; } if (k.corrupt) { m.hp = (m.hp || 1) * 1.3; m.dmg = (m.dmg || 1) * 1.2; } const eu = monUnit(k.key || k, k.lvl || opt.lvl || 1, m); if (k.corrupt) { eu.corrupt = 1; eu.name += " corrompu"; eu.res = (eu.res || 0) + 15; } if (k.named && typeof namedElite === "function") namedElite(eu); B.enemies.push(eu); }
+  for (const k of enemyKeys) { const m = Object.assign({}, opt.mods); if (k.f) { m.hp = (m.hp || 1) * k.f.hp; m.dmg = (m.dmg || 1) * k.f.dmg; m.prot = (m.prot || 0) + k.f.prot * .5; } if (k.corrupt) { m.hp = (m.hp || 1) * 1.3; m.dmg = (m.dmg || 1) * 1.2; } const eu = monUnit(k.key || k, k.lvl || opt.lvl || 1, m); if (k.corrupt) { eu.corrupt = 1; eu.name += " corrompu"; eu.res = (eu.res || 0) + 15; } if (k.named && typeof namedElite === "function") namedElite(eu); if (k.chief) { eu.elite = true; eu.chief = 1; eu.name += (eu.tags || []).includes("bete") ? ", chef de meute" : (eu.tags || []).includes("humain") ? ", chef de bande" : ", chef des damnés"; } B.enemies.push(eu); }
   if (opt.pet && typeof S !== "undefined" && S && S.petHurt && S.petHurt[opt.pet] > 0) opt = Object.assign({}, opt, { pet: null }); // compagnon blessé : au repos
   if (opt.pet) { B.pet = { id: opt.pet, lvl: petLvl(opt.pet), evo: petEvolved(opt.pet), pw: petPower(opt.pet), n: 0 }; if (typeof petMul === "function" && petMul(opt.pet).morale) B.morale = clamp(B.morale + petMul(opt.pet).morale, 0, 100); }
   if (relicH.startWeak) for (const e of B.enemies) addSt(B, null, e, { k: "weak", t: 2 }, []);
@@ -4614,8 +4614,14 @@ function genEncounter0(run, node, rng = RNG) {
     // même règle que les gardiens : tant que l'élite du chapitre n'est pas vaincue, c'est elle ; ensuite, au hasard parmi les élites déjà vaincues
     const ref = rng.pick(R.elite), last = (S.lastElite || (S.lastElite = {}))[R.id], won = Object.keys(S.beatenElites || {}).filter(k => MONSTERS[k] && MONSTERS[k].elite);
     const own = R.elite.filter(k => !(S.beatenElites || {})[k]), cand = won.filter(k => k !== last);
-    let ek = run.region !== "abime" && own.length ? rng.pick(own) : cand.length ? rng.pick(cand) : won.length ? rng.pick(won) : ref; const bk = typeof bountyKey === "function" ? bountyKey() : null; if (bk && bk !== last && ((S.beatenElites || {})[bk] || R.elite.includes(bk)) && rng() < .5) ek = bk; S.lastElite[R.id] = ek; // prime : l'élite recherchée se montre souvent
-    out.push({ key: ek, lvl: lvl + 1, f: monNorm(ek, ref), named: run.region !== "abime" && !R.elite.includes(ek) ? 1 : 0 }); ranks += MONSTERS[ek].sz || 1; n = Math.min(n, 3);
+    let ek = run.region !== "abime" && own.length ? rng.pick(own) : cand.length ? rng.pick(cand) : won.length ? rng.pick(won) : ref; const bk = typeof bountyKey === "function" ? bountyKey() : null; if (bk && bk !== last && ((S.beatenElites || {})[bk] || R.elite.includes(bk)) && rng() < .5) ek = bk;
+    // jamais deux fois la même élite dans une expédition : une autre déjà vaincue, sinon une créature du chapitre promue chef (stats de l'élite attendue)
+    const met = run.elMet || (run.elMet = []); let chief = 0;
+    if (run.region !== "abime" && !own.includes(ek) && (met.includes(ek) || (won.length < 4 && ek === last && rng.chance(.6)))) {
+      const oth = won.filter(k => k !== ek && !met.includes(k)), pr = R.pool.filter(k => MONSTERS[k] && !met.includes(k) && (MONSTERS[k].sz || 1) === 1 && !/^(Essaim|Nuée|Enfant)/.test(MONSTERS[k].n));
+      if (oth.length > 2) ek = rng.pick(oth); else if (pr.length) { ek = rng.pick(pr); chief = 1; } else if (oth.length) ek = rng.pick(oth); }
+    met.push(ek); if (!chief) S.lastElite[R.id] = ek; // prime : l'élite recherchée se montre souvent
+    out.push({ key: ek, lvl: lvl + 1, f: monNorm(ek, ref), named: !chief && run.region !== "abime" && !R.elite.includes(ek) ? 1 : 0, chief }); ranks += MONSTERS[ek].sz || 1; n = Math.min(n, 3);
     if (node.nestOn) { const e2 = rng.pick(won.filter(k => k !== ek).concat(R.elite.filter(k => k !== ek)).concat([ek])); out.push({ key: e2, lvl: lvl + 1, f: monNorm(e2, ref), named: !R.elite.includes(e2) ? 1 : 0 }); ranks += MONSTERS[e2].sz || 1; n = Math.min(n, 3); } // nid d'élites : deux élites
   }
   while (out.length < n && ranks < 4) { const k = pickFor(ranks + 1); out.push({ key: k, lvl }); ranks += MONSTERS[k].sz || 1; }
@@ -5014,7 +5020,7 @@ function afterBattle(run, B) {
   contractProgress("impie", (B.dead || []).filter(e => e.tags.includes("impie")).length);
   if (B.node && B.node.type === "elite" && B.over === "win") contractProgress("elites");
   for (const e of B.dead || []) S.seen.monsters[e.key] = (S.seen.monsters[e.key] || 0) + 1;
-  if (B.over === "win") for (const e of B.dead || []) if (e.elite) (S.beatenElites = S.beatenElites || {})[e.key] = 1;
+  if (B.over === "win") for (const e of B.dead || []) if (e.elite && !e.chief) (S.beatenElites = S.beatenElites || {})[e.key] = 1;
   if (typeof elitesAfterBattle === "function") { const o = elitesAfterBattle(B, run); run.eliteNews = o; if (B.over === "win") { const fav = eliteFavDrop(B, runLevel(run, B.node)); if (fav) (run.favDrop = fav); } }
   if (B.over === "win") for (const u of B.heroes) if (u.revenge) { const h = heroById(u.hid); if (h && (B.dead || []).some(e => e.key === u.revenge)) h.grudge = null; } // vengeance accomplie // élites vaincues : elles peuvent revenir ailleurs
 }
@@ -5871,8 +5877,8 @@ const huntMark = k => eliteStats(k).wins >= HUNT_N;
 // après un combat : victoires, marques de chasse, rancunes (héros mis à terre par une élite)
 function elitesAfterBattle(B, run) {
   const out = { marks: [], grudges: [] };
-  for (const e of [...B.enemies, ...(B.dead || [])]) if (e.elite) eliteStats(e.key).met++;
-  if (B.over === "win") for (const e of B.dead || []) if (e.elite) { const L = eliteStats(e.key); L.wins++; if (L.wins === HUNT_N) out.marks.push(e.name.split(",")[0]); }
+  for (const e of [...B.enemies, ...(B.dead || [])]) if (e.elite && !e.chief) eliteStats(e.key).met++;
+  if (B.over === "win") for (const e of B.dead || []) if (e.elite && !e.chief) { const L = eliteStats(e.key); L.wins++; if (L.wins === HUNT_N) out.marks.push(e.name.split(",")[0]); }
   for (const u of [...B.heroes, ...B.fallen]) { if (!u.agonyN && !u.fallen) continue; const h = heroById(u.hid); const el = [...B.enemies, ...(B.dead || [])].find(e => e.elite); if (h && el) { h.grudge = el.key; out.grudges.push({ h: h.name, e: el.name.split(",")[0] }); } }
   return out;
 }
@@ -7465,7 +7471,7 @@ const FEATS = {
   intact: { n: "Intouchables", d: "Aucun héros n'a perdu un seul point de vie.", ic: "guard", c: "#9ad0ff", gold: .3 },
   fil: { n: "Sur le fil", d: "Victoire avec un seul héros debout, ou une compagnie à bout de forces.", ic: "heart", c: "#ff8a7a", xp: .4 },
   retour: { n: "Renversement", d: "Victoire malgré deux héros tombés à l'agonie.", ic: "rage", c: "#ffb050", xp: .3 },
-  eclair: { n: "Foudroyant", d: "Quatre ennemis balayés en 2 tours (3 contre une élite, 7 contre un gardien).", ic: "bolt", c: "#ffe07a", gold: .2 },
+  eclair: { n: "Foudroyant", d: "Quatre ennemis balayés en 2 tours (3 contre une élite, 7 contre un gardien).", ic: "hourglass", c: "#ffe07a", gold: .2 },
   coup: { n: "D'un seul coup", d: "Une seule frappe a dépassé toute la vie de l'ennemi le plus solide.", ic: "flare", c: "#ff9a4a", gold: .15 },
 };
 const FEAT_ROUNDS = { combat: 2, elite: 3, boss: 7 };
@@ -8035,6 +8041,8 @@ function ico(name, col, size) {
 }
 // icône de statut : pastille colorée + glyphe
 const ST_IC = { bleed: "blood", poison: "flask", burn: "fire", stun: "stun", weak: "fear", vuln: "curse", mark: "mark", accDn: "eye", spdDn: "hourglass", protDn: "armor", dodgeDn: "eye", protUp: "shield", dmgUp: "sword", spdUp: "wind", dodgeUp: "cloak", accUp: "aim", critUp: "star", regen: "heal", shield: "guard", prov: "banner", riposte: "riposte", stealth: "shroud", guarded: "guard", thorns: "thorn" };
+// première icône peinte de la liste, sinon la dernière (icônes en attente d'une planche)
+const icoFirst = (...L) => L.find(n => uiAtlasIdx("ui_" + n) != null || artHas("ui_" + n)) || L[L.length - 1];
 /* Icônes peintes propres à chaque compétence (13 nov.) : une planche 5×4 par classe, assets/sk_<classe>.webp.
    Ordre des cases : 9 compétences de base, l'ultime, puis pour chaque voie ses 4 compétences et son ultime (20 cases).
    Tant que la planche d'une classe n'est pas peinte, ses compétences gardent leurs icônes génériques. */
@@ -8792,7 +8800,7 @@ function cropDraw(src, W, pad) { // recadre au plus juste puis centre dans un ca
 function itemArt(it) {
   if (!HASWIN || !it) return "";
   const bust = it.kind === "arm" ? heroArt({ cls: it.cls, tier: it.tier, evo: it.evo }) : null;
-  const wim = it.kind === "wpn" ? artImg("wpn_" + CLASSES[it.cls].wpn) : null, tim = it.kind === "tr" ? artImg("tr_" + trArtKey(it.key)) : null;
+  const wim = it.kind === "wpn" ? artImg(wpnArt(CLASSES[it.cls].wpn, it.tier)) : null, tim = it.kind === "tr" ? artImg("tr_" + trArtKey(it.key)) : null;
   const key = (it.kind === "tr" ? "tr|" + it.key + "|" + it.rar : [it.kind, it.cls, it.tier, it.rar, it.evo || ""].join("|")) + (bust || wim || tim ? "|i" : "");
   if (ITEM_ART[key]) return ITEM_ART[key];
   const W = 208; // 24 déc. : 58 px affichés × 3 de densité + marge
@@ -8801,7 +8809,7 @@ function itemArt(it) {
     if (wim) { // arme peinte : posée en diagonale, patine selon le palier, lueur selon la rareté
       const s = 300 / wim.height, src0 = mkCanvas(Math.ceil(wim.width * s), 300), x0 = src0.getContext("2d");
       x0.drawImage(wim, 0, 0, src0.width, 300);
-      const pat = ["rgba(70,45,25,.32)", "rgba(70,45,25,.14)", null, "rgba(255,210,140,.10)", "rgba(255,200,90,.18)"][clamp(it.tier || 1, 1, 5) - 1] || null;
+      const pat = ["rgba(70,45,25,.32)", "rgba(70,45,25,.14)", null, "rgba(255,210,140,.10)", "rgba(255,200,90,.18)"][/_[acd]$/.test(wpnArt(CLASSES[it.cls].wpn, it.tier)) ? 2 : clamp(it.tier || 1, 1, 5) - 1] || null;
       if (pat) { x0.globalCompositeOperation = it.tier >= 4 ? "lighter" : "source-atop"; if (it.tier >= 4) { x0.save(); x0.globalCompositeOperation = "source-atop"; x0.fillStyle = pat; x0.fillRect(0, 0, src0.width, 300); x0.restore(); } else { x0.fillStyle = pat; x0.fillRect(0, 0, src0.width, 300); } x0.globalCompositeOperation = "source-over"; }
       const ang = src0.width / src0.height > .8 ? -.15 : .45;
       const src = rotatedCopy(src0, ang);
@@ -8827,8 +8835,10 @@ function itemArt(it) {
     return url;
   } catch (e) { return ITEM_ART[key] = ""; }
 }
-function trArtKey(k) { const T = TRINKETS[k]; if (!T) return k; if (itAtlasRect("tr_" + k) || ART_SET.has("tr_" + k)) return k; if (T.art) return T.art; return (typeof TR_ART_BY_IC !== "undefined" && TR_ART_BY_IC[T.ic]) || k; }
-function itemIcon(it) { return it.kind === "wpn" ? "wpn_" + CLASSES[it.cls].wpn : it.kind === "arm" ? "armor" : TRINKETS[it.key].ic; }
+function trArtKey(k) { const T = TRINKETS[k]; if (!T) return k; if (itAtlasRect("tr_" + k) || ART_SET.has("tr_" + k)) return k; if (k.startsWith("u_") && typeof bossBase === "function") { const b = "u_" + bossBase(k.slice(2)); if (b !== k && (itAtlasRect("tr_" + b) || ART_SET.has("tr_" + b))) return b; } if (T.art) return T.art; return (typeof TR_ART_BY_IC !== "undefined" && TR_ART_BY_IC[T.ic]) || k; }
+// allure de l'arme selon son palier : I–II fruste (_a), III–V l'image de base, VI–VIII enchantée (_c), IX–X divine (_d) ; repli sur l'allure la plus proche déjà peinte
+function wpnArt(w, tier) { const b = "wpn_" + w, has = n => itAtlasRect(n) || ART_SET.has(n), L = tier <= 2 ? ["_a"] : tier <= 5 ? [] : tier <= 8 ? ["_c"] : ["_d", "_c"]; for (const x of L) if (has(b + x)) return b + x; return b; }
+function itemIcon(it) { return it.kind === "wpn" ? wpnArt(CLASSES[it.cls].wpn, it.tier) : it.kind === "arm" ? "armor" : TRINKETS[it.key].ic; }
 function paintItem(c, it) { if (!it) return; const x = c.getContext("2d"); const g = x.createRadialGradient(c.width / 2, c.height / 2, 2, c.width / 2, c.height / 2, c.width / 2); g.addColorStop(0, RARITY[it.rar].c + "55"); g.addColorStop(1, "#0000"); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); }
 // effets du bibelot avec le bonus de qualité déjà appliqué (+20 % par cran au-dessus de sa qualité de base)
 function trinketText(it) {
@@ -12494,8 +12504,9 @@ ACT.closeModal = () => navClose();
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
 { const g0 = go; go = function () { MNAV.stack = []; MNAV.held = null; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.309";
+const GAME_VERSION = "0.310";
 const CHANGELOG = [
+  { v: "0.310", d: "26 déc. 2026", add: ["Chefs de bande : la même élite ne revient plus deux fois dans une expédition. Une créature du chapitre, promue chef, prend sa place avec la force d'une élite.", "Les grandes trouvailles passent en tête de la fenêtre de victoire, même en vitesse rapide."], fix: [] },
   { v: "0.309", d: "26 déc. 2026", add: ["Grandes trouvailles : un objet Légendaire ou mieux arrive scellé, annonce sa qualité, puis s'ouvre dans un éclat de lumière.", "Exploits de combat : la manière de gagner rapporte (Intouchables, Sur le fil, Renversement, Foudroyant, D'un seul coup). Leur compte est dans Archives › Carrière, avec quatre succès.", "Premier lancement : les images de l'écran passent avant toutes les autres."], fix: ["Après un transfert d'amélioration, le retour ne rouvre plus une liste périmée."] },
   { v: "0.308", d: "26 déc. 2026", add: ["Butin lisible d'un coup d'œil : les trois effets les plus forts et l'effet unique ; toucher l'objet ouvre sa fiche complète.", "Transférer une amélioration : objets portés en premier, prix exact sur chaque bouton."], fix: ["Regarder un objet depuis la fenêtre de victoire ramène bien au butin (avant, la fenêtre se fermait, et l'expédition pouvait rester en suspens après un gardien).", "Nouvelle partie : la fiche des héros tirés au sort s'ouvre de nouveau.", "Changer de posture pendant le tour d'un ennemi ne bloque plus la barre de compétences.", "Taverne : portrait de la légende du mois affiché."] },
   { v: "0.307", d: "26 déc. 2026", add: ["Combat plus vif : touchez l'écran pendant que les autres jouent, la suite accélère jusqu'à votre prochain choix.", "Moins de temps morts : fins de combat, débuts de combat et marche entre les salles raccourcis (environ 20 % d'attente en moins par tour).", "Téléphone moins sollicité : le décor est dessiné moins souvent dans les menus et derrière les fenêtres, et les écrans rapides ne le font plus tourner pour rien."], fix: [] },
@@ -13436,7 +13447,7 @@ function goalsAll() {
   g2Safe(() => { const b = bountyOf(); if (b) add("day", { ic: "skull", t: `Prime : ${MONSTERS[b.key] ? MONSTERS[b.key].n : b.title}`, d: `${b.title} · ${b.gold} or, ${b.shards} éclats`, st: b.done ? "done" : "todo", a: "bounty", v: "" }); });
   g2Safe(() => { tavContracts().list.forEach((C, i) => { const T = TAV_CONTRACTS.find(x => x.k === C.k) || {}; add("day", { ic: "tavern", t: `Contrat de la Taverne : ${T.d ? T.d(C.n) : T.n || C.k}`, d: `${Math.min(C.got, C.n)} / ${C.n} · ${C.gold} or`, st: C.done ? "done" : C.got >= C.n ? "ready" : "todo", a: "goalBld", v: "taverne:quest", n: [Math.min(C.got, C.n), C.n] }); }); });
   g2Safe(() => { if (typeof chestReady === "function") add("day", { ic: "chest", t: "Coffre du gardien", d: chestReady() ? "Prêt à ouvrir" : `Prêt dans ${typeof hmTxt === "function" ? hmTxt(chestLeft()) : "quelques heures"}`, st: chestReady() ? "ready" : "todo", a: "chestOpen", v: "" }); });
-  g2Safe(() => { if (typeof wheelReady === "function") add("day", { ic: "dice", t: "Roue de la Taverne", d: "Un tirage gratuit par jour.", st: wheelReady() ? "ready" : "done", a: "wheel", v: "" }); });
+  g2Safe(() => { if (typeof wheelReady === "function") add("day", { ic: icoFirst("wheel", "dice"), t: "Roue de la Taverne", d: "Un tirage gratuit par jour.", st: wheelReady() ? "ready" : "done", a: "wheel", v: "" }); });
   g2Safe(() => add("day", { ic: "furnace", t: "Dîme de la Fonderie", d: "Éclats, essence, fer et cendre, une fois par jour.", st: S.fondDay !== dayKey() ? "ready" : "done", a: "goalBld", v: "fonderie" }));
   g2Safe(() => { const V = visitorToday(); if (V) add("day", { ic: "helm", t: `Visiteur : ${VISITORS[V.k] ? VISITORS[V.k].n : "inconnu"}`, d: "Des offres uniques, seulement aujourd'hui.", st: S.visitorSeen !== dayKey() ? "todo" : "done", a: "visitor", v: "" }); });
   g2Safe(() => { const inv = invasionRegion(); if (inv) add("day", { ic: "skull", t: `Invasion : ${regionById(inv).n}`, d: "Ce week-end : ennemis +25 %, or ×2, expérience ×1,5.", a: "goalGo", v: inv }); });
@@ -13651,7 +13662,7 @@ function careerHTML() {
       ["up", "#9ad0ff", "Niveau le plus haut", st.maxlvl || Math.max(1, ...S.heroes.map(h => h.lvl))], ["torch", "#9a6aff", "Abîme : record", (S.abyss && S.abyss.best) || 0],
       ["trophy", "#e8c878", "Succès", ach], ["book", "#c8a070", "Bestiaire complet", `${done}/${C.length} chapitres`], ["heart", "#8ad06a", "Évolutions", st.evos || 0], ["skull", "#a09080", "Héros tombés", (S.graves || []).length]
     ].map(a => box(...a)).join("")}</div>
-    <h3 style="margin-top:14px">${ico("swords", "#ffb050")} Exploits de combat</h3>
+    <h3 style="margin-top:14px">${ico(icoFirst("feat", "swords"), "#ffb050")} Exploits de combat</h3>
     <div class="col">${Object.entries(FEATS).map(([k, F]) => { const n = (S.feats || {})[k] || 0; return `<div class="row card featrow${n ? "" : " dim"}" style="--fc:${F.c}">${ico(F.ic, n ? F.c : "#7a6a5a", 24)}<div style="flex:1;min-width:0"><b>${F.n}</b><div class="tiny">${F.d} <span class="nowrap">+${Math.round((F.gold || F.xp) * 100)} % ${F.gold ? "d'or" : "d'expérience"}</span></div></div><b class="featn">${n ? fmt(n) : "—"}</b></div>`; }).join("")}</div>
     <h3 style="margin-top:14px">${ico("skull", "#c8a070")} Tableau de chasse <span class="tiny dim">${kills.length} espèces</span></h3>
     <div class="col">${kills.slice(0, 15).map(([k, n], i) => `<div class="row sp card" style="cursor:pointer;padding:6px 10px" data-a="monSheet" data-v="${k}"><span class="small">${i + 1}. ${esc(MONSTERS[k].n)}</span><b class="small">${fmt(n)}</b></div>`).join("") || `<div class="empty">Aucune créature vaincue pour l'instant.</div>`}</div>`;
@@ -14731,7 +14742,7 @@ function wheelSVG() {
 }
 function wheelOpen() {
   const ok = wheelReady();
-  modal(`<h2>${ico("dice", "#ffb848")} Roue de la Taverne</h2>${wheelSVG()}<div id="whl-out" class="small" style="text-align:center;min-height:1.6em;margin:6px 0">${ok ? "Un tirage gratuit par jour. Que la fortune vous sourie." : "La roue a déjà tourné aujourd'hui."}</div><div class="row" style="justify-content:center"><button class="btn ${ok ? "gold" : "ghost off"}" id="whl-go" ${ok ? "" : "disabled"}>${ok ? "Lancer la roue" : "Demain"}</button></div>`, { mount: m => { const b = m.querySelector("#whl-go"); if (b && ok) b.onclick = () => wheelGo(); } });
+  modal(`<h2>${ico(icoFirst("wheel", "dice"), "#ffb848")} Roue de la Taverne</h2>${wheelSVG()}<div id="whl-out" class="small" style="text-align:center;min-height:1.6em;margin:6px 0">${ok ? "Un tirage gratuit par jour. Que la fortune vous sourie." : "La roue a déjà tourné aujourd'hui."}</div><div class="row" style="justify-content:center"><button class="btn ${ok ? "gold" : "ghost off"}" id="whl-go" ${ok ? "" : "disabled"}>${ok ? "Lancer la roue" : "Demain"}</button></div>`, { mount: m => { const b = m.querySelector("#whl-go"); if (b && ok) b.onclick = () => wheelGo(); } });
 }
 function wheelGo() {
   if (UI._whlSpin || !wheelReady()) return; UI._whlSpin = 1;
@@ -14896,14 +14907,14 @@ rewardModal = function (title, text, R, ups = [], onClose) {
   if (R.gem && typeof gemName === "function") N.push([ico("gem", "#e8a0ff", 20), `Gemme : ${gemName(R.gem)}`, "À sertir à la Forge."]);
   if (R.relic) N.push([`<span class="icbig">${icoOr("rel_" + R.relic, "gem", "#c87aff", 22)}</span>`, `Relique : ${RELICS[R.relic].n}`, gl(RELICS[R.relic].d) + (run && (run.relicUp || {})[R.relic] ? " (renforcée : +50 %)" : "")]);
   const party = R.xp && run ? runParty().filter(h => !run.fallen.includes(h.id)) : [], loot = (R.loot || []).slice().sort((a, b) => b.rar - a.rar);
-  const card = (i, k) => `<div class="lootc r${i.rar}${grandCls(i)}"${grandAttr(i)} style="--rc:${RARITY[i.rar].c};--d:${250 + k * (i.rar >= 4 ? 620 : 160)}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${lootAdviceHTML(i)}</div></div>`;
+  const gm = grandMin(), card = (i, k) => `<div class="lootc r${i.rar}${grandCls(i)}"${grandAttr(i)} style="--rc:${RARITY[i.rar].c};--d:${250 + k * (i.rar >= 4 ? 620 : 160)}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${lootAdviceHTML(i)}</div></div>`;
   modal(`<h2>${ico("chest", "#e8c878")} ${title}</h2>${text ? `<p class="lore">${text}</p>` : ""}
     ${chips.length ? `<div class="rchips">${chips.join("")}</div>` : ""}
-    ${loot.filter(grandOn).map(card).join("")}
+    ${loot.filter(i => i.rar >= gm).map(card).join("")}
     ${party.length ? `<div class="xprs">${party.map(h => xpRowHTML(h, R.xp, ups.includes(h))).join("")}</div>` : ""}
     ${ups.filter(h => h.lvl === EVO_LVL).map(h => `<div class="reward gold">${ico("up", "#e8c878", 20)}<b>${esc(h.name)} peut choisir sa voie !</b></div>`).join("")}
     ${N.map(([i, t, d]) => `<div class="reward">${i}<div style="min-width:0"><b class="gold">${t}</b><div class="tiny">${d}</div></div></div>`).join("")}
-    ${loot.filter(i => !grandOn(i)).map(card).join("")}
+    ${loot.filter(i => i.rar < gm).map(card).join("")}
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false, mount: xpPaint, onClose: onClose || (() => refresh()) });
   countUp($("#modal"));
   grandReveal($("#modal"));
@@ -15457,7 +15468,7 @@ ACT.butin = v => {
   const tiles = butinTiles();
   modal(`<h2>${ico("chest", "#e8c878")} Butin</h2><div class="b3"><div class="b3a">
     ${R.length ? `<div class="btake"><div class="btl">${R.map(x => `<span>${ico(x.ic, "#ffd27a", 17)}${x.n}</span>`).join("")}</div><button class="btn main" data-a="butinTake">Tout prendre</button></div>` : `<p class="small dim btnone">${next || "Tout est pris pour l'instant."}</p>`}
-    ${W ? act("wheel", "dice", "#ffb848", "Roue de la Taverne", "Un tirage gratuit", "Tourner") : ""}${P.n ? act("powerAll", "up", "#8ad06a", "Renforcer la compagnie", pw, "Un geste") : ""}
+    ${W ? act("wheel", icoFirst("wheel", "dice"), "#ffb848", "Roue de la Taverne", "Un tirage gratuit", "Tourner") : ""}${P.n ? act("powerAll", "up", "#8ad06a", "Renforcer la compagnie", pw, "Un geste") : ""}
     ${N.length ? `<h3 class="bth">À portée</h3><div class="near">${N.map(o => `<button class="nearc ${o.p >= 1 ? "ok" : ""}" data-a="${o.a || "butin"}" data-v="${esc(String(o.v == null ? "" : o.v))}">${ico(o.ic || "star", "#ffd27a", 20)}<span class="nct"><b>${o.t}</b><small>${o.d || ""}</small>${o.p < 1 ? `<span class="xpt"><i style="--a:0%;--b:${Math.round(o.p * 100)}%"></i></span>` : ""}</span><span class="ncp">${o.p >= 1 ? o.lab || "Prêt" : Math.floor(o.p * 100) + " %"}</span></button>`).join("")}</div>` : ""}
     ${Object.values(S.prog || {}).some(p => p && p.clears) ? sureHTML() : ""}
     ${tiles ? `<h3 class="bth">Aujourd'hui au Bastion</h3><div class="btiles">${tiles}</div>` : ""}</div>

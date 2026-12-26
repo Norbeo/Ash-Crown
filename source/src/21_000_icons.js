@@ -145,3 +145,5 @@ function ico(name, col, size) {
 }
 // icône de statut : pastille colorée + glyphe
 const ST_IC = { bleed: "blood", poison: "flask", burn: "fire", stun: "stun", weak: "fear", vuln: "curse", mark: "mark", accDn: "eye", spdDn: "hourglass", protDn: "armor", dodgeDn: "eye", protUp: "shield", dmgUp: "sword", spdUp: "wind", dodgeUp: "cloak", accUp: "aim", critUp: "star", regen: "heal", shield: "guard", prov: "banner", riposte: "riposte", stealth: "shroud", guarded: "guard", thorns: "thorn" };
+// première icône peinte de la liste, sinon la dernière (icônes en attente d'une planche)
+const icoFirst = (...L) => L.find(n => uiAtlasIdx("ui_" + n) != null || artHas("ui_" + n)) || L[L.length - 1];

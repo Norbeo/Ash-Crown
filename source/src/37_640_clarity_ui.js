@@ -41,8 +41,8 @@ function itemShort(it) {
 }
 // Légendaire et mieux : la carte arrive scellée (nom de la qualité), puis s'ouvre dans un éclat ; coupé en animations rapides ou mode apaisé
 function grandMin() { const L = S.heroes.slice().sort((a, b) => b.lvl - a.lvl).slice(0, 4).flatMap(h => Object.values(h.gear || {})).filter(Boolean), m = L.length ? L.reduce((a, g) => a + g.rar, 0) / L.length : 0; return Math.min(9, Math.max(4, m >= 3.5 ? Math.round(m) + 1 : 4)); } // en fin de partie, seulement ce qui dépasse l'équipement porté : l'éclat reste rare
-const grandOn = i => i.rar >= 4 && !S.opts.quick && !S.opts.calm && i.rar >= grandMin(), grandCls = i => grandOn(i) ? " lgrand" : "", grandAttr = i => grandOn(i) ? ` data-q="${RARITY[i.rar].n}"` : "";
-function grandReveal(root) { for (const c of (root || document).querySelectorAll(".lgrand")) { const d = parseInt(c.style.getPropertyValue("--d")) || 0; setTimeout(() => { if (c.isConnected) sfx("dark"); }, d + 60); setTimeout(() => { if (!c.isConnected) return; sfx(c.matches(".r4") ? "bell" : "holy"); buzz([25, 30, 70]); }, d + 820); } }
+const grandVif = () => (S.opts.speed || 1) >= 2 || !!S.opts.quick, grandOn = i => i.rar >= 4 && (S.opts.speed || 1) < 4 && !S.opts.calm && i.rar >= grandMin(), grandCls = i => grandOn(i) ? grandVif() ? " lgrand vif" : " lgrand" : "", /* ×2 : ouverture deux fois plus courte ; ×4 : pas de sceau */ grandAttr = i => grandOn(i) ? ` data-q="${RARITY[i.rar].n}"` : "";
+function grandReveal(root) { for (const c of (root || document).querySelectorAll(".lgrand")) { const d = parseInt(c.style.getPropertyValue("--d")) || 0; setTimeout(() => { if (c.isConnected) sfx("dark"); }, d + 60); setTimeout(() => { if (!c.isConnected) return; sfx(c.matches(".r4") ? "bell" : "holy"); buzz([25, 30, 70]); }, d + (c.matches(".vif") ? 480 : 820)); } }
 const itemHead = i => `<div data-a="itemInfo" data-v="${i.id}"><b class="rar${i.rar}">${gearName(i)}</b><div class="tiny dim">${RARITY[i.rar].n}${i.cls ? " · " + CLASSES[i.cls].n : ""}</div><div class="tiny lshort">${itemShort(i)}</div></div>`;
 rewardModal = function (title, text, R, ups = [], onClose) {
   const run = S.run, chips = [], chip = (ic, c, v, n, cls = "") => chips.push(`<span class="rchip ${cls}" style="--d:${chips.length * 70}ms">${ico(ic, c, 20)}<b data-count="${v}">+${fmt(v)}</b><small>${n}</small></span>`);
@@ -58,7 +58,7 @@ rewardModal = function (title, text, R, ups = [], onClose) {
   if (R.gem && typeof gemName === "function") N.push([ico("gem", "#e8a0ff", 20), `Gemme : ${gemName(R.gem)}`, "À sertir à la Forge."]);
   if (R.relic) N.push([`<span class="icbig">${icoOr("rel_" + R.relic, "gem", "#c87aff", 22)}</span>`, `Relique : ${RELICS[R.relic].n}`, gl(RELICS[R.relic].d) + (run && (run.relicUp || {})[R.relic] ? " (renforcée : +50 %)" : "")]);
   const party = R.xp && run ? runParty().filter(h => !run.fallen.includes(h.id)) : [], loot = (R.loot || []).slice().sort((a, b) => b.rar - a.rar);
-  const gm = grandMin(), card = (i, k) => `<div class="lootc r${i.rar}${grandCls(i)}"${grandAttr(i)} style="--rc:${RARITY[i.rar].c};--d:${250 + k * (i.rar >= 4 ? 620 : 160)}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${lootAdviceHTML(i)}</div></div>`;
+  const gm = grandMin(), card = (i, k) => `<div class="lootc r${i.rar}${grandCls(i)}"${grandAttr(i)} style="--rc:${RARITY[i.rar].c};--d:${250 + k * (i.rar >= gm ? grandVif() ? 340 : 620 : 160)}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${lootAdviceHTML(i)}</div></div>`;
   modal(`<h2>${ico("chest", "#e8c878")} ${title}</h2>${text ? `<p class="lore">${text}</p>` : ""}
     ${chips.length ? `<div class="rchips">${chips.join("")}</div>` : ""}
     ${loot.filter(i => i.rar >= gm).map(card).join("")}

@@ -9,7 +9,7 @@ Page d'export : `DAHcKJo9J4U` page 100 (`PB4bNfPF6D7dNjP6`), la dernière possib
 | I2 | scènes de fenêtres : marchand butin trophees roue arene observatoire (2 × 3, `scenes.py … in_`) | FAITE le 26 déc. 22:25, média MAHe3QlIT20 ; six bandeaux prêts dans /home/claude/attente, attend l'accord |
 | D1 | décors de combat « trop sombres » | ANNULÉE : en combat, `sceneLift` relève déjà la lumière et les héros ressortent mieux sur un décor sombre (essai d'éclaircissement fait et rejeté le 26 déc.) |
 | U1 | 16 icônes : bibelots uniques des 13 gardiens (`tr_u_<gardien>`, ils empruntaient l'icône d'un autre objet) + `ui_wheel`, `ui_feat`, `ui_sealed` (4 × 4, `cells.py`) | FAITE le 26 déc. 23:03, média MAHe3tMqBis ; prêtes dans /home/claude/attente/icones, attend l'accord |
-| W1 | 15 armes, allure des paliers I–II `wpn_<type>_a` (réf. source/art/ref/W0.jpg, 5 × 3, `cells.py`) | à lancer |
+| W1 | 15 armes, allure des paliers I–II `wpn_<type>_a` (réf. source/art/ref/W0.jpg, 5 × 3, `cells.py`) | FAITE le 26 déc. 23:33, média MAHe3kyXEM0 ; 15 icônes prêtes dans /home/claude/attente/icones, attend l'accord |
 | W2 | 15 armes, paliers VI–VIII `wpn_<type>_c` (même réf.) | à lancer |
 | W3 | 15 armes, paliers IX–X `wpn_<type>_d` (réf. : la planche W2) | à lancer |
 

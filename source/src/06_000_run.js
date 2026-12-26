@@ -84,7 +84,7 @@ function startRun(regionId, partyIds, petId, opt = {}) {
   S.stats.runs++;
   return run;
 }
-const heroById = id => S.heroes.find(h => h.id === id);
+const heroById = id => S ? S.heroes.find(h => h.id === id) : undefined; // pas encore de partie : écran de création
 // blessure : le héros guérit seul avec le temps (ou à la Chapelle) ; s'il part blessé, il commence à 50 % de PV
 const injuryTime = h => (12 + h.lvl * 2) * 60000;
 const isInjured = h => !!h.injured && Date.now() < h.injured;

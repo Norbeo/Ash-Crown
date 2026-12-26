@@ -19,7 +19,7 @@ function cbKeep() {
   if (!M[k]) M[k] = SC.w <= 700 && SC.h > SC.w ? Math.min(250, Math.round(SC.h * .32)) : SC.h > 560 ? Math.min(190, Math.round(SC.h * .27)) : 66;
   bar.style.minHeight = M[k] ? M[k] + "px" : ""; const h = Math.ceil(bar.getBoundingClientRect().height); if (h > M[k]) { M[k] = Math.min(h, Math.round(SC.h * .46)); bar.style.minHeight = M[k] + "px"; }
 }
-{ const b0 = cbBar; cbBar = function (u) {
+{ const b0 = cbBar; cbBar = function (u) { if (u && !u.ult) u = null; /* ennemi ou compagnon : la barre reste en veilleuse */
     const box = $("#cb-skills"), d = $("#cb-desc"), bar = $("#cbar"), B = CB.B;
     if (!box || !d || !bar || !B) return b0.apply(this, arguments);
     if (u || CB.auto) { bar.classList.remove("cbrest"); const r = b0.apply(this, arguments); cbKeep(); return r; }

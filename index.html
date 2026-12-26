@@ -1105,6 +1105,8 @@ body[data-scr=codex] #hud .title,body[data-scr=options] #hud .title{visibility:h
 .hot .dotn{flex:none;margin:0 4px 0 1px}
 @media (min-width:900px){#modal .col:has(>.tcard){display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}}
 .cbr-h{position:absolute;right:12px;top:9px;font-size:13px;color:#b89a6a;font-style:italic}
+.lshort{margin-top:3px;font-size:14.5px;line-height:1.35;color:#e2d6bf}
+.obsp{background:linear-gradient(90deg,rgba(14,10,9,.93) 45%,rgba(14,10,9,.45)),var(--ban) 60% 40%/cover}
 </style>
 </head><body>
 <canvas id="scene"></canvas>
@@ -4507,7 +4509,7 @@ function startRun(regionId, partyIds, petId, opt = {}) {
   S.stats.runs++;
   return run;
 }
-const heroById = id => S.heroes.find(h => h.id === id);
+const heroById = id => S ? S.heroes.find(h => h.id === id) : undefined; // pas encore de partie : écran de création
 // blessure : le héros guérit seul avec le temps (ou à la Chapelle) ; s'il part blessé, il commence à 50 % de PV
 const injuryTime = h => (12 + h.lvl * 2) * 60000;
 const isInjured = h => !!h.injured && Date.now() < h.injured;
@@ -7473,10 +7475,10 @@ const STANCE = {
   croix: { aFs: .3, aFe: .95, aBs: -.15, aBe: .35, wa: 3.1 },
 };
 // posture de combat par arme (penché, fente…) : utilisée par heroPoseFor
-function heroLook(h) {
+function heroLook(h) { const lk = h.look || {}; // légende ou aperçu : pas de visage tiré au sort
   const wt = h.gear && h.gear.wpn ? h.gear.wpn.tier : 1, at = h.gear && h.gear.arm ? h.gear.arm.tier : 1;
   const rar = Math.max(h.gear && h.gear.arm ? h.gear.arm.rar : 0, h.gear && h.gear.wpn ? h.gear.wpn.rar : 0);
-  return { cls: h.cls, tier: at, wtier: wt, rar, evo: h.evo, apex: h.lvl >= APEX_LVL && !!h.evo, asc: h.asc || 0, female: h.female, skin: h.look.skin, hair: h.look.hair, hairCol: h.look.hairCol, beard: h.female ? -1 : h.look.beard, scar: h.look.scar, tint: null, outfit: h.outfit || null, key: [h.outfit || "", h.cls, at, wt, h.evo, h.female ? 1 : 0, h.look.hair, h.look.beard, h.look.skin, h.look.hairCol, h.lvl >= APEX_LVL ? 1 : 0].join("|") };
+  return { cls: h.cls, tier: at, wtier: wt, rar, evo: h.evo, apex: h.lvl >= APEX_LVL && !!h.evo, asc: h.asc || 0, female: h.female, skin: lk.skin, hair: lk.hair, hairCol: lk.hairCol, beard: h.female ? -1 : lk.beard, scar: lk.scar, tint: null, outfit: h.outfit || null, key: [h.outfit || "", h.cls, at, wt, h.evo, h.female ? 1 : 0, lk.hair, lk.beard, lk.skin, lk.hairCol, h.lvl >= APEX_LVL ? 1 : 0].join("|") };
 }
 function rotatedCopy(src, ang, W, H) { W = H = Math.ceil(Math.hypot(src.width, src.height)); const cv = mkCanvas(W, H), x = cv.getContext("2d"); x.translate(W / 2, H / 2); x.rotate(ang); x.drawImage(src, -src.width / 2, -src.height / 2); return cv; }
 function blankSprite(w, h, sc) { const cv = mkCanvas(Math.ceil(w * sc), Math.ceil(h * sc)); cv.ax = cv.width / 2; cv.ay = cv.height - 22 * sc; cv.sc = sc; cv.blank = 1; return cv; }
@@ -11831,8 +11833,8 @@ ACT.ngNo = () => { const R = S.repeat; closeModal(); if (!R) return; const rep =
 // ════════ 7 nov. — interface des 8 améliorations ════════
 // 1 · Verrou + 2 · transfert d'amélioration, depuis la fiche d'objet
 ACT.itemLock = id => { const it = findItem(id); if (!it) return; it.lock = !it.lock; save(); toast(it.lock ? `${gearName(it)} verrouillé.` : `${gearName(it)} déverrouillé.`); ACT.itemInfo(id); };
-ACT.upXfer = id => { const src = findItem(id); if (!src) return; const L = allGearTr().map(g => g).filter(g => g.it !== src && g.it.kind === src.kind && g.it.up < src.up).sort((a, b) => b.it.rar - a.it.rar || b.it.tier - a.it.tier);
-  modal(`<h2>${ico("swap")} Transférer +${src.up}</h2><p class="small">L'amélioration de <b class="rar${src.rar}">${gearName(src)}</b> passe sur l'objet choisi (qui garde ses autres qualités) ; l'objet d'origine retombe à +0. Coût : <b>${fmt(upTransferCost(src))} or</b> (20 % de l'or investi).</p><div class="col">${L.length ? L.map(({ it, h }) => `<div class="row card" style="gap:10px;cursor:pointer" data-a="upXferDo" data-v="${src.id}|${it.id}">${slotHTML(it, "upXferDo", src.id + "|" + it.id)}<div style="flex:1;min-width:150px"><b class="rar${it.rar}">${gearName(it)}</b> <span class="tiny dim">${h ? "porté par " + esc(h.name) : "inventaire"}</span></div><button class="btn sm gold" data-a="upXferDo" data-v="${src.id}|${it.id}">Transférer</button></div>`).join("") : '<div class="empty">Aucun objet du même type avec une amélioration plus faible.</div>'}</div>`); };
+ACT.upXfer = id => { const src = findItem(id); if (!src) return; const L = allGearTr().map(g => g).filter(g => g.it !== src && g.it.kind === src.kind && g.it.up < src.up).sort((a, b) => !!b.h - !!a.h || b.it.rar - a.it.rar || b.it.tier - a.it.tier);
+  modal(`<h2>${ico("swap")} Transférer +${src.up}</h2><p class="small">L'amélioration de <b class="rar${src.rar}">${gearName(src)}</b> passe sur l'objet choisi (qui garde ses autres qualités) ; l'objet d'origine retombe à +0.</p><div class="col">${L.length ? L.map(({ it, h }) => `<div class="row card" style="gap:10px;cursor:pointer" data-a="upXferDo" data-v="${src.id}|${it.id}">${slotHTML(it, "upXferDo", src.id + "|" + it.id)}<div style="flex:1;min-width:150px"><b class="rar${it.rar}">${gearName(it)}</b> <span class="tiny dim">${h ? "porté par " + esc(h.name) : "inventaire"}</span></div><button class="btn sm gold${upTransferCost(src, it) > S.gold ? " off" : ""}" data-a="upXferDo" data-v="${src.id}|${it.id}">Transférer ${costIc({ gold: upTransferCost(src, it) })}</button></div>`).join("") : '<div class="empty">Aucun objet du même type avec une amélioration plus faible.</div>'}</div>`); };
 ACT.upXferDo = (v, el, e) => { e && e.stopPropagation && e.stopPropagation(); const [a, b] = v.split("|"), all = allGearTr().map(g => g.it), src = all.find(x => x.id === a), dst = all.find(x => x.id === b); const r = upTransfer(src, dst); if (r.err) return toast(r.err, "bad"); sfx("forge"); save(); renderHud(); toast(`${gearName(dst)} : amélioration transférée.`, "good"); ACT.itemInfo(dst.id); };
 { const sc0 = salvCandidates; salvCandidates = function () { return sc0.apply(this, arguments).filter(it => !it.lock); }; }
 { const sl0 = ACT.salv; ACT.salv = id => { const it = findItem(id); if (it && it.lock) return toast("Objet verrouillé : déverrouillez-le d'abord.", "bad"); sl0(id); }; }
@@ -12350,7 +12352,7 @@ function monthLegendHTML() { const M = monthLegend(); if (!M || (S.legends || {}
 { const ob5 = openBuilding; openBuilding = (k, tab) => { ob5(k, tab); if (k === "taverne" && UI.tavTab === "leg") { const box = $("#modal .box"), h2 = box && box.querySelector("h2"); const html = monthLegendHTML(); if (h2 && html && !box.querySelector("[data-month]")) { h2.insertAdjacentHTML("afterend", `<div data-month="1">${html}</div>`); const D = box.querySelector("[data-month]"), tb = box.querySelector(".tabs"), lg = [...box.querySelectorAll("h3")].find(x => /Légendes/.test(x.textContent)); if (lg) lg.before(D); else if (tb) tb.after(D); fillCanvases(D, (cv, id) => { const L = legendById(id.split(":")[1]); if (L) paintHero(cv, { cls: L.cls, lvl: 20, gear: { arm: { tier: 5 } }, traits: [] }, true); }); } } }; }
 // 16 · Observatoire (onglet Destination) : météo et gardien prévus pour le chapitre choisi
 function obsHTML(E) { if (!obsOpen() || E.region === "abime") return ""; const F = forecast(E.region); if (!F) return `<div class="tiny dim" style="margin-top:6px">${ico("eye", "#9a8c7a", 12)} Observatoire : vainquez d'abord le gardien de ce chapitre.</div>`;
-  const W = F.weather && WEATHERS[F.weather], M = F.boss && MONSTERS[F.boss]; return `<div class="panel" style="padding:8px;margin-top:8px;border-color:#9ad0ff55"><b class="small">${ico("eye", "#9ad0ff", 13)} Observatoire</b> <span class="tiny dim">— prévision pour la prochaine expédition ici</span><div class="tiny">Météo : <b>${W ? W.n : "temps clair"}</b>${W ? " — " + W.d : ""}</div><div class="tiny">Gardien attendu : <b>${M ? esc(M.n) : "inconnu"}</b></div></div>`; }
+  const W = F.weather && WEATHERS[F.weather], M = F.boss && MONSTERS[F.boss]; return `<div class="panel${artHas("in_observatoire") ? " obsp" : ""}" style="padding:8px;margin-top:8px;border-color:#9ad0ff55${artHas("in_observatoire") ? `;--ban:url(assets/in_observatoire.webp${window.ART_V && ART_V.in_observatoire ? "?v=" + ART_V.in_observatoire : ""})` : ""}"><b class="small">${ico("eye", "#9ad0ff", 13)} Observatoire</b> <span class="tiny dim">— prévision pour la prochaine expédition ici</span><div class="tiny">Météo : <b>${W ? W.n : "temps clair"}</b>${W ? " — " + W.d : ""}</div><div class="tiny">Gardien attendu : <b>${M ? esc(M.n) : "inconnu"}</b></div></div>`; }
 { const eh1 = SCREENS.expe.html; SCREENS.expe.html = (...a) => { let h = eh1(...a); if (S.run || (UI.expePane || "dest") !== "dest") return h; const i = h.indexOf('<div class="stickybar">'); return i < 0 ? h : h.slice(0, i) + obsHTML(UI.expe) + h.slice(i); }; }
 
 // ══ Progression ══
@@ -12400,12 +12402,13 @@ ACT.sockItem = (iid, el, e) => { e && e.stopPropagation && e.stopPropagation(); 
 // ── Pile de navigation des fenêtres ──
 const MNAV = { stack: [], cur: null, pc: 0, closed: null, act: null, restoring: 0, noPush: 0 };
 const MNAV_SAFE = /(Info|heroInfo|Sheet|List|Pick|View|Zoom|Slot|Cmp|cmp|Codex|codex|Peek|^open|^show|details|Details|trophies|turnOrder|petInfo|recruitInfo|tierZoom|sockItem|teamCmp|^goals$|^carnet$|^resPanel$|^journal$|^trophies)/, MNAV_BAD = /(Do$|Go$|^buy|Buy|^sell|Put$|[cC]laim|Hire|^adopt|^salv|Fuse|^launch|^equip$|Release|^up[A-Z]|Lock$)/;
+const MNAV_LOOK = /^(itemInfo|cmpItem|heroInfo|petInfo)$/;
 const navKey = html => ((String(html).match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1] || "").replace(/<[^>]+>/g, "").replace(/🔒/g, "").trim();
 if (typeof document !== "undefined") document.addEventListener("click", e => { const a = e.target && e.target.closest && e.target.closest("[data-a]"); MNAV.act = a ? { a: a.dataset.a, v: a.dataset.v } : null; setTimeout(() => { MNAV.act = null; }, 0); }, true);
 function navClose() {
   const prev = MNAV.stack.pop(); if (!prev) { MNAV.cur = null; MNAV.closed = null; return closeModal(); }
   const f = UI.modalClose; if (f && f._bld) UI.modalClose = null; // la fenêtre du bâtiment est rouverte par la pile
-  closeModal(); MNAV.closed = null; MNAV.cur = null;
+  MNAV.pop = 1; closeModal(); MNAV.pop = 0; MNAV.closed = null; MNAV.cur = null;
   setTimeout(() => { if ($("#modal").hidden) navRestore(prev); else MNAV.stack.length = 0; }, 0);
 }
 function navRestore(p) {
@@ -12424,6 +12427,9 @@ function navRestore(p) {
       if (!prev) { if (!open) MNAV.stack = []; }
       else if (prev.key !== key) { const i = MNAV.stack.findIndex(x => x.key === key); if (i >= 0) MNAV.stack.length = i; else if (!prev.skip) { MNAV.stack.push(prev); if (MNAV.stack.length > 12) MNAV.stack.shift(); } }
     }
+    // fenêtre sans ✕ (victoire, coffre, colporteur…) d'où l'on regarde un objet : elle attend dessous, intacte, avec la suite qu'elle doit lancer
+    if (!MNAV.restoring && open && MNAV.cur && MNAV.cur.o.close === false && MNAV.cur.key !== key && o.close !== false && MNAV.act && MNAV_LOOK.test(MNAV.act.a)) MNAV.held = { box: M.firstElementChild, close: UI.modalClose, out: UI.modalOut, cur: MNAV.cur, top: (M.querySelector(".box") || {}).scrollTop || 0 };
+    else if (!MNAV.restoring && o.close === false) MNAV.held = null;
     const bld = open && UI.inBld ? { k: UI.bldOpen, tab: UI.bldTab } : null; if (bld && MNAV.cur && !MNAV.cur.bld) MNAV.cur.bld = bld;
     if (bld && MNAV.stack.length && MNAV.stack[MNAV.stack.length - 1] === MNAV.cur) MNAV.stack[MNAV.stack.length - 1].bld = bld;
     m0(html, o);
@@ -12432,15 +12438,18 @@ function navRestore(p) {
     if (UI.modalOut === closeModal) UI.modalOut = navClose;
   }; }
 { const c0 = closeModal; closeModal = function () { if (!$("#modal").hidden) { MNAV.pc = Date.now(); if (MNAV.cur && UI.inBld) MNAV.cur.bld = { k: UI.bldOpen, tab: UI.bldTab }; MNAV.closed = MNAV.cur; } return c0.apply(this, arguments); }; }
+function heldBack() { const H = MNAV.held, M = $("#modal"); if (!H || !M.hidden) return false; MNAV.held = null; MNAV.stack = []; UI.inBld = false; M.replaceChildren(H.box); M.hidden = false; H.box.scrollTop = H.top; UI.modalClose = H.close; UI.modalOut = H.out; MNAV.cur = H.cur; MNAV.closed = null; return true; }
+{ const c1 = closeModal; closeModal = function () { const r = c1.apply(this, arguments); if (MNAV.held && !MNAV.pop) setTimeout(heldBack, MNAV.stack.length ? 40 : 0); return r; }; }
 ACT.closeModal = () => navClose();
 { const b0 = bldBack; bldBack = function () { const f = b0.apply(this, arguments); if (f) f._bld = 1; return f; }; }
 { const ob = openBuilding; openBuilding = function () { const r = ob.apply(this, arguments); if (MNAV.cur) MNAV.cur.bld = { k: UI.bldOpen, tab: UI.bldTab }; return r; }; }
 // une confirmation : « Oui » qui ne rouvre rien ramène à la fenêtre d'où elle venait
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
-{ const g0 = go; go = function () { MNAV.stack = []; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
+{ const g0 = go; go = function () { MNAV.stack = []; MNAV.held = null; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.307";
+const GAME_VERSION = "0.308";
 const CHANGELOG = [
+  { v: "0.308", d: "26 déc. 2026", add: ["Butin lisible d'un coup d'œil : les trois effets les plus forts et l'effet unique ; toucher l'objet ouvre sa fiche complète.", "Transférer une amélioration : objets portés en premier, prix exact sur chaque bouton."], fix: ["Regarder un objet depuis la fenêtre de victoire ramène bien au butin (avant, la fenêtre se fermait, et l'expédition pouvait rester en suspens après un gardien).", "Nouvelle partie : la fiche des héros tirés au sort s'ouvre de nouveau.", "Changer de posture pendant le tour d'un ennemi ne bloque plus la barre de compétences.", "Taverne : portrait de la légende du mois affiché."] },
   { v: "0.307", d: "26 déc. 2026", add: ["Combat plus vif : touchez l'écran pendant que les autres jouent, la suite accélère jusqu'à votre prochain choix.", "Moins de temps morts : fins de combat, débuts de combat et marche entre les salles raccourcis (environ 20 % d'attente en moins par tour).", "Téléphone moins sollicité : le décor est dessiné moins souvent dans les menus et derrière les fenêtres, et les écrans rapides ne le font plus tourner pour rien."], fix: [] },
   { v: "0.306", d: "26 déc. 2026", add: ["Chaque lieu a son bandeau peint : Forge, Chapelle, Salle des maîtres, Ménagerie, Taverne, Fonderie, marchand, Butin, trophées.", "278 icônes éclaircies et cernées d'un filet clair : épée, patte, sac, enclume, armes et bibelots se lisent enfin d'un coup d'œil.", "Salle des trophées : les têtes prises et la silhouette de celles qui manquent, chapitre par chapitre, variantes comprises.", "Récompense du jour : sept cases en images, la grande au septième jour.", "Bastion au téléphone : bâtiments du fond plus grands, niveau écrit en chiffres."], fix: ["Fiche détaillée d'un héros : caractéristiques d'abord, longue liste de traits repliée.", "Interrupteurs dorés quand ils sont allumés (ils étaient rouges).", "Combat au téléphone : un ennemi seul et large ne dépasse plus du bord."] },
   { v: "0.305", d: "26 déc. 2026", add: [], fix: ["Fiche du héros : le bonus de dégâts critiques d'une arme ou d'une armure s'affiche avec sa vraie valeur dans le détail des bonus."] },
@@ -14808,6 +14817,17 @@ function lootAdviceHTML(it) {
   return `<div class="runeq ladv">${best ? `<div class="eqrow lbest"><button class="btn gold sm" data-a="runEquip" data-v="${it.id}:${B.h.id}">${ico("up", "#8ad06a", 12)}Équiper ${esc(B.h.name.split(" ")[0])}</button><span class="lwhy">${why}</span><div class="eqcmp"></div></div>` : `<div class="tiny dim">Rien de mieux que l'équipement actuel : à garder ou à recycler.</div>`}
     <details class="lmore"><summary>${best ? "Comparer ou choisir un autre héros" : "Comparer quand même"}</summary>${L.map(x => equipRow(x.h, it, "runEquip", it.id + ":" + x.h.id, rh)).join("")}</details></div>`;
 }
+// objet en une ligne : caractéristiques de même nom réunies, les trois plus fortes, puis les effets par leur nom ; le détail est dans la fiche (toucher l'objet)
+function itemShort(it) {
+  if (it.kind === "tr") return trinketText(it) ? gl(trinketText(it)) : itemLine(it);
+  const M = {}, add = (n, v, pct) => { const k = n + (pct ? "%" : ""), o = M[k] = M[k] || { n, v: 0, pct, w: 0 }; o.v += v; o.w += pct ? v : v / 100; };
+  for (const [n, v] of itBase(it, it.up)) add(n, v, true); if (it.kind === "arm") add("protection", ARM_PROT[it.tier] || 0, true);
+  for (const f of it.aff || []) { const A = AFFIXES[f.k]; add(A.n, f.v, A.fmt === "pct"); }
+  const L = Object.values(M).filter(o => Math.round(o.pct ? o.v * 100 : o.v)).sort((a, b) => b.w - a.w), n = 3;
+  return L.slice(0, n).map(o => `<b>+${o.pct ? Math.round(o.v * 100) + " %" : Math.round(o.v)}</b> ${o.n}`).join(" · ") + (L.length > n ? ` <span class="dim">+ ${L.length - n} autre${L.length - n > 1 ? "s" : ""}</span>` : "")
+    + (it.mod && ITEM_MODS[it.mod] ? `<br><b style="color:#ffb848">✦ ${ITEM_MODS[it.mod].n}</b>` : "") + (it.set && SETS[it.set] ? `${it.mod ? " · " : "<br>"}<b style="color:${SETS[it.set].c}">❖ ${SETS[it.set].n}</b>` : "");
+}
+const itemHead = i => `<div data-a="itemInfo" data-v="${i.id}"><b class="rar${i.rar}">${gearName(i)}</b><div class="tiny dim">${RARITY[i.rar].n}${i.cls ? " · " + CLASSES[i.cls].n : ""}</div><div class="tiny lshort">${itemShort(i)}</div></div>`;
 rewardModal = function (title, text, R, ups = [], onClose) {
   const run = S.run, chips = [], chip = (ic, c, v, n, cls = "") => chips.push(`<span class="rchip ${cls}" style="--d:${chips.length * 70}ms">${ico(ic, c, 20)}<b data-count="${v}">+${fmt(v)}</b><small>${n}</small></span>`);
   if (R.gold) chip("coin", "#e8c060", R.gold, "or"); if (R.xp) chip("star", "#e8c878", R.xp, "xp par héros");
@@ -14827,7 +14847,7 @@ rewardModal = function (title, text, R, ups = [], onClose) {
     ${party.length ? `<div class="xprs">${party.map(h => xpRowHTML(h, R.xp, ups.includes(h))).join("")}</div>` : ""}
     ${ups.filter(h => h.lvl === EVO_LVL).map(h => `<div class="reward gold">${ico("up", "#e8c878", 20)}<b>${esc(h.name)} peut choisir sa voie !</b></div>`).join("")}
     ${N.map(([i, t, d]) => `<div class="reward">${i}<div style="min-width:0"><b class="gold">${t}</b><div class="tiny">${d}</div></div></div>`).join("")}
-    ${loot.map((i, k) => `<div class="lootc r${i.rar}" style="--rc:${RARITY[i.rar].c};--d:${250 + k * 160}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0"><b class="rar${i.rar}">${gearName(i)}</b><div class="tiny dim">${RARITY[i.rar].n}${i.cls ? " · " + CLASSES[i.cls].n : ""} — ${itemLine(i)}</div>${lootAdviceHTML(i)}</div></div>`).join("")}
+    ${loot.map((i, k) => `<div class="lootc r${i.rar}" style="--rc:${RARITY[i.rar].c};--d:${250 + k * 160}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${lootAdviceHTML(i)}</div></div>`).join("")}
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false, mount: xpPaint, onClose: onClose || (() => refresh()) });
   countUp($("#modal"));
   if (ups.length) sfx("level"); if (loot.some(i => i.rar >= 3)) { setTimeout(() => sfx("win"), 350); buzz([20, 40, 60]); }
@@ -14963,7 +14983,7 @@ ACT.butinTake = () => {
   const slow = S.opts.quick ? 0 : 1, best = {}; // meilleur porteur de chaque objet
   for (const it of R.items) { const L = S.heroes.filter(h => canEquip(h, it)).map(h => ({ h, D: gearDelta(h, it) })).sort((a, b) => b.D.score - a.D.score)[0]; if (L && L.D.score > 0) best[it.id] = L.h; }
   modal(`<h2>${ico("chest", "#e8c878")} ${R.chest && R.chest.tenth ? "Dixième coffre !" : "Votre butin"}</h2>${chips.length ? `<div class="rchips">${chips.join("")}</div>` : ""}
-    ${R.items.map((i, k) => { const D = slow * (450 + k * 380), h = best[i.id]; return `<div class="lootc rev r${i.rar}" style="--rc:${RARITY[i.rar].c};--d:${D}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0"><b class="rar${i.rar}">${gearName(i)}</b><div class="tiny dim">${RARITY[i.rar].n}${i.cls ? " · " + CLASSES[i.cls].n : ""} — ${itemLine(i)}</div>${h ? `<div style="margin-top:6px"><button class="btn sm gold" data-a="butinEquip" data-v="${i.id}:${h.id}">${ico("up", "#8ad06a", 12)}Équiper ${esc(h.name.split(" ")[0])}</button></div>` : ""}</div></div>`; }).join("")}
+    ${R.items.map((i, k) => { const D = slow * (450 + k * 380), h = best[i.id]; return `<div class="lootc rev r${i.rar}" style="--rc:${RARITY[i.rar].c};--d:${D}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${h ? `<div style="margin-top:6px"><button class="btn sm gold" data-a="butinEquip" data-v="${i.id}:${h.id}">${ico("up", "#8ad06a", 12)}Équiper ${esc(h.name.split(" ")[0])}</button></div>` : ""}</div></div>`; }).join("")}
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false });
   countUp($("#modal")); sfx("open"); if (R.gold) setTimeout(() => sfx("coin"), 260);
   R.items.forEach((i, k) => { if (i.rar >= 3) setTimeout(() => { if (!$("#modal").hidden) { sfx(i.rar >= 5 ? "level" : "win"); buzz(i.rar >= 5 ? [30, 40, 80] : [20]); } }, slow * (450 + k * 380) + 120); });
@@ -15322,7 +15342,7 @@ function cbKeep() {
   if (!M[k]) M[k] = SC.w <= 700 && SC.h > SC.w ? Math.min(250, Math.round(SC.h * .32)) : SC.h > 560 ? Math.min(190, Math.round(SC.h * .27)) : 66;
   bar.style.minHeight = M[k] ? M[k] + "px" : ""; const h = Math.ceil(bar.getBoundingClientRect().height); if (h > M[k]) { M[k] = Math.min(h, Math.round(SC.h * .46)); bar.style.minHeight = M[k] + "px"; }
 }
-{ const b0 = cbBar; cbBar = function (u) {
+{ const b0 = cbBar; cbBar = function (u) { if (u && !u.ult) u = null; /* ennemi ou compagnon : la barre reste en veilleuse */
     const box = $("#cb-skills"), d = $("#cb-desc"), bar = $("#cbar"), B = CB.B;
     if (!box || !d || !bar || !B) return b0.apply(this, arguments);
     if (u || CB.auto) { bar.classList.remove("cbrest"); const r = b0.apply(this, arguments); cbKeep(); return r; }
@@ -15617,7 +15637,7 @@ function evResultHTML(E, res) {
   return `<h2>${ico("quest", "#b48cff")} ${E.n}</h2>${artHas(k) ? `<div class="evart evres" style="background-image:url(assets/${k}.webp)"></div>` : ""}${T.map(t => `<p class="evt">${t}</p>`).join("")}${chips.length ? `<div class="rchips">${chips.join("")}</div>` : ""}
     ${hurt ? `<div class="evhp">${runParty().map(h => { const mx = heroStats(h, relicHooks(S.run)).hp, dead = S.run.fallen.includes(h.id), hp = dead ? 0 : h.hp == null ? mx : h.hp; return `<div>${canvasSlot("xp:" + h.id, 34, 34)}<div class="bar hp"><i style="width:${100 * hp / mx}%"></i></div></div>`; }).join("")}</div>` : ""}
     ${res.relic ? `<div class="reward"><span class="icbig">${icoOr("rel_" + res.relic, "gem", "#c87aff", 22)}</span><div style="min-width:0"><b class="gold">Relique : ${RELICS[res.relic].n}</b><div class="tiny">${gl(RELICS[res.relic].d)}</div></div></div>` : ""}
-    ${it ? `<div class="lootc r${it.rar}" style="--rc:${RARITY[it.rar].c};--d:200ms">${slotHTML(it, "itemInfo", it.id)}<div style="flex:1;min-width:0"><b class="rar${it.rar}">${gearName(it)}</b><div class="tiny dim">${RARITY[it.rar].n}${it.cls ? " · " + CLASSES[it.cls].n : ""} — ${itemLine(it)}</div>${lootAdviceHTML(it)}</div></div>` : ""}
+    ${it ? `<div class="lootc r${it.rar}" style="--rc:${RARITY[it.rar].c};--d:200ms">${slotHTML(it, "itemInfo", it.id)}<div style="flex:1;min-width:0">${itemHead(it)}${lootAdviceHTML(it)}</div></div>` : ""}
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`;
 }
 ACT.evChoice = i => {
@@ -15937,8 +15957,10 @@ ACT.raidAgain = () => { if (S.run || !S.raid) return go("expe"); go("expe"); con
    Image propre d'un lieu : assets/in_<bâtiment>.webp si elle existe (planche Canva « intérieurs »), sinon une scène déjà peinte. */
 const BAN_ART = { taverne: ["bg_place_board", 50, 34], forge: ["ev_forge", 40, 62], chapelle: ["ev_chapel", 60, 52], academie: ["bg_place_library", 50, 58], menagerie: ["bg_pet", 50, 60], fonderie: ["ev_mine", 45, 52] };
 const BAN_TITLE = { "Le marchand": ["ev_merchant", 45, 48], "Le colporteur": ["ev_merchant", 45, 48], "Butin": ["ev_chest", 60, 66], "Récompense du jour": ["bg_place_desk", 50, 62], "Salle des trophées": ["ev_throne", 50, 56], "Feu de camp": ["ev_camp", 50, 74], "Veillée": ["ev_camp", 50, 74] };
+const BAN_IN = { "Le marchand": ["marchand", 45], "Le colporteur": ["marchand", 45], "Butin": ["butin", 42], "Salle des trophées": ["trophees", 35], "Roue de la Taverne": ["roue", 40] };
 function banFor(title) {
   if (S && S.bld) for (const k in BAN_ART) if (typeof bldName === "function" && bldName(k) === title) return artHas("in_" + k) ? ["in_" + k, 50, 55] : BAN_ART[k];
+  const I = BAN_IN[title]; if (I && artHas("in_" + I[0])) return ["in_" + I[0], 50, I[1]]; // bandeau peint exprès pour cette fenêtre
   return BAN_TITLE[title] || null;
 }
 function banPaint() {

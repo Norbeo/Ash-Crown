@@ -29,6 +29,17 @@ function lootAdviceHTML(it) {
   return `<div class="runeq ladv">${best ? `<div class="eqrow lbest"><button class="btn gold sm" data-a="runEquip" data-v="${it.id}:${B.h.id}">${ico("up", "#8ad06a", 12)}Équiper ${esc(B.h.name.split(" ")[0])}</button><span class="lwhy">${why}</span><div class="eqcmp"></div></div>` : `<div class="tiny dim">Rien de mieux que l'équipement actuel : à garder ou à recycler.</div>`}
     <details class="lmore"><summary>${best ? "Comparer ou choisir un autre héros" : "Comparer quand même"}</summary>${L.map(x => equipRow(x.h, it, "runEquip", it.id + ":" + x.h.id, rh)).join("")}</details></div>`;
 }
+// objet en une ligne : caractéristiques de même nom réunies, les trois plus fortes, puis les effets par leur nom ; le détail est dans la fiche (toucher l'objet)
+function itemShort(it) {
+  if (it.kind === "tr") return trinketText(it) ? gl(trinketText(it)) : itemLine(it);
+  const M = {}, add = (n, v, pct) => { const k = n + (pct ? "%" : ""), o = M[k] = M[k] || { n, v: 0, pct, w: 0 }; o.v += v; o.w += pct ? v : v / 100; };
+  for (const [n, v] of itBase(it, it.up)) add(n, v, true); if (it.kind === "arm") add("protection", ARM_PROT[it.tier] || 0, true);
+  for (const f of it.aff || []) { const A = AFFIXES[f.k]; add(A.n, f.v, A.fmt === "pct"); }
+  const L = Object.values(M).filter(o => Math.round(o.pct ? o.v * 100 : o.v)).sort((a, b) => b.w - a.w), n = 3;
+  return L.slice(0, n).map(o => `<b>+${o.pct ? Math.round(o.v * 100) + " %" : Math.round(o.v)}</b> ${o.n}`).join(" · ") + (L.length > n ? ` <span class="dim">+ ${L.length - n} autre${L.length - n > 1 ? "s" : ""}</span>` : "")
+    + (it.mod && ITEM_MODS[it.mod] ? `<br><b style="color:#ffb848">✦ ${ITEM_MODS[it.mod].n}</b>` : "") + (it.set && SETS[it.set] ? `${it.mod ? " · " : "<br>"}<b style="color:${SETS[it.set].c}">❖ ${SETS[it.set].n}</b>` : "");
+}
+const itemHead = i => `<div data-a="itemInfo" data-v="${i.id}"><b class="rar${i.rar}">${gearName(i)}</b><div class="tiny dim">${RARITY[i.rar].n}${i.cls ? " · " + CLASSES[i.cls].n : ""}</div><div class="tiny lshort">${itemShort(i)}</div></div>`;
 rewardModal = function (title, text, R, ups = [], onClose) {
   const run = S.run, chips = [], chip = (ic, c, v, n, cls = "") => chips.push(`<span class="rchip ${cls}" style="--d:${chips.length * 70}ms">${ico(ic, c, 20)}<b data-count="${v}">+${fmt(v)}</b><small>${n}</small></span>`);
   if (R.gold) chip("coin", "#e8c060", R.gold, "or"); if (R.xp) chip("star", "#e8c878", R.xp, "xp par héros");
@@ -48,7 +59,7 @@ rewardModal = function (title, text, R, ups = [], onClose) {
     ${party.length ? `<div class="xprs">${party.map(h => xpRowHTML(h, R.xp, ups.includes(h))).join("")}</div>` : ""}
     ${ups.filter(h => h.lvl === EVO_LVL).map(h => `<div class="reward gold">${ico("up", "#e8c878", 20)}<b>${esc(h.name)} peut choisir sa voie !</b></div>`).join("")}
     ${N.map(([i, t, d]) => `<div class="reward">${i}<div style="min-width:0"><b class="gold">${t}</b><div class="tiny">${d}</div></div></div>`).join("")}
-    ${loot.map((i, k) => `<div class="lootc r${i.rar}" style="--rc:${RARITY[i.rar].c};--d:${250 + k * 160}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0"><b class="rar${i.rar}">${gearName(i)}</b><div class="tiny dim">${RARITY[i.rar].n}${i.cls ? " · " + CLASSES[i.cls].n : ""} — ${itemLine(i)}</div>${lootAdviceHTML(i)}</div></div>`).join("")}
+    ${loot.map((i, k) => `<div class="lootc r${i.rar}" style="--rc:${RARITY[i.rar].c};--d:${250 + k * 160}ms">${slotHTML(i, "itemInfo", i.id)}<div style="flex:1;min-width:0">${itemHead(i)}${lootAdviceHTML(i)}</div></div>`).join("")}
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`, { close: false, mount: xpPaint, onClose: onClose || (() => refresh()) });
   countUp($("#modal"));
   if (ups.length) sfx("level"); if (loot.some(i => i.rar >= 3)) { setTimeout(() => sfx("win"), 350); buzz([20, 40, 60]); }

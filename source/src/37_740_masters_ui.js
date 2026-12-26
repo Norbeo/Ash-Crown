@@ -52,7 +52,7 @@ function evResultHTML(E, res) {
   return `<h2>${ico("quest", "#b48cff")} ${E.n}</h2>${artHas(k) ? `<div class="evart evres" style="background-image:url(assets/${k}.webp)"></div>` : ""}${T.map(t => `<p class="evt">${t}</p>`).join("")}${chips.length ? `<div class="rchips">${chips.join("")}</div>` : ""}
     ${hurt ? `<div class="evhp">${runParty().map(h => { const mx = heroStats(h, relicHooks(S.run)).hp, dead = S.run.fallen.includes(h.id), hp = dead ? 0 : h.hp == null ? mx : h.hp; return `<div>${canvasSlot("xp:" + h.id, 34, 34)}<div class="bar hp"><i style="width:${100 * hp / mx}%"></i></div></div>`; }).join("")}</div>` : ""}
     ${res.relic ? `<div class="reward"><span class="icbig">${icoOr("rel_" + res.relic, "gem", "#c87aff", 22)}</span><div style="min-width:0"><b class="gold">Relique : ${RELICS[res.relic].n}</b><div class="tiny">${gl(RELICS[res.relic].d)}</div></div></div>` : ""}
-    ${it ? `<div class="lootc r${it.rar}" style="--rc:${RARITY[it.rar].c};--d:200ms">${slotHTML(it, "itemInfo", it.id)}<div style="flex:1;min-width:0"><b class="rar${it.rar}">${gearName(it)}</b><div class="tiny dim">${RARITY[it.rar].n}${it.cls ? " · " + CLASSES[it.cls].n : ""} — ${itemLine(it)}</div>${lootAdviceHTML(it)}</div></div>` : ""}
+    ${it ? `<div class="lootc r${it.rar}" style="--rc:${RARITY[it.rar].c};--d:200ms">${slotHTML(it, "itemInfo", it.id)}<div style="flex:1;min-width:0">${itemHead(it)}${lootAdviceHTML(it)}</div></div>` : ""}
     <div class="row stickgo"><button class="btn main" data-a="closeModal">Continuer</button></div>`;
 }
 ACT.evChoice = i => {

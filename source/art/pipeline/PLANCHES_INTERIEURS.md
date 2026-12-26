@@ -5,8 +5,8 @@ Page d'export : `DAHcKJo9J4U` page 100 (`PB4bNfPF6D7dNjP6`), la dernière possib
 | Planche | Contenu | État |
 |---|---|---|
 | I1 | intérieurs : taverne forge chapelle academie menagerie fonderie (`scenes.py planche.png dossier 2 3 in_ …`) | FAITE, média MAHe3JIAgOE ; aperçu envoyé, attend l'accord |
-| G1 | créatures : mon_cardinal mon_devoreur_lumiere mon_grande_salamandre mon_bourreau_encapuchonne pet_chouette_evo mon_mante_os (réf. source/art/ref/G1.jpg) | à lancer |
-| I2 | scènes de fenêtres : marchand butin trophees roue arene observatoire (2 × 3, `scenes.py … in_`) | à lancer |
+| G1 | créatures : mon_cardinal mon_devoreur_lumiere mon_grande_salamandre mon_bourreau_encapuchonne pet_chouette_evo mon_mante_os (réf. source/art/ref/G1.jpg) | FAITE le 26 déc. 21:53, média MAHe3CHy8eY ; six images prêtes dans /home/claude/attente, attend l'accord |
+| I2 | scènes de fenêtres : marchand butin trophees roue arene observatoire (2 × 3, `scenes.py … in_`) | FAITE le 26 déc. 22:25, média MAHe3QlIT20 ; six bandeaux prêts dans /home/claude/attente, attend l'accord |
 | D1 | décors de combat trop sombres : catacombes mines racines monastere (2 × 2, sol plat et vide au premier plan) | à lancer |
 
 ## Consignes

@@ -27,12 +27,13 @@ ACT.sockItem = (iid, el, e) => { e && e.stopPropagation && e.stopPropagation(); 
 // ── Pile de navigation des fenêtres ──
 const MNAV = { stack: [], cur: null, pc: 0, closed: null, act: null, restoring: 0, noPush: 0 };
 const MNAV_SAFE = /(Info|heroInfo|Sheet|List|Pick|View|Zoom|Slot|Cmp|cmp|Codex|codex|Peek|^open|^show|details|Details|trophies|turnOrder|petInfo|recruitInfo|tierZoom|sockItem|teamCmp|^goals$|^carnet$|^resPanel$|^journal$|^trophies)/, MNAV_BAD = /(Do$|Go$|^buy|Buy|^sell|Put$|[cC]laim|Hire|^adopt|^salv|Fuse|^launch|^equip$|Release|^up[A-Z]|Lock$)/;
+const MNAV_LOOK = /^(itemInfo|cmpItem|heroInfo|petInfo)$/;
 const navKey = html => ((String(html).match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1] || "").replace(/<[^>]+>/g, "").replace(/🔒/g, "").trim();
 if (typeof document !== "undefined") document.addEventListener("click", e => { const a = e.target && e.target.closest && e.target.closest("[data-a]"); MNAV.act = a ? { a: a.dataset.a, v: a.dataset.v } : null; setTimeout(() => { MNAV.act = null; }, 0); }, true);
 function navClose() {
   const prev = MNAV.stack.pop(); if (!prev) { MNAV.cur = null; MNAV.closed = null; return closeModal(); }
   const f = UI.modalClose; if (f && f._bld) UI.modalClose = null; // la fenêtre du bâtiment est rouverte par la pile
-  closeModal(); MNAV.closed = null; MNAV.cur = null;
+  MNAV.pop = 1; closeModal(); MNAV.pop = 0; MNAV.closed = null; MNAV.cur = null;
   setTimeout(() => { if ($("#modal").hidden) navRestore(prev); else MNAV.stack.length = 0; }, 0);
 }
 function navRestore(p) {
@@ -51,6 +52,9 @@ function navRestore(p) {
       if (!prev) { if (!open) MNAV.stack = []; }
       else if (prev.key !== key) { const i = MNAV.stack.findIndex(x => x.key === key); if (i >= 0) MNAV.stack.length = i; else if (!prev.skip) { MNAV.stack.push(prev); if (MNAV.stack.length > 12) MNAV.stack.shift(); } }
     }
+    // fenêtre sans ✕ (victoire, coffre, colporteur…) d'où l'on regarde un objet : elle attend dessous, intacte, avec la suite qu'elle doit lancer
+    if (!MNAV.restoring && open && MNAV.cur && MNAV.cur.o.close === false && MNAV.cur.key !== key && o.close !== false && MNAV.act && MNAV_LOOK.test(MNAV.act.a)) MNAV.held = { box: M.firstElementChild, close: UI.modalClose, out: UI.modalOut, cur: MNAV.cur, top: (M.querySelector(".box") || {}).scrollTop || 0 };
+    else if (!MNAV.restoring && o.close === false) MNAV.held = null;
     const bld = open && UI.inBld ? { k: UI.bldOpen, tab: UI.bldTab } : null; if (bld && MNAV.cur && !MNAV.cur.bld) MNAV.cur.bld = bld;
     if (bld && MNAV.stack.length && MNAV.stack[MNAV.stack.length - 1] === MNAV.cur) MNAV.stack[MNAV.stack.length - 1].bld = bld;
     m0(html, o);
@@ -59,9 +63,11 @@ function navRestore(p) {
     if (UI.modalOut === closeModal) UI.modalOut = navClose;
   }; }
 { const c0 = closeModal; closeModal = function () { if (!$("#modal").hidden) { MNAV.pc = Date.now(); if (MNAV.cur && UI.inBld) MNAV.cur.bld = { k: UI.bldOpen, tab: UI.bldTab }; MNAV.closed = MNAV.cur; } return c0.apply(this, arguments); }; }
+function heldBack() { const H = MNAV.held, M = $("#modal"); if (!H || !M.hidden) return false; MNAV.held = null; MNAV.stack = []; UI.inBld = false; M.replaceChildren(H.box); M.hidden = false; H.box.scrollTop = H.top; UI.modalClose = H.close; UI.modalOut = H.out; MNAV.cur = H.cur; MNAV.closed = null; return true; }
+{ const c1 = closeModal; closeModal = function () { const r = c1.apply(this, arguments); if (MNAV.held && !MNAV.pop) setTimeout(heldBack, MNAV.stack.length ? 40 : 0); return r; }; }
 ACT.closeModal = () => navClose();
 { const b0 = bldBack; bldBack = function () { const f = b0.apply(this, arguments); if (f) f._bld = 1; return f; }; }
 { const ob = openBuilding; openBuilding = function () { const r = ob.apply(this, arguments); if (MNAV.cur) MNAV.cur.bld = { k: UI.bldOpen, tab: UI.bldTab }; return r; }; }
 // une confirmation : « Oui » qui ne rouvre rien ramène à la fenêtre d'où elle venait
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
-{ const g0 = go; go = function () { MNAV.stack = []; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
+{ const g0 = go; go = function () { MNAV.stack = []; MNAV.held = null; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }

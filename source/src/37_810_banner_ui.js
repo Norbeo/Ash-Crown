@@ -2,8 +2,10 @@
    Image propre d'un lieu : assets/in_<bâtiment>.webp si elle existe (planche Canva « intérieurs »), sinon une scène déjà peinte. */
 const BAN_ART = { taverne: ["bg_place_board", 50, 34], forge: ["ev_forge", 40, 62], chapelle: ["ev_chapel", 60, 52], academie: ["bg_place_library", 50, 58], menagerie: ["bg_pet", 50, 60], fonderie: ["ev_mine", 45, 52] };
 const BAN_TITLE = { "Le marchand": ["ev_merchant", 45, 48], "Le colporteur": ["ev_merchant", 45, 48], "Butin": ["ev_chest", 60, 66], "Récompense du jour": ["bg_place_desk", 50, 62], "Salle des trophées": ["ev_throne", 50, 56], "Feu de camp": ["ev_camp", 50, 74], "Veillée": ["ev_camp", 50, 74] };
+const BAN_IN = { "Le marchand": ["marchand", 45], "Le colporteur": ["marchand", 45], "Butin": ["butin", 42], "Salle des trophées": ["trophees", 35], "Roue de la Taverne": ["roue", 40] };
 function banFor(title) {
   if (S && S.bld) for (const k in BAN_ART) if (typeof bldName === "function" && bldName(k) === title) return artHas("in_" + k) ? ["in_" + k, 50, 55] : BAN_ART[k];
+  const I = BAN_IN[title]; if (I && artHas("in_" + I[0])) return ["in_" + I[0], 50, I[1]]; // bandeau peint exprès pour cette fenêtre
   return BAN_TITLE[title] || null;
 }
 function banPaint() {

@@ -6,8 +6,10 @@ function cbRestHTML() {
   const a = CB.actor, who = a ? `<b class="${a.side === "e" ? "bad" : "gold"}">${esc(unitShort(a))}</b> agit…` : CB.B && CB.B.round ? `<span class="dim">Tour ${CB.B.round}</span>` : '<span class="dim">Le combat commence…</span>', out = [];
   for (const l of (CB.log || []).slice(CB.logRest || 0).slice(-14)) { const t = cbStrip(l); if (/^→/.test(t) && out.length) { const k = out.length - 1; if (out[k].n < 3) { out[k].h += out[k].n ? ", " + t.replace(/^→\s*/, "") : " " + t; out[k].n++; } else out[k].more = 1; } else out.push({ h: t.replace(/^→\s*/, ""), n: 0 }); }
   const T = CB.B && out.length < 2 && TERRAINS[CB.B.terrain];
-  return `<div class="cbr-w">${who}</div>` + (T ? `<div class="cbr-l w">${ico(T.ic, "#e8c878", 13)} <b>${T.n}</b> : ${T.d}</div>` : "") + out.slice(-3).map(o => `<div class="cbr-l">${o.h}${o.more ? " …" : ""}</div>`).join("");
+  return `<div class="cbr-w">${who}</div>` + (T ? `<div class="cbr-l w">${ico(T.ic, "#e8c878", 13)} <b>${T.n}</b> : ${T.d}</div>` : "") + out.slice(-3).map(o => `<div class="cbr-l">${o.h}${o.more ? " …" : ""}</div>`).join("") + (!CB.auto && !CB.hurry && (S.tuto.hurry || 0) < 3 ? `<div class="cbr-h">Touchez l'écran pour accélérer</div>` : "");
 }
+// barre en veilleuse : la toucher écourte aussi les tours des autres
+document.addEventListener("click", e => { if (CB.B && !CB.resolve && e.target.closest && e.target.closest("#cbar.cbrest")) cbHurry(); });
 function cbRest() { const d = $("#cb-desc"), bar = $("#cbar"); if (d && bar && bar.classList.contains("cbrest")) d.innerHTML = frTypo(cbRestHTML()); }
 // hauteur réservée : elle ne fait que grandir au cours d'un combat, et sert de départ au suivant
 const cbKeepK = () => SC.w + "x" + SC.h + (CB.moreOpen ? "+" : "");

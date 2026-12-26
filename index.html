@@ -1104,6 +1104,7 @@ body[data-scr=codex] #hud .title,body[data-scr=options] #hud .title{visibility:h
 .rnt{display:none}@media (max-width:640px){.hot .lbl .rnp{display:none!important}.hot .lbl .rnt{display:inline;font:700 12.5px/1 var(--f-head);color:var(--gold2);margin-left:3px}}
 .hot .dotn{flex:none;margin:0 4px 0 1px}
 @media (min-width:900px){#modal .col:has(>.tcard){display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}}
+.cbr-h{position:absolute;right:12px;top:9px;font-size:13px;color:#b89a6a;font-style:italic}
 </style>
 </head><body>
 <canvas id="scene"></canvas>
@@ -8166,12 +8167,20 @@ function sceneInit() {
   SC.cv.addEventListener("pointerdown", e => { if (SC.click) SC.click(e.clientX, e.clientY, e); });
   SC.cv.addEventListener("pointermove", e => { if (SC.hover) SC.hover(e.clientX, e.clientY); });
   const loop = now => {
+    if (SC.last && now - SC.last < sceneGap()) return requestAnimationFrame(loop);
     const dt = Math.min(.05, (now - (SC.last || now)) / 1000); SC.last = now; SC.t += dt;
     const x = SC.x; x.setTransform(SC.dpr, 0, 0, SC.dpr, 0, 0);
     try { if (SC.draw) SC.draw(x, SC.t, dt); else { x.fillStyle = "#07060a"; x.fillRect(0, 0, SC.w, SC.h); } sceneLift(x); } catch (e) { console.error(e); if (x.reset) x.reset(); SC.errN = (SC.errN || 0) + 1; if (SC.errN > 120) SC.draw = null; } // une erreur de dessin ne doit plus noircir l'écran
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
+}
+// cadence du décor : 60 images/s au plus (un écran à 120 Hz ne fait plus chauffer le téléphone), 30 dans les menus, 15 derrière une fenêtre (son flou est recalculé à chaque image), 4 sous une cinématique
+let SC_M = null, SC_C = null;
+function sceneGap() {
+  SC_M = SC_M || document.getElementById("modal"); SC_C = SC_C || document.getElementById("cine");
+  if (SC_C && !SC_C.hidden) return 240; if (SC_M && !SC_M.hidden) return 62;
+  return UI.screen === "combat" || UI.screen === "travel" || UI.screen === "bastion" || UI.screen === "title" || UI.screen === "map" ? 10.5 : 29;
 }
 // fond peint + particules (utilisé par la plupart des écrans)
 // éclairage (20 nov.) : remonte les ombres de toute la scène (décors, personnages, bâtiments) sans délaver — couche « écran » chaude
@@ -9129,7 +9138,7 @@ SCREENS.travel = {
     const mkFrames = () => party.map(h => { const L = heroLook(h), hurt = h.hp != null && h.hp / heroStats(h).hp < .3; return WALK.map((p, j) => { const key = L.key + (sc * R).toFixed(3) + j + (hurt ? "h" : ""); return WALK_CACHE[key] = WALK_CACHE[key] || heroSprite(L, Object.assign({}, p, hurt ? { lean: .3, head: .3 } : {}), 0, sc * R); }); });
     let frames = mkFrames();
     let pet = null; const mkPet = () => run.pet ? [petSprite(run.pet, { evo: petEvolved(run.pet) }, 0, sc * .9 * R), petSprite(run.pet, { evo: petEvolved(run.pet) }, .4, sc * .9 * R)] : null; pet = mkPet();
-    const t0 = SC.t, dur = a.node.type === "boss" ? 2.6 : 1.7;
+    const t0 = SC.t, dur = a.node.type === "boss" ? 2.1 : 1.25; // toucher l'écran passe la marche
     let doneOnce = false; UI.travelDone = () => { if (doneOnce) return; doneOnce = true; resolveNode(a.node); };
     setTimeout(() => { if (UI.screen === "travel" && UI.arg === a) UI.travelDone(); }, dur * 1000 + 900); // jamais bloqué, même si un dessin échoue
     let stepT = 0, walkFit = null; const roadAt = (a.node.c * .37 + a.node.i * .53) % 2; // chaque salle a son bout de chemin : on ne revoit pas toujours la même maison
@@ -9292,7 +9301,10 @@ ACT.expeTab = t => { UI.expeTab = UI.expeTab === t ? null : t; refresh(); };
 ACT.expePetTab = t => { UI.petTab = UI.petTab === t ? null : t; refresh(); };
 /* ═══════════════════════ Combat : scène, animations, commandes ═══════════════════════ */
 const CB = { B: null, vis: {}, fx: [], txt: [], proj: [], shake: 0, flash: 0, banner: null, resolve: null, actor: null, sel: null, hoverU: null, speed: 1, auto: false, busy: false, barH: 150, zoom: 0 };
-const wait = ms => new Promise(r => setTimeout(r, ms / (CB.speed || 1) / (S.opts.quick || S.opts.fast ? 1.7 : 1)));
+// attentes du combat : gardées en liste pour qu'un toucher puisse les écourter (cbHurry), jusqu'au prochain choix du joueur
+const CB_WAITS = new Set();
+const wait = ms => new Promise(r => { const o = { r }; o.id = setTimeout(() => { CB_WAITS.delete(o); r(); }, ms / (CB.speed || 1) / (S.opts.quick || S.opts.fast ? 1.7 : 1) / (CB.hurry ? 3 : 1)); CB_WAITS.add(o); });
+function cbHurry() { if (!CB.B || CB.resolve || CB.auto) return false; if (!CB.hurry) { CB.hurry = 1; S.tuto.hurry = (S.tuto.hurry || 0) + 1; } CB.slow = 0; for (const o of [...CB_WAITS]) { clearTimeout(o.id); CB_WAITS.delete(o); o.r(); } return true; }
 const HPOSE = {
   idle: () => ({}),
   windup: st => ({ lean: -.08, aFs: st.aFs - .7, aFe: st.aFe + .5, wa: (st.wa || 2.5) + .6 }),
@@ -9375,7 +9387,7 @@ async function startCombat(node) {
   if (node.type === "boss") { const bs = B.enemies.find(e => e.boss); if (bs) await bossIntro(bs); }
   else if (nem) await nemIntro(nem);
   else if (node.type === "elite") { const el = B.enemies.find(e => e.elite); if (el && !(S.eliteSeen || {})[el.key] && ELITE_INFO[el.key]) await eliteIntro(el); else await showBanner(node.nestOn ? "Nid d'élites" : node.nightAmbush ? "Embuscade !" : "Élite", el ? el.name : "", "#ff8a4a", 1100); }
-  else await wait(500);
+  else await wait(320);
   if (typeof combatHints === "function") combatHints(B, node);
   combatLoop();
 }
@@ -9414,7 +9426,7 @@ async function combatLoop() {
     if (B.over || CB.B !== B) break;
     const ev = []; petAct(B, ev); if (ev.length) await playEvents(ev); checkEnd(B);
   }
-  if (CB.B === B) { if (B.over === "win" && typeof winBark === "function") { winBark(B); await wait(1300); } if (CB.B === B) combatEnd(B.over); }
+  if (CB.B === B) { if (B.over === "win" && typeof winBark === "function") { winBark(B); await wait((B.dead || []).some(e => e.boss) ? 1300 : 620); } if (CB.B === B) combatEnd(B.over); }
 }
 function autoChoice(u) {
   const B = CB.B; const run = S.run; if (!B || !u) return null;
@@ -9427,7 +9439,7 @@ function autoChoice(u) {
 // ── choix du joueur ──
 function playerChoice(u) {
   return new Promise(res => {
-    CB.resolve = res; CB.sel = null; CB.descOpen = false;
+    CB.resolve = res; CB.sel = null; CB.descOpen = false; CB.hurry = 0;
     cbBar(u);
     // présélection : l'ultime s'il est prêt, sinon la compétence la plus utile à cet instant (et non un soin quand tout le monde va bien)
     const first = u.ultV >= 100 ? u.ult : skAdvice(u) || u.skills.find(sk => canUse(CB.B, u, sk));
@@ -9524,6 +9536,7 @@ function unitAt(px, py) {
 }
 function cbHover(px, py) { CB.hoverU = unitAt(px, py); SC.cv.style.cursor = CB.hoverU && CB.sel && CB.sel.tg.includes(CB.hoverU) ? "pointer" : "default"; }
 function cbClick(px, py) {
+  if (cbHurry()) return; // les autres jouent : toucher l'écran fait avancer
   const z = (CB.zones || []).find(z => px >= z.x0 && px <= z.x1 && py >= z.y0 && py <= z.y1);
   if (z) return cbInfo(z.u, z.k, px, py);
   const u = unitAt(px, py);
@@ -9641,12 +9654,12 @@ async function combatEnd(over) {
   const B = CB.B, run = S.run, node = CB.node; if (!B) return;
   // la dernière image du combat reste à l'écran derrière la récompense (avant : tout le monde disparaissait d'un coup)
   try { const c = document.createElement("canvas"), k = Math.min(1, 1400 / Math.max(SC.cv.width, SC.cv.height)); c.width = Math.round(SC.cv.width * k); c.height = Math.round(SC.cv.height * k); c.getContext("2d").drawImage(SC.cv, 0, 0, c.width, c.height); SC.draw = x => x.drawImage(c, 0, 0, SC.w, SC.h); const bar = $("#cbar"); if (bar) bar.classList.add("cbover"); const tr = $("#cb-tr"); if (tr) tr.classList.add("cbover"); } catch (e) { }
-  CB.B = null; CB.resolve = null;
+  CB.B = null; CB.resolve = null; CB.hurry = 0;
   afterBattle(run, B);
   if (over === "flee" && node.type === "boss") { save(); toast("Vous fuyez le gardien et rentrez au Bastion.", "bad"); finishRun("retreat"); return; } // fuir un gardien met fin à l'expédition (sans victoire)
   if (over === "flee") { node.done = 1; if (node.nightAmbush && run.pendingNode) { const pn = run.pendingNode; run.pendingNode = null; save(); go("map"); const n0 = run.map[pn.c][pn.i]; if (n0) resolveNode(n0); return; } save(); go("map"); return; }
   if (over === "win") {
-    await new Promise(r => setTimeout(r, 300));
+    await new Promise(r => setTimeout(r, 90));
     const R = rewardFor(run, node.ambush ? { c: node.c, type: "combat" } : node);
     const ups = grantReward(run, R);
     node.done = 1; save();
@@ -12426,8 +12439,9 @@ ACT.closeModal = () => navClose();
 { const cb0 = confirmBox; confirmBox = function (text, yes, o) { return cb0(text, () => { yes(); setTimeout(() => { if ($("#modal").hidden && MNAV.stack.length) navRestore(MNAV.stack.pop()); }, 30); }, o); }; }
 { const g0 = go; go = function () { MNAV.stack = []; MNAV.cur = null; MNAV.closed = null; return g0.apply(this, arguments); }; }
 /* Version du jeu et journal des nouveautés / correctifs (Archives › Nouveautés, écran-titre, Options). Version 0.x jusqu'à la sortie (1.0). */
-const GAME_VERSION = "0.306";
+const GAME_VERSION = "0.307";
 const CHANGELOG = [
+  { v: "0.307", d: "26 déc. 2026", add: ["Combat plus vif : touchez l'écran pendant que les autres jouent, la suite accélère jusqu'à votre prochain choix.", "Moins de temps morts : fins de combat, débuts de combat et marche entre les salles raccourcis (environ 20 % d'attente en moins par tour).", "Téléphone moins sollicité : le décor est dessiné moins souvent dans les menus et derrière les fenêtres, et les écrans rapides ne le font plus tourner pour rien."], fix: [] },
   { v: "0.306", d: "26 déc. 2026", add: ["Chaque lieu a son bandeau peint : Forge, Chapelle, Salle des maîtres, Ménagerie, Taverne, Fonderie, marchand, Butin, trophées.", "278 icônes éclaircies et cernées d'un filet clair : épée, patte, sac, enclume, armes et bibelots se lisent enfin d'un coup d'œil.", "Salle des trophées : les têtes prises et la silhouette de celles qui manquent, chapitre par chapitre, variantes comprises.", "Récompense du jour : sept cases en images, la grande au septième jour.", "Bastion au téléphone : bâtiments du fond plus grands, niveau écrit en chiffres."], fix: ["Fiche détaillée d'un héros : caractéristiques d'abord, longue liste de traits repliée.", "Interrupteurs dorés quand ils sont allumés (ils étaient rouges).", "Combat au téléphone : un ennemi seul et large ne dépasse plus du bord."] },
   { v: "0.305", d: "26 déc. 2026", add: [], fix: ["Fiche du héros : le bonus de dégâts critiques d'une arme ou d'une armure s'affiche avec sa vraie valeur dans le détail des bonus."] },
   { v: "0.304", d: "25 déc. 2026", add: ["96 illustrations refaites ou nouvelles : 36 créatures, 30 compagnons, 18 bâtiments et 12 scènes d'événements. Plus de tête coupée, d'aile rognée ni de corde qui sort du cadre.", "Événements : le trône vide, le pont effondré, le banquet fantôme, les corbeaux, la neige, la mine, le sel, la bibliothèque… chaque lieu a maintenant sa propre image.", "Bastion : Forge, Fonderie, Taverne, Chapelle, Ménagerie et Porte de haut niveau repeintes ; les lueurs ne les délavent plus."], fix: ["Dévoreur et une trentaine d'autres personnages : des morceaux de fond gris restaient entre l'aile et la tête, ou entre le bras et le corps.", "Prêtresse sainte, palier VII : l'encensoir était entouré d'une brume grise.", "Petits trous dans les créatures claires (Pendue chantante, Dame aux Lanternes, Lueur-de-puits…).", "Bastion au téléphone : la grande cathédrale touchait le bord de l'écran."] },
@@ -15295,8 +15309,10 @@ function cbRestHTML() {
   const a = CB.actor, who = a ? `<b class="${a.side === "e" ? "bad" : "gold"}">${esc(unitShort(a))}</b> agit…` : CB.B && CB.B.round ? `<span class="dim">Tour ${CB.B.round}</span>` : '<span class="dim">Le combat commence…</span>', out = [];
   for (const l of (CB.log || []).slice(CB.logRest || 0).slice(-14)) { const t = cbStrip(l); if (/^→/.test(t) && out.length) { const k = out.length - 1; if (out[k].n < 3) { out[k].h += out[k].n ? ", " + t.replace(/^→\s*/, "") : " " + t; out[k].n++; } else out[k].more = 1; } else out.push({ h: t.replace(/^→\s*/, ""), n: 0 }); }
   const T = CB.B && out.length < 2 && TERRAINS[CB.B.terrain];
-  return `<div class="cbr-w">${who}</div>` + (T ? `<div class="cbr-l w">${ico(T.ic, "#e8c878", 13)} <b>${T.n}</b> : ${T.d}</div>` : "") + out.slice(-3).map(o => `<div class="cbr-l">${o.h}${o.more ? " …" : ""}</div>`).join("");
+  return `<div class="cbr-w">${who}</div>` + (T ? `<div class="cbr-l w">${ico(T.ic, "#e8c878", 13)} <b>${T.n}</b> : ${T.d}</div>` : "") + out.slice(-3).map(o => `<div class="cbr-l">${o.h}${o.more ? " …" : ""}</div>`).join("") + (!CB.auto && !CB.hurry && (S.tuto.hurry || 0) < 3 ? `<div class="cbr-h">Touchez l'écran pour accélérer</div>` : "");
 }
+// barre en veilleuse : la toucher écourte aussi les tours des autres
+document.addEventListener("click", e => { if (CB.B && !CB.resolve && e.target.closest && e.target.closest("#cbar.cbrest")) cbHurry(); });
 function cbRest() { const d = $("#cb-desc"), bar = $("#cbar"); if (d && bar && bar.classList.contains("cbrest")) d.innerHTML = frTypo(cbRestHTML()); }
 // hauteur réservée : elle ne fait que grandir au cours d'un combat, et sert de départ au suivant
 const cbKeepK = () => SC.w + "x" + SC.h + (CB.moreOpen ? "+" : "");

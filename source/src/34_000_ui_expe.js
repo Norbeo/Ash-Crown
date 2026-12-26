@@ -167,7 +167,7 @@ SCREENS.travel = {
     const mkFrames = () => party.map(h => { const L = heroLook(h), hurt = h.hp != null && h.hp / heroStats(h).hp < .3; return WALK.map((p, j) => { const key = L.key + (sc * R).toFixed(3) + j + (hurt ? "h" : ""); return WALK_CACHE[key] = WALK_CACHE[key] || heroSprite(L, Object.assign({}, p, hurt ? { lean: .3, head: .3 } : {}), 0, sc * R); }); });
     let frames = mkFrames();
     let pet = null; const mkPet = () => run.pet ? [petSprite(run.pet, { evo: petEvolved(run.pet) }, 0, sc * .9 * R), petSprite(run.pet, { evo: petEvolved(run.pet) }, .4, sc * .9 * R)] : null; pet = mkPet();
-    const t0 = SC.t, dur = a.node.type === "boss" ? 2.6 : 1.7;
+    const t0 = SC.t, dur = a.node.type === "boss" ? 2.1 : 1.25; // toucher l'écran passe la marche
     let doneOnce = false; UI.travelDone = () => { if (doneOnce) return; doneOnce = true; resolveNode(a.node); };
     setTimeout(() => { if (UI.screen === "travel" && UI.arg === a) UI.travelDone(); }, dur * 1000 + 900); // jamais bloqué, même si un dessin échoue
     let stepT = 0, walkFit = null; const roadAt = (a.node.c * .37 + a.node.i * .53) % 2; // chaque salle a son bout de chemin : on ne revoit pas toujours la même maison

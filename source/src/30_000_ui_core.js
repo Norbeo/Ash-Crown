@@ -11,12 +11,20 @@ function sceneInit() {
   SC.cv.addEventListener("pointerdown", e => { if (SC.click) SC.click(e.clientX, e.clientY, e); });
   SC.cv.addEventListener("pointermove", e => { if (SC.hover) SC.hover(e.clientX, e.clientY); });
   const loop = now => {
+    if (SC.last && now - SC.last < sceneGap()) return requestAnimationFrame(loop);
     const dt = Math.min(.05, (now - (SC.last || now)) / 1000); SC.last = now; SC.t += dt;
     const x = SC.x; x.setTransform(SC.dpr, 0, 0, SC.dpr, 0, 0);
     try { if (SC.draw) SC.draw(x, SC.t, dt); else { x.fillStyle = "#07060a"; x.fillRect(0, 0, SC.w, SC.h); } sceneLift(x); } catch (e) { console.error(e); if (x.reset) x.reset(); SC.errN = (SC.errN || 0) + 1; if (SC.errN > 120) SC.draw = null; } // une erreur de dessin ne doit plus noircir l'écran
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
+}
+// cadence du décor : 60 images/s au plus (un écran à 120 Hz ne fait plus chauffer le téléphone), 30 dans les menus, 15 derrière une fenêtre (son flou est recalculé à chaque image), 4 sous une cinématique
+let SC_M = null, SC_C = null;
+function sceneGap() {
+  SC_M = SC_M || document.getElementById("modal"); SC_C = SC_C || document.getElementById("cine");
+  if (SC_C && !SC_C.hidden) return 240; if (SC_M && !SC_M.hidden) return 62;
+  return UI.screen === "combat" || UI.screen === "travel" || UI.screen === "bastion" || UI.screen === "title" || UI.screen === "map" ? 10.5 : 29;
 }
 // fond peint + particules (utilisé par la plupart des écrans)
 // éclairage (20 nov.) : remonte les ombres de toute la scène (décors, personnages, bâtiments) sans délaver — couche « écran » chaude

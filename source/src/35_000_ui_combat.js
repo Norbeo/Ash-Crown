@@ -1,6 +1,9 @@
 /* ═══════════════════════ Combat : scène, animations, commandes ═══════════════════════ */
 const CB = { B: null, vis: {}, fx: [], txt: [], proj: [], shake: 0, flash: 0, banner: null, resolve: null, actor: null, sel: null, hoverU: null, speed: 1, auto: false, busy: false, barH: 150, zoom: 0 };
-const wait = ms => new Promise(r => setTimeout(r, ms / (CB.speed || 1) / (S.opts.quick || S.opts.fast ? 1.7 : 1)));
+// attentes du combat : gardées en liste pour qu'un toucher puisse les écourter (cbHurry), jusqu'au prochain choix du joueur
+const CB_WAITS = new Set();
+const wait = ms => new Promise(r => { const o = { r }; o.id = setTimeout(() => { CB_WAITS.delete(o); r(); }, ms / (CB.speed || 1) / (S.opts.quick || S.opts.fast ? 1.7 : 1) / (CB.hurry ? 3 : 1)); CB_WAITS.add(o); });
+function cbHurry() { if (!CB.B || CB.resolve || CB.auto) return false; if (!CB.hurry) { CB.hurry = 1; S.tuto.hurry = (S.tuto.hurry || 0) + 1; } CB.slow = 0; for (const o of [...CB_WAITS]) { clearTimeout(o.id); CB_WAITS.delete(o); o.r(); } return true; }
 const HPOSE = {
   idle: () => ({}),
   windup: st => ({ lean: -.08, aFs: st.aFs - .7, aFe: st.aFe + .5, wa: (st.wa || 2.5) + .6 }),
@@ -83,7 +86,7 @@ async function startCombat(node) {
   if (node.type === "boss") { const bs = B.enemies.find(e => e.boss); if (bs) await bossIntro(bs); }
   else if (nem) await nemIntro(nem);
   else if (node.type === "elite") { const el = B.enemies.find(e => e.elite); if (el && !(S.eliteSeen || {})[el.key] && ELITE_INFO[el.key]) await eliteIntro(el); else await showBanner(node.nestOn ? "Nid d'élites" : node.nightAmbush ? "Embuscade !" : "Élite", el ? el.name : "", "#ff8a4a", 1100); }
-  else await wait(500);
+  else await wait(320);
   if (typeof combatHints === "function") combatHints(B, node);
   combatLoop();
 }
@@ -122,7 +125,7 @@ async function combatLoop() {
     if (B.over || CB.B !== B) break;
     const ev = []; petAct(B, ev); if (ev.length) await playEvents(ev); checkEnd(B);
   }
-  if (CB.B === B) { if (B.over === "win" && typeof winBark === "function") { winBark(B); await wait(1300); } if (CB.B === B) combatEnd(B.over); }
+  if (CB.B === B) { if (B.over === "win" && typeof winBark === "function") { winBark(B); await wait((B.dead || []).some(e => e.boss) ? 1300 : 620); } if (CB.B === B) combatEnd(B.over); }
 }
 function autoChoice(u) {
   const B = CB.B; const run = S.run; if (!B || !u) return null;
@@ -135,7 +138,7 @@ function autoChoice(u) {
 // ── choix du joueur ──
 function playerChoice(u) {
   return new Promise(res => {
-    CB.resolve = res; CB.sel = null; CB.descOpen = false;
+    CB.resolve = res; CB.sel = null; CB.descOpen = false; CB.hurry = 0;
     cbBar(u);
     // présélection : l'ultime s'il est prêt, sinon la compétence la plus utile à cet instant (et non un soin quand tout le monde va bien)
     const first = u.ultV >= 100 ? u.ult : skAdvice(u) || u.skills.find(sk => canUse(CB.B, u, sk));
@@ -232,6 +235,7 @@ function unitAt(px, py) {
 }
 function cbHover(px, py) { CB.hoverU = unitAt(px, py); SC.cv.style.cursor = CB.hoverU && CB.sel && CB.sel.tg.includes(CB.hoverU) ? "pointer" : "default"; }
 function cbClick(px, py) {
+  if (cbHurry()) return; // les autres jouent : toucher l'écran fait avancer
   const z = (CB.zones || []).find(z => px >= z.x0 && px <= z.x1 && py >= z.y0 && py <= z.y1);
   if (z) return cbInfo(z.u, z.k, px, py);
   const u = unitAt(px, py);
@@ -349,12 +353,12 @@ async function combatEnd(over) {
   const B = CB.B, run = S.run, node = CB.node; if (!B) return;
   // la dernière image du combat reste à l'écran derrière la récompense (avant : tout le monde disparaissait d'un coup)
   try { const c = document.createElement("canvas"), k = Math.min(1, 1400 / Math.max(SC.cv.width, SC.cv.height)); c.width = Math.round(SC.cv.width * k); c.height = Math.round(SC.cv.height * k); c.getContext("2d").drawImage(SC.cv, 0, 0, c.width, c.height); SC.draw = x => x.drawImage(c, 0, 0, SC.w, SC.h); const bar = $("#cbar"); if (bar) bar.classList.add("cbover"); const tr = $("#cb-tr"); if (tr) tr.classList.add("cbover"); } catch (e) { }
-  CB.B = null; CB.resolve = null;
+  CB.B = null; CB.resolve = null; CB.hurry = 0;
   afterBattle(run, B);
   if (over === "flee" && node.type === "boss") { save(); toast("Vous fuyez le gardien et rentrez au Bastion.", "bad"); finishRun("retreat"); return; } // fuir un gardien met fin à l'expédition (sans victoire)
   if (over === "flee") { node.done = 1; if (node.nightAmbush && run.pendingNode) { const pn = run.pendingNode; run.pendingNode = null; save(); go("map"); const n0 = run.map[pn.c][pn.i]; if (n0) resolveNode(n0); return; } save(); go("map"); return; }
   if (over === "win") {
-    await new Promise(r => setTimeout(r, 300));
+    await new Promise(r => setTimeout(r, 90));
     const R = rewardFor(run, node.ambush ? { c: node.c, type: "combat" } : node);
     const ups = grantReward(run, R);
     node.done = 1; save();

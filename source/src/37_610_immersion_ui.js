@@ -34,7 +34,7 @@ const BLD_SFX = { forge: "forge", chapelle: "bell", taverne: "door", fonderie: "
 { const ob = openBuilding; openBuilding = function (k) { try { const open = !$("#modal").hidden && UI.inBld && UI.bldOpen === k; if (!open && k !== UI._bldSnd) { UI._bldSnd = k; setTimeout(() => { UI._bldSnd = null; }, 1500); const s = BLD_SFX[k] || Object.entries(BLD_SFX).find(([p]) => String(k).startsWith(p))?.[1]; if (s) sfx(s); } } catch (e) { } return ob.apply(this, arguments); }; }
 // Chiffres romains peints (plaques de fer et d'or) sur les étiquettes des bâtiments et les niveaux de la Forge
 const RN_N = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
-function rnPlate(r, sz = 22) { const n = RN_N[r]; return n && ((typeof UIA !== "undefined" && UIA && UIA.n && UIA.n["rn_" + n] != null) || artHas("ui_rn_" + n)) ? `<span class="rnp" title="${r}">${ico("rn_" + n, null, sz)}</span>` : null; }
+function rnPlate(r, sz = 22) { const n = RN_N[r]; return n && ((typeof UIA !== "undefined" && UIA && UIA.n && UIA.n["rn_" + n] != null) || artHas("ui_rn_" + n)) ? `<span class="rnp" title="${r}">${ico("rn_" + n, null, sz)}</span><em class="rnt">${r}</em>` : null; }
 { const bh2 = SCREENS.bastion.html; SCREENS.bastion.html = function () { return bh2.apply(this, arguments).replace(/(<span class="lbl">[^]*?) <b>([IVX]+)<\/b>/g, (m, a, r) => { const p = rnPlate(r, 24); return p ? a + p : m; }); }; }
 // Objectifs : la fenêtre s'ouvre sur le tableau de chasse peint
 { const ag = ACT.goals; ACT.goals = function () { const r = ag.apply(this, arguments); try { if (artHas("bg_place_board")) { const bx = $("#modal .box"); if (bx) bx.classList.add("boardbox"); } } catch (e) { } return r; }; }

@@ -3,7 +3,7 @@ function hubLayout(w, h) {
   const port = w < h * .9, s = port ? Math.min(w / 4.2, h / 8) : Math.min(w / 8.5, h / 5.2);
   const P = (k, fx, fy, k2 = 1) => ({ k, x: fx * w, y: fy * h, s: s * k2 });
   // portrait : tout le monde au sol de la cour, en trois rangées (fond → devant)
-  return port ? [P("academie", .22, .425, .76), P("menagerie", .78, .425, .76), P("chapelle", .18, .6, .86), P("fonderie", .82, .6, .86), P("porte", .5, .685, 1), P("taverne", .25, .795, .94), P("forge", .75, .795, .94)]
+  return port ? [P("academie", .22, .412, .85), P("menagerie", .78, .412, .85), P("chapelle", .18, .6, .86), P("fonderie", .82, .6, .86), P("porte", .5, .685, 1), P("taverne", .25, .795, .94), P("forge", .75, .795, .94)]
     : [P("academie", .33, .6, .78), P("menagerie", .67, .6, .78), P("chapelle", .1, .8), P("taverne", .27, .82), P("porte", .5, .78, 1.15), P("forge", .73, .82), P("fonderie", .9, .8)];
 }
 // ménagerie : d'abord les compagnons possédés (l'actif en tête), puis ceux qu'on peut acheter, enfin ceux à débloquer plus tard

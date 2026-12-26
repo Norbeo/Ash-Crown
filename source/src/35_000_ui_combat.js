@@ -41,7 +41,7 @@ function cbLayout() {
     const cx = rk => colW * (rk - .5) + W * .012 /* portrait : rang 1 ennemi (tank) à gauche, distance à droite */, hx = rk => W - colH * (rk - .5) - W * .035; // marge : le bouclier du premier rang reste à l'écran
    
     let r = 1; for (const u of B.heroes) { pos[u.uid] = [hx(r), hY]; r++; }
-    const tot = B.enemies.reduce((a, u) => a + (u.sz || 1), 0), sh = Math.max(0, 4 - tot) * colW; // peu d'ennemis : calés à droite, bien visibles
+    const tot = B.enemies.reduce((a, u) => a + (u.sz || 1), 0), sh = tot === 1 ? colW * 2.45 : Math.max(0, 4 - tot) * colW; // peu d'ennemis : calés à droite ; un ennemi seul (souvent large) garde de la marge au bord
     r = 1; for (const u of B.enemies) { const s = u.sz || 1; pos[u.uid] = [cx(r + (s - 1) / 2) + sh, eY]; r += s; }
   }
   for (const u of [...B.heroes, ...B.enemies, ...B.fallen, ...(B.dead || [])]) {

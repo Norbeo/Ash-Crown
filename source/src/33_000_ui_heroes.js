@@ -74,9 +74,8 @@ function heroSheetHTML(h, foot = "") {
       <h2 style="margin:0">${esc(h.name)}</h2>
       <div class="row" style="gap:4px;margin:4px 0">${roleTag(C.role)}<span class="tag gold">${heroTitle(h)}</span><span class="tag">Niveau ${h.lvl}</span></div>
       <p class="lore small" style="margin:4px 0">${C.lore}</p>${typeof classMech === "function" && classMech(h.cls) ? `<div class="cmech small"><b>${ico("star", "#ffd27a", 14)} ${classMech(h.cls).n}</b> — ${classMech(h.cls).d}</div>` : ""}
-      ${typeof heroProgressHTML === "function" ? heroProgressHTML(h) : ""}
-      <div class="col" style="gap:2px">${h.traits.map(t => `<div class="tiny"><b class="${TRAITS[t].good ? "good" : "bad"}">${TRAITS[t].n}</b> — ${gl(TRAITS[t].d)}</div>`).join("")}</div>
       ${heroStatsBlockHTML(h, st)}
+      ${traitsHTML(h)}
       <p class="tiny dim" style="margin:6px 0 0">Rangs préférés : ${C.rk.join(", ")} · ${ARMOR_N[C.armor] || "Armure"}</p>
     </div></div>
     ${questMarkHTML(h)}
@@ -84,8 +83,12 @@ function heroSheetHTML(h, foot = "") {
     <div class="col">${heroSkillPool(h).map(k => skl(k, skillDef(h, k), h.skills.includes(k))).join("")}${lockedSkillsHTML(h)}</div>
     <div class="skl" style="margin-top:6px;border-color:#a05a2a;cursor:default">${ico(ult.ic, "#ff9a4a")}<div><b>Ultime : ${ult.n}</b><div class="tiny">${skillText(Object.assign({ isUlt: 1 }, ult), h)}</div></div></div>
     ${h.evo ? "" : `<h3 style="margin-top:12px">Évolutions au niveau ${EVO_LVL}</h3><div class="grid" style="--min:220px">${Object.values(C.evos).map(E => `<div class="card" style="cursor:default"><b class="gold">${E.n}</b><p class="tiny lore" style="margin:2px 0">${gl(E.d)}</p><div class="tiny">${pasText(E.pas)}</div><div class="tiny dim" style="margin-top:3px">Compétences : ${Object.values(E.skills).map(s => s.n).join(", ")} · Ultime : ${E.ult.n}</div></div>`).join("")}</div>`}
+    ${typeof heroProgressHTML === "function" ? heroProgressHTML(h) : ""}
     ${foot}`;
 }
+// traits d'un héros : les trois premiers, le reste replié
+function traitsHTML(h) { const L = h.traits.filter(t => TRAITS[t]).map(t => `<div class="tiny"><b class="${TRAITS[t].good ? "good" : "bad"}">${TRAITS[t].n}</b> — ${gl(TRAITS[t].d)}</div>`), n = L.length > 4 ? 3 : 4;
+  return L.length ? `<div class="col" style="gap:3px;margin-top:8px">${L.slice(0, n).join("")}${L.length > n ? `<details class="lmore"><summary>${L.length - n} autres traits</summary><div class="col" style="gap:3px;margin-top:4px">${L.slice(n).join("")}</div></details>` : ""}</div>` : ""; }
 function heroSheet(h, foot) { modal(heroSheetHTML(h, foot), { wide: 1, onClose: bldBack(), mount: m => fillCanvases(m, c => paintHero(c, h, true)) }); }
 function petSkillText(s, id) {
   const out = [], t = s.t || "e";

@@ -6,7 +6,7 @@
 > Attache le dépôt, clone-le dans `/home/claude/ash-crown`, puis lis `CLAUDE.md` et `source/REPRISE.md` avant de toucher à quoi que ce soit (le détail de chaque système se cherche dans `source/HISTORIQUE.md`). Réponds toujours en français.
 > Ce que je veux modifier : …
 
-## 2. État au 2 janvier 2027 (v0.441, en pause à la demande de l'utilisateur)
+## 2. État au 2 janvier 2027 (v0.442)
 
 - **Jeu complet** : 15 classes (paliers I–V + 2 voies VI–X), 20 chapitres + l'Abîme, 63 compagnons, nouveaux cycles, Bastion à 7 bâtiments, duels, rencontres, fêtes, rétrospective. Toutes les illustrations sont peintes et en haute résolution.
 - **Publication** : GitHub Pages uniquement (plus d'artefact Claude, Morphy en pause). Le détail de chaque version est dans `source/HISTORIQUE.md` et dans `CHANGELOG`.
@@ -38,7 +38,7 @@ Dernière période (31 déc. – 1er janv.) :
 - **fêtes** : les huit de l'année et le Jour de la Bannière (anniversaire de la compagnie, `feastOwn` dans 08_500) ont leur peinture (`in_fete_*`, planches FE1 et FE2, `art/pipeline/fete.py`) ;
 - **fenêtres** : bandeaux peints partout où c'est utile (`BAN_TITLE`, 37_810), choix d'un héros ou d'un compagnon en pied avec ce que l'échange change (`.xpk`, 37_540), confirmations qui nomment l'action (`confirmBox`, options `title`, `no`, `pic`), guide du jeu récrit (37_100).
 
-Idées restées ouvertes (rien d'urgent) : planche E14 (crapaud roi, os du dragon, escalier sans fin, cor gelé) ; sur la carte du monde, téléphone couché, le nom « Faille Stellaire » touche l'étiquette du chapitre XX (`chevauche.js carriere_riche l`). Historique Git repris à zéro le 2 janv. (ancien : branche locale `historique-avant-2-janv`, seulement dans l'espace de travail).
+Idées restées ouvertes (rien d'urgent) : planche E14 (crapaud roi, os du dragon, escalier sans fin, cor gelé). Historique Git repris à zéro le 2 janv. (ancien : branche locale `historique-avant-2-janv`, seulement dans l'espace de travail).
 
 À faire par l'utilisateur : supprimer les 11 vieilles branches d'essai sur github.com/Norbeo/Ash-Crown/branches (refusé depuis l'espace de travail), garder `main`. D'ici là, cloner avec `--single-branch`.
 
@@ -74,7 +74,7 @@ cd test && node sim.js 5 15 4       # bots rapides : doit finir par « Erreurs :
 node deep.js 6 120 3                # bots longue durée ; node bosslvl.js : calibrage des gardiens ; node pace.js : durée des combats
 # interface (serveur : node test/tour/serve.js dist 8765)
 node test/tour/tour2.js             # tous les écrans, téléphone et PC : doit finir par "tel": [] et "pc": []
-node test/tour/chevauche.js         # texte sous un bouton ou un autre texte, texte coupé, onglets empilés ; EVT=1 : les 229 événements
+node test/tour/chevauche.js         # texte sous un bouton ou un autre texte, texte coupé, onglets empilés ; EVT=1 : les événements ; CADRE=1 : un seul style de cadre, un seul bouton rouge
 node test/tour/singe.js neuf 5 t 1  # touchers au hasard ; MOTEUR=webkit = le moteur de l'iPhone
 node test/tour/singe_clavier.js carriere_fin 5 1   # touches au hasard (clavier)
 node test/tour/safari.js <dossier>  # tous les écrans dans WebKit ; firefox.js : dans Firefox

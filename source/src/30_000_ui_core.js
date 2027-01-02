@@ -98,7 +98,7 @@ function modal(html, o = {}) {
   // même fenêtre redessinée (vente au colporteur, forge…) : on garde la position de défilement
   const was = !m.hidden; let keep = null, same = 0; if (!m.hidden) { const b0 = m.querySelector(".box"), h0 = m.querySelector("h2"), t0 = h0 ? h0.textContent : null, t1 = (html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1]; if (b0 && t0 && t1 && t0.trim().replace(/\s+/g, " ") === t1.replace(/<[^>]+>/g, "").trim().replace(/\s+/g, " ")) { keep = b0.scrollTop; same = 1; } }
   UI.inBld = false; m.hidden = false;
-  m.innerHTML = `<div class="box panel frame ${o.wide ? "wide" : ""}${same ? " still" : was ? " swap" : ""}"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>${o.close === false ? "" : `<button class="btn ghost sm" data-a="closeModal" style="position:absolute;top:8px;right:8px;z-index:2">${ico("close")}</button>`}${html}</div>`;
+  m.innerHTML = `<div class="box panel frame ${o.wide ? "wide" : ""}${same ? " still" : was ? " swap" : ""}"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>${o.close === false ? "" : `<button class="btn ghost sm mx" data-a="closeModal" style="position:absolute;top:8px;right:8px;z-index:2">${ico("close")}</button>`}${html}</div>`;
   if (o.mount) o.mount(m);
   if (keep) { const b1 = m.querySelector(".box"); if (b1) { b1.scrollTop = keep; requestAnimationFrame(() => { b1.scrollTop = keep; }); } }
   UI.modalClose = o.onClose || null; UI.modalOut = o.close === false ? o.outside || null : closeModal; // un clic à côté de la fenêtre la ferme

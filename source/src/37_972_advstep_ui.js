@@ -1,0 +1,18 @@
+/* La barre du niveau d'aventure au bilan (08_580) : elle se remplit sous vos yeux ; un niveau gagné éclate en étoiles et dit ce qu'il ouvre. */
+const NB_MOT = ["", "Un", "Deux", "Trois", "Quatre", "Cinq", "Six"];
+function advStepHTML(A) {
+  const up = A.l1 > A.l0, end = A.seen, b = A.bld.length, pc = v => Math.round(Math.max(0, Math.min(1, v)) * 100);
+  const d = up ? [b ? `${b === 1 ? bldName(A.bld[0]) + " peut s'agrandir" : NB_MOT[b] + " bâtiments peuvent s'agrandir"}` : "Tous vos bâtiments sont un peu plus efficaces", gateOpen(GATE_BY.btreeAdd) ? `${A.l1 - A.l0} point${A.l1 - A.l0 > 1 ? "s" : ""} pour l'arbre du Bastion` : ""].filter(Boolean).join(" · ") : A.next ? `Au niveau ${A.next.l}, ${A.next.n === 1 ? "un bâtiment pourra" : NB_MOT[A.next.n].toLowerCase() + " bâtiments pourront"} s'agrandir` : "Chaque niveau renforce tous vos bâtiments";
+  return `<div class="advr${up ? " up" : ""}${up && end ? " done" : ""}"><span class="advn">${end ? A.l1 : A.l0}</span><span class="nct"><b>Niveau d'aventure</b><small>${d}</small><span class="xpt"><i style="--a:${end ? pc(A.p1) : pc(A.p0)}%;--b:${up && !end ? 100 : pc(A.p1)}%"></i></span></span></div>`;
+}
+// la barre attend d'être à l'écran pour bouger : sous une victoire de chapitre, elle est plus bas que le pouce
+{ const m0 = SCREENS.results.mount; SCREENS.results.mount = function (res) { const r = m0 && m0.apply(this, arguments); try {
+    const v = document.getElementById("view"), x = v && (v.querySelector(".xprs") || v.querySelector(".rchips")); if (!res || !res.adv || !x || v.querySelector(".advr")) return r; x.insertAdjacentHTML("afterend", frTypo(advStepHTML(res.adv))); const A = res.adv, e = v.querySelector(".advr"); if (A.seen) return r; /* page redessinée après une fenêtre : rien ne se rejoue */ e.classList.add("wait");
+    const go1 = () => { A.seen = 1; e.classList.remove("wait"); if (A.l1 > A.l0) setTimeout(() => { if (!e.isConnected) return; const n = e.querySelector(".advn"), i = e.querySelector(".xpt i"); n.textContent = A.l1; e.classList.add("done"); i.style.cssText = `--a:0%;--b:${Math.round(A.p1 * 100)}%`; i.replaceWith(i.cloneNode()); fxDomAt(n, "stars", 74); try { sfx("level"); } catch (er) { } }, 1450); };
+    if (typeof IntersectionObserver !== "function") go1(); else { const ob = new IntersectionObserver(L => { if (L.some(q => q.isIntersecting)) { ob.disconnect(); go1(); } }, { threshold: .7 }); ob.observe(e); }
+  } catch (e) { console.warn("niveau d'aventure", e.message); } return r; }; }
+// le compagnon prend sa place sous les quatre héros
+{ const m0 = SCREENS.results.mount; SCREENS.results.mount = function (res) { const P = res && res.petUp, x = P && document.querySelector("#view .xprs"); if (x && !x.querySelector(".petx")) try { const up = P.l1 > P.l0, pc = v => Math.round(Math.max(0, Math.min(1, v)) * 100);
+      x.insertAdjacentHTML("beforeend", frTypo(`<div class="xpr petx ${up ? "up" : ""}"><canvas width="160" height="160" style="width:40px;height:40px" class="port"></canvas><div class="xpb"><div class="row sp" style="flex-wrap:nowrap"><b>${esc(petName(P.id))}</b><span class="tiny ${up || P.evo ? "gold" : P.p1 >= .75 ? "good" : "dim"}">${up ? `Niv. ${P.l1} !` : P.p1 >= .75 ? `→ niv. ${P.l1 + 1}` : `niv. ${P.l1}`}${P.evo ? " · peut évoluer" : ""}</span></div><div class="xpt"><i style="--a:${pc(P.p0)}%;--b:${pc(P.p1)}%"></i></div></div></div>`));
+      const c = x.querySelector(".petx canvas"); let n = 0; const go1 = () => { if (!c.isConnected) return; c.getContext("2d").clearRect(0, 0, c.width, c.height); paintPet(c, P.id, petEvolved(P.id)); if (++n < 6) setTimeout(go1, 350); }; go1(); } catch (e) { console.warn("compagnon au bilan", e.message); }
+    return m0 && m0.apply(this, arguments); }; }

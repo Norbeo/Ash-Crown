@@ -1,0 +1,28 @@
+// Chronomètre du rythme : combien de temps le joueur attend sans pouvoir agir (le robot répond aussitôt que c'est possible, réglages d'origine du téléphone)
+//   node test/tour/rythme.js [sauvegarde=carriere_debut] [secondes=150] [region] [--presse = le joueur touche l'écran pendant les tours des autres] ; servir dist/ sur le port 8765 avant
+const { chromium } = require('playwright'); const fs = require('fs'); const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => { const sv = process.argv[2] || 'carriere_debut', max = +process.argv[3] || 150, reg = process.argv[4] || '';
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }); const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })).newPage(); p.on('pageerror', e => console.log('ERR', e.message));
+  await p.goto('http://127.0.0.1:8765/index.html'); await sleep(1500); await p.evaluate(r => { let s = JSON.parse(r); if (s.S) s = s.S; s.tuto = Object.assign(s.tuto || {}, { coach: 9, tips: { ult: 1, agony: 1, low: 1, twice: 1 } }); localStorage.setItem('couronne-de-cendres-v1', JSON.stringify(s)); }, fs.readFileSync(__dirname + '/../saves/' + sv + '.json', 'utf8')); await p.reload(); await sleep(3500); await p.evaluate(() => ACT.continue()); await sleep(1500);
+  await p.evaluate(([reg, HATE]) => { closeModal(); for (const k in SCENES) (S.seenScene = S.seenScene || {})[k] = 1; S.run = null; UI.expe = null; go('expe'); startRun(reg || Object.keys(S.prog)[0], S.heroes.slice(0, 4).map(h => h.id), (S.petOwned || [])[0], {}); go('map'); closeModal();
+    const T = window.__T = { t0: performance.now(), last: performance.now(), sum: {}, n: {}, longs: [], cur: '', curT: performance.now(), taps: 0, rounds: 0, fights: [] };
+    const vis = e => { if (!e) return 0; const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(e).visibility !== 'hidden'; }, pick = (...q) => { for (const x of q) { const e = [...document.querySelectorAll(x)].find(vis); if (e) return e; } return null; };
+    const etat = () => { // [catégorie, geste possible]
+      const cc = document.getElementById('chapcard'); if (cc && +cc.style.opacity) return ['main:carte de chapitre', () => cc.click()];
+      const c = document.getElementById('cine'); if (c && !c.hidden) return ['main:cinématique', () => (c.querySelector('button') || c).click()];
+      const bi = document.querySelector('#bossin:not(.out)'); if (bi) return ['main:entrée de gardien', () => bi.click()];
+      const m = document.getElementById('modal'); if (m && !m.hidden) { const e = pick('#modal .relc[data-a]', '#modal .choice:not(.off)', '#modal .stickgo:not([hidden]) .btn.main', '#modal .btn.main:not(.off)', '#modal .btn.gold:not(.off)', '#modal [data-a=closeModal]'); return e ? ['main:fenêtre', () => e.click()] : ['attente:fenêtre sans bouton']; }
+      if (UI.screen === 'combat') { if (!CB.B) return ['attente:entrée en combat']; const tip = document.querySelector('#coach [data-a=coachTipOk],#coach [data-a=coachNext]'); if (tip) return ['main:astuce', () => tip.click()];
+        if (CB.resolve && CB.actor && !CB.busy) return ['main:combat', () => { T.tours = (T.tours || 0) + 1; choose(autoChoice(CB.actor)); }];
+        const u = CB.actor || CB.cur; return ['attente:combat ' + (CB.over || (CB.B && CB.B.over) ? 'fin' : u ? (u.side === 'h' ? 'action de héros' : u.side === 'e' ? 'ennemi' : 'compagnon') : 'entre deux')]; }
+      if (UI.screen === 'map') { const e = pick('.node.av'); return e ? ['main:carte', () => e.click()] : ['attente:carte']; }
+      if (UI.screen === 'results') return ['main:bilan', null];
+      const e = pick('#view .stickybar .btn.main', '#view .stickgo .btn.main:not(.off)', '#view .btn.main:not(.off)', '#view .btn.gold:not(.off)'); return e ? ['main:' + UI.screen, () => e.click()] : ['attente:' + UI.screen]; };
+    let lastTap = 0;
+    T.id = setInterval(() => { const now = performance.now(), [k, f] = etat(); T.sum[k] = (T.sum[k] || 0) + now - T.last; T.last = now; if (k !== T.cur) { if (/^attente/.test(T.cur) && now - T.curT > 1500) T.longs.push([T.cur, Math.round(now - T.curT)]); T.n[k] = (T.n[k] || 0) + 1; T.cur = k; T.curT = now; } if (k === 'main:bilan') { T.fini = 1; clearInterval(T.id); return; } if (HATE && /attente:combat (ennemi|action)/.test(k) && now - T.curT > 300 && !CB.hurry) cbHurry(); if (f && now - lastTap > 120) { lastTap = now; T.taps++; f(); } }, 40); }, [reg, process.argv.includes('--presse')]);
+  for (let i = 0; i < max; i++) { await sleep(1000); if (await p.evaluate(() => window.__T.fini)) break; }
+  const T = await p.evaluate(() => { const T = window.__T; clearInterval(T.id); return { sum: T.sum, n: T.n, longs: T.longs, taps: T.taps, tours: T.tours, tot: performance.now() - T.t0, fini: T.fini, opts: { fast: S.opts.fast, speed: S.opts.speed, quick: S.opts.quick } }; });
+  const w = Object.entries(T.sum).filter(([k]) => /^attente/.test(k)).reduce((a, [, v]) => a + v, 0); console.log(`${sv} · ${(T.tot / 1000).toFixed(0)} s · attente ${(w / 1000).toFixed(0)} s (${Math.round(w / T.tot * 100)} %) · ${T.taps} touchers · ${T.tours} tours de héros · fini ${!!T.fini} · ${JSON.stringify(T.opts)}`);
+  for (const [k, v] of Object.entries(T.sum).sort((a, b) => b[1] - a[1])) console.log('  ', k.padEnd(34), (v / 1000).toFixed(1) + ' s', '× ' + T.n[k], '= ' + Math.round(v / T.n[k]) + ' ms');
+  const L = {}; for (const [k, v] of T.longs) (L[k] = L[k] || []).push(v); for (const k in L) console.log('   longues', k, L[k].sort((a, b) => b - a).slice(0, 8).join(' '));
+  await b.close(); })();

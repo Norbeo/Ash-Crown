@@ -1,0 +1,41 @@
+// ===== La partie à l'abri (31 déc. 2026, v0.351) =====
+// La sauvegarde ne tenait qu'à une case du navigateur : effacée ou abîmée, tout était perdu, et l'écran-titre proposait « Nouvelle partie » comme si de rien n'était.
+// Copies dans IndexedDB : la dernière, et une par jour pour les quatre derniers jours joués. Si la partie manque ou ne s'ouvre pas, l'écran-titre la propose.
+// Le navigateur est aussi prié de ne pas la supprimer quand la place manque (storage.persist). Options › Revenir en arrière : les copies des jours précédents (pas en mode Ironman).
+const SAFE = { at: 0, q: Promise.resolve(), asked: 0 }, SAFE_KEEP = 4, SAFE_WIPED = "cinderealm-effacee";
+function safeDb() { return new Promise((ok, ko) => { if (typeof indexedDB === "undefined") return ko(new Error("pas d'IndexedDB")); const r = indexedDB.open("cinderealm", 1); r.onupgradeneeded = () => r.result.createObjectStore("saves", { keyPath: "k" }); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); r.onblocked = () => ko(new Error("bloqué")); }); }
+const safeTx = async (mode, fn) => { const db = await safeDb(); try { return await new Promise((ok, ko) => { const t = db.transaction("saves", mode), q = fn(t.objectStore("saves")); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => ko(t.error); }); } finally { db.close(); } };
+const safeAll = async () => { try { return ((await safeTx("readonly", s => s.getAll())) || []).sort((a, b) => b.at - a.at); } catch (e) { return []; } };
+const safeDay = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function safeCard(s) { const n = REGIONS.filter(r => r.id !== "abime").length, ch = REGIONS.filter(r => s.prog && s.prog[r.id] && s.prog[r.id].clears).length, top = (s.heroes || []).slice().sort((a, b) => b.lvl - a.lvl)[0]; return { ch: Math.min(n, ch + 1), h: (s.heroes || []).length, top: top ? `${top.name.split(" ")[0]} niv ${top.lvl}` : "", runs: (s.stats || {}).runs || 0, name: (s.comp || {}).n || "", iron: s.ironman ? 1 : 0 }; }
+function safeCopy(force) { // une copie toutes les 90 s au plus, jamais pour une partie à peine née
+  if (!S || !S.heroes || !S.heroes.length || !(S.stats && S.stats.runs > 0) || S.run && S.run.duel || !force && Date.now() - SAFE.at < 9e4) return SAFE.q; SAFE.at = Date.now(); let json; try { json = JSON.stringify(S); } catch (e) { return SAFE.q; }
+  const at = Date.now(), id = S.created || 0, c = safeCard(S); try { localStorage.removeItem(SAFE_WIPED); } catch (e) { }
+  return SAFE.q = SAFE.q.then(async () => { await safeTx("readwrite", s => { s.put({ k: "last", at, id, c, json }); return s.put({ k: `j:${id}:${safeDay(at)}`, at, id, c, json }); }); const old = (await safeAll()).filter(x => x.k !== "last").slice(SAFE_KEEP); if (old.length) await safeTx("readwrite", s => { for (const x of old) s.delete(x.k); }); }).catch(() => { });
+}
+function safePersist() { if (SAFE.asked || (S && S.stats && S.stats.runs || 0) < 2) return; SAFE.asked = 1; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(ok => ok || navigator.storage.persist()).catch(() => { }); } catch (e) { } }
+if (HASWIN) {
+  { const g0 = go; go = function (scr) { const r = g0.apply(this, arguments); if (scr === "bastion" || scr === "results") setTimeout(() => safeCopy(), 700); return r; }; }
+  { const l0 = ACT.launch; ACT.launch = function () { safePersist(); return l0.apply(this, arguments); }; }
+  document.addEventListener("visibilitychange", () => { if (document.hidden && S && !(S.run && S.run.duel)) safeCopy(1); });
+  // une écriture qui échoue ne passe plus inaperçue
+  { const s0 = save; save = function () { const r = s0.apply(this, arguments); if (SAVE_FAIL && !SAFE.warn) { SAFE.warn = 1; { toast("Ce navigateur refuse de garder la partie. Exportez-la depuis les Options avant de fermer.", "bad"); } } return r; }; }
+  { const w0 = ACT.wipeSave; ACT.wipeSave = function () { const r = w0.apply(this, arguments); const y = document.querySelector("#cf-yes"); if (y) y.addEventListener("click", () => { try { localStorage.setItem(SAFE_WIPED, "1"); } catch (e) { } }, { capture: true }); return r; }; }
+}
+const safeWhen = t => { const d = new Date(t), j = safeDay(t) === safeDay(Date.now()) ? "aujourd'hui" : safeDay(t) === safeDay(Date.now() - 864e5) ? "hier" : d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }); return `${j} à ${d.getHours()} h ${String(d.getMinutes()).padStart(2, "0")}`; };
+const safeRow = x => `<b>${esc(x.c.name || "Votre compagnie")}</b><br><span class="small dim">Chapitre ${roman(x.c.ch)} · ${x.c.h} héros${x.c.top ? ` · ${esc(x.c.top)}` : ""}<br>${safeWhen(x.at)}</span>`;
+// remet une copie en place ; la partie actuelle est d'abord copiée, on peut donc toujours revenir
+async function safeRestore(k) { const x = (await safeAll()).find(y => y.k === k); if (!x) return toast("Cette copie n'existe plus.", "bad"); let s = null; try { s = migrate(JSON.parse(x.json)); } catch (e) { } if (!s || !s.heroes) return toast("Cette copie ne s'ouvre pas.", "bad"); if (S) await safeCopy(1); try { localStorage.setItem(SAVE_KEY, x.json); localStorage.removeItem(SAFE_WIPED); } catch (e) { return toast("La place manque sur cet appareil.", "bad"); } S = null; closeModal(); ACT.continue(); }
+ACT.safeBack = k => safeRestore(k);
+ACT.safeList = async () => { await safeCopy(1); const L = (await safeAll()).filter(x => x.k !== "last"), me = S && S.created, day = safeDay(Date.now());
+  modal(`<h2>Revenir en arrière</h2><p class="small">Le jeu garde une copie de chacun des ${SAFE_KEEP} derniers jours joués, dans cet appareil. Votre partie actuelle est copiée avant tout retour.</p><div class="col">${L.map(x => `<div class="row card" style="cursor:default;gap:10px;align-items:center"><span style="flex:1">${safeRow(x)}</span>${x.id === me && safeDay(x.at) === day ? '<span class="tiny dim">Maintenant</span>' : `<button class="btn sm" data-a="safeBack" data-v="${x.k}">Reprendre ici</button>`}</div>`).join("") || '<p class="small dim">Aucune copie pour l\'instant : la première se fait après une expédition.</p>'}</div>`); };
+// écran-titre : partie absente ou illisible → on la propose, au lieu de « Nouvelle partie » seul
+async function safeTitle() {
+  let raw = null, wiped = 0; try { raw = localStorage.getItem(SAVE_KEY); wiped = localStorage.getItem(SAFE_WIPED); } catch (e) { } if (raw && load() || wiped) return; const b = (await safeAll())[0], box = document.querySelector(".titlebox .tl-b"); if (UI.screen !== "title" || !box || box.querySelector(".safeb") || !b && !raw) return;
+  const d = document.createElement("div"); d.className = "safeb"; d.innerHTML = b ? `<div class="panel" style="padding:8px 14px;margin-bottom:8px;max-width:340px;text-align:left"><div class="small gold" style="margin-bottom:3px">${raw ? "La partie de cet appareil est abîmée. En voici une copie :" : "Une partie a été retrouvée :"}</div>${safeRow(b)}</div><button class="btn main tlb" data-a="safeBack" data-v="${b.k}">Reprendre</button>`
+    : `<div class="panel" style="padding:8px 14px;margin-bottom:8px;max-width:340px;text-align:left"><div class="small">Votre partie est toujours dans cet appareil, mais le jeu n'arrive pas à l'ouvrir. Copiez-la avant d'en commencer une autre.</div></div><button class="btn dark tlb" data-a="safeRaw">Copier ma sauvegarde</button>`;
+  box.prepend(d); const n = box.querySelector('[data-a="newgame"]'); if (n && b) { n.classList.remove("main"); n.classList.add("dark"); }
+}
+ACT.safeRaw = async () => { try { await navigator.clipboard.writeText(localStorage.getItem(SAVE_KEY) || ""); toast("Sauvegarde copiée. Collez-la dans une note.", "good"); } catch (e) { toast("Copie impossible sur ce navigateur.", "bad"); } };
+{ const m0 = SCREENS.title.mount; SCREENS.title.mount = function () { const r = m0 && m0.apply(this, arguments); safeTitle(); return r; }; }
+{ const n0 = ACT.newgame; ACT.newgame = function () { let raw = null; try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { } if (raw && !load()) { try { localStorage.setItem(SAVE_KEY + "-abimee", raw); } catch (e) { } } return n0.apply(this, arguments); }; }

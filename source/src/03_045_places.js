@@ -1,0 +1,4 @@
+// Les seconds lieux de chaque chapitre (bg_<région>_b) : leur nom, dit pendant la marche et dans l'Atlas
+const PLACE_B = { bourg: "La halle aux bouchers", foret: "La clairière gelée", catacombes: "La crypte inondée", marais: "Le village sur pilotis", citadelle: "La cour des exécutions", terres: "Le pont de lave", cimes: "La salle du jarl", cite: "La citerne royale", mines: "La salle des machines", trone: "La galerie des portraits",
+  racines: "Le village avalé", sel: "La mine de sel", pendus: "La cour du juge", monastere: "La bibliothèque des crânes", echo: "Les orgues muettes", mer_cendres: "La coque renversée", cathedrale: "Le toit de la cathédrale", jardin_os: "La fontaine d'os", faille: "La rue dans le vide", coeur: "La chambre pétrifiée" };
+const placeName = (reg, node) => { const a = typeof altOf === "function" && altOf(reg, node); return a && /_b$/.test(a) && PLACE_B[a.slice(0, -2)] || ""; };

@@ -1,0 +1,24 @@
+/* « AUJOURD'HUI AU BASTION » EN IMAGES (1er janv. 2027). Les tuiles du Butin montraient six icônes génériques ; elles montrent ce qui change chaque jour :
+   le visage du visiteur, la tête de l'élite mise à prix, le blason de la rivale, le lieu de l'expédition du jour, ce que vaut l'étal du marchand.
+   dayTile(action) → { bg image de fond, img buste, pic morceau de HTML, k petite ligne, n nom, ok déjà fait aujourd'hui } ou null (tuile ordinaire gardée). */
+const DAY_TILE = {
+  visitor() { const V = visitorToday(), D = VISITORS[V.k], h = "host_" + D.host; return { img: artHas(h) ? h : "", ic: ["cloak", "#c8a0e0"], k: "Visiteur", n: D.n, ok: V.bought.length >= D.offers.length }; },
+  merchant() { let n = 0; try { n = merchantStock().items.filter(o => !o.sold && stockBest(o.it).h).length; } catch (e) { } return { img: artHas("host_marchand") ? "host_marchand" : "", ic: ["coin", "#e8c878"], k: "Marchand", n: n ? n + (n > 1 ? " objets utiles" : " objet utile") : "L'étal du jour" }; },
+  bounty() { const b = bountyOf(); if (!b || !MONSTERS[b.key]) return null; return { pic: fcHTML("m:" + b.key, 62), k: "Prime", n: monShort(MONSTERS[b.key].n), ok: b.done }; },
+  dailyRun() { const r = regionById(dailyRun().region), t = "th_" + r.id; return { bg: artHas(t) ? t : "bg_" + r.id, k: "Expédition", n: regShort(r) }; },
+  duel() { const D = duelRival(), L = (duelS().log || {}), d = duelS().rival; return { pic: blzHTML(58, D), k: "Duel", n: D.n, ok: !!(d && d.done) }; },
+  dojo() { const Q = dojoS(); return { bg: artHas("in_academie") ? "in_academie" : "", ic: ["shield", "#cfe4ff"], k: "Garde", n: Q.best ? "Record : " + Q.best : "L'épreuve", ok: Q.day === dayKey() }; },
+};
+function dayTileHTML(a, v) { let T = null; try { T = DAY_TILE[a] && DAY_TILE[a](); } catch (e) { console.warn("tuile", a, e.message); } if (!T) return "";
+  const bg = T.bg ? `<i class="dp" style="background-image:url(${artUrl(T.bg)})"></i>` : T.img ? `<i class="dp b" style="background-image:url(${artUrl(T.img)})"></i>` : `<i class="dp c">${T.pic || ico(T.ic[0], T.ic[1], 34)}</i>`;
+  return `<button class="btile day ${T.ok ? "ok" : ""}" data-a="${a}"${v != null ? ` data-v="${v}"` : ""}>${bg}<span class="dt"><small>${T.k}</small><b>${esc(T.n)}</b></span></button>`; }
+{ const bt = butinTiles; butinTiles = function () { return bt.apply(this, arguments).replace(/<button class="btile" data-a="([^"]*)"(?: data-v="([^"]*)")?[\s\S]*?<\/button>/g, (m, a, v) => dayTileHTML(a, v) || m); }; }
+{ const b0 = ACT.butin; ACT.butin = function () { const r = b0.apply(this, arguments); try { const m = $("#modal"); if (m) faceFill(m); } catch (e) { } return r; }; }
+ACT.immLamp = ACT.butin; ACT.goalDaily = () => ACT.butin("def");
+// LA FENÊTRE DU VISITEUR : une vraie scène (lieu, buste en grand, sa réplique), puis ses deux offres
+const VIS_BG = { alchimiste: "in_fonderie", cartographe: "in_observatoire", mercenaire: "in_taverne", orfevre: "in_marchand", dresseuse: "in_menagerie", chroniqueur: "bg_place_library", rebouteuse: "in_chapelle", pelerine: "in_chapelle", antiquaire: "in_trophees", messager: "bg_bastion2" };
+{ const v0 = ACT.visitor; ACT.visitor = () => { const V = visitorToday(), D = VISITORS[V.k], h = "host_" + D.host; if (!artHas(h)) return v0();
+    if (S.visitorSeen !== dayKey()) { S.visitorSeen = dayKey(); save(); } const bg = artHas(VIS_BG[V.k]) ? VIS_BG[V.k] : "bg_bastion2", q = (D.d.match(/«\s*(.*?)\s*»/) || [])[1] || "", head = D.d.replace(/«[\s\S]*$/, "").trim();
+    modal(`<h2 class="vish">${D.n}</h2><div class="visst"><i class="vbg" style="background-image:url(${artUrl(bg)})"></i><img class="vbust" src="${artUrl(h)}" alt=""><div class="vsay"><small>Visiteur du jour</small><b>${D.n}</b><q>${frTypo(q)}</q></div></div><p class="small dim vhead">${frTypo(head)}</p>
+    <div class="col">${D.offers.map((O, i) => { const c = O.price ? O.price() : O.cost, done = V.bought.includes(i), no = !done && O.ok && !O.ok(), R = (V.res || {})[i]; return `<div class="row sp card visof ${done ? "done" : ""}" style="cursor:default"><div><b>${O.n}</b><div class="small dim">${done ? `<span class="good">${esc(R || "C'est fait.")}</span>` : no ? O.why : O.d}</div></div>${done ? '<span class="tag good">Fait</span>' : no ? "" : `<button class="btn sm ${S.gold >= c ? "gold" : "ghost off"}" data-a="visitBuy" data-v="${i}">${c ? costIc({ gold: c }) : "Gratuit"}</button>`}</div>`; }).join("")}</div>`); }; }
+{ const bm = SCREENS.bastion.mount; SCREENS.bastion.mount = function () { const r = bm && bm.apply(this, arguments); setTimeout(() => { try { if (S && UI.screen === "bastion") { const D = VISITORS[visitorToday().k], r2 = regionById(dailyRun().region); artWarm(["host_" + D.host, "th_" + r2.id, VIS_BG[visitorToday().k] || ""].filter(Boolean)); } } catch (e) { } }, 1500); return r; }; } // les images du jour arrivent pendant que le joueur regarde la cour

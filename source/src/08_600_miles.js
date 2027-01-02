@@ -1,0 +1,15 @@
+/* Les paliers qui tombaient en silence (1er janv. 2027) : connaissance d'une créature (10, 50, 200 vaincus), page du Bestiaire complète, dizaine de bibelots, dizaine de compagnons évolués, nouvelle tenue d'une classe.
+   MILE(rubrique, nom, effet, { im: clé de monstre | ic: icône }) les ajoute à la même file que les succès (S.achNew) ; les tenues partent avec le bilan : res.outfits = [{ k, cls: [...] }]. */
+function MILE(s, n, d, o) { if (!S) return; const L = S.achNew = S.achNew || []; if (L.length < 40) L.push(Object.assign({ s, n, d }, o)); }
+achTake = function () { const L = (S && S.achNew || []).map(x => typeof x === "string" ? ACHIEVEMENTS.find(a => a.id === x) : x).filter(Boolean); if (S) S.achNew = []; return L.sort((a, b) => !!a.s - !!b.s); }; // les succès d'abord
+{ const ab = afterBattle; afterBattle = function (run, B) { let K = null; try { if (S && S.ad && B && B.over === "win" && run && !run.duel) { K = {}; for (const e of B.dead || []) if (e.key && MONSTERS[e.key]) K[e.key] = knowOf(e.key); } } catch (e) { K = null; }
+    const r = ab.apply(this, arguments);
+    try { if (K) for (const k in K) { const v = knowOf(k); if (v > K[k]) MILE("Bestiaire", MONSTERS[k].n, `${KNOW.find(x => x[1] === v)[0]} vaincus : +${Math.round(v * 100)} % de dégâts contre ${/^Les /.test(MONSTERS[k].n) ? "eux" : "cette créature"}, pour toujours`, { im: k }); } } catch (e) { } return r; }; }
+const trTens = () => Math.floor(Object.keys(trSeen()).filter(k => TRINKETS[k]).length / 10), pgDone = id => { const s = id && id !== "abime" ? bestState(id) : null; return !!(s && s.done); };
+{ const sr = startRun; startRun = function () { const run = sr.apply(this, arguments); try { if (run && !run.duel) { run.pg0 = pgDone(run.region) ? 1 : 0; run.tr0 = trTens(); } } catch (e) { } return run; }; }
+{ const er = endRun; endRun = function () { const run = S && S.run, on = run && !run.duel, w0 = on ? Object.assign({}, S.classWins || {}) : null, res = er.apply(this, arguments); try { if (on && res) {
+      if (run.pg0 === 0 && pgDone(run.region)) MILE("Bestiaire", `Page complète : ${regionById(run.region).n}`, `+${Math.round(BEST_DMG * 100)} % de dégâts contre toutes ses créatures`, { ic: "book" });
+      if (run.tr0 != null) { const t = trTens(); if (t > run.tr0) MILE("Collection", `${t * 10} bibelots différents`, "+1 % de dégâts et de PV pour toute la compagnie", { ic: "ring" }); }
+      const O = {}; for (const c in S.classWins || {}) for (const o of OUTFITS) if (o.need && !o.trial && (w0[c] || 0) < o.need && S.classWins[c] >= o.need) (O[o.k] = O[o.k] || []).push(c); const ks = Object.keys(O); if (ks.length) res.outfits = ks.map(k => ({ k, cls: O[k] }));
+    } } catch (e) { } return res; }; }
+{ const ep = evolvePet; evolvePet = function () { const r = ep.apply(this, arguments); try { if (r && r.ok && S.pets.owned.filter(p => petEvolved(p)).length % 10 === 0) { const n = S.pets.owned.filter(p => petEvolved(p)).length; MILE("Ménagerie", `${n} compagnons évolués`, "+2 % de dégâts et de PV pour toute la compagnie", { ic: "paw" }); } } catch (e) { } return r; }; }

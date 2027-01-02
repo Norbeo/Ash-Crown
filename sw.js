@@ -5,7 +5,7 @@
                  (avant le 11 déc., toute modification d'une image vidait les ~50 Mo du cache) ;
    - ART_CACHE : illustrations demandées sans empreinte (change quand assets/ change) ;
    - SFX_CACHE : sons (change seulement quand sfx/ change). */
-const CACHE = "couronne-cendres-98c032b19e", ART_CACHE = "couronne-cendres-art-6136a646", SFX_CACHE = "couronne-cendres-sfx-fffd7d39", IMM = "couronne-cendres-imm";
+const CACHE = "couronne-cendres-b23c8af03d", ART_CACHE = "couronne-cendres-art-6136a646", SFX_CACHE = "couronne-cendres-sfx-fffd7d39", IMM = "couronne-cendres-imm";
 const KEEP = [CACHE, ART_CACHE, SFX_CACHE, IMM];
 // 28 déc. : la page vient du cache du navigateur (elle vient d'être téléchargée), et les grandes icônes ne sont plus prises d'office
 // (avant : 2 Mo téléchargés une seconde fois pendant le premier chargement)

@@ -1,3 +1,4 @@
+// CADRE=1 : relève en plus tout bloc encore bordé d'un trait simple pendant la partie (règle des cadres, head.html)
 // Tour 2 : une vraie expédition jouée en entier (téléphone puis PC), avec un pilote dans la page
 const { chromium } = require('playwright');
 const OUT = '/tmp/tour/shots2/'; require('fs').mkdirSync(OUT, { recursive: true });
@@ -16,6 +17,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(() => { ACT.ngStart(); }); await sleep(1500);
     await p.evaluate(() => { closeModal(); go('expe'); }); await sleep(800);
     await p.evaluate(() => { const E = UI.expe; if (!E.party || !E.party.length) E.party = S.heroes.slice(0, 4).map(h => h.id); ACT.launch(); }); await sleep(1500);
+    if (process.env.CADRE) { const sc = /const scan3 = ([\s\S]*?return \[\.\.\.new Set\(out\)\]; \});/.exec(require('fs').readFileSync(require('path').join(__dirname, 'chevauche.js'), 'utf8'))[1].replace(/box = [^;]*?, *|, box = [^;]*/, ', box = document.body'); await p.evaluate(sc => { window.__cad = {}; const f = (0, eval)('(' + sc + ')'); setInterval(() => { try { for (const o of f()) { const k = o.replace(/«.*/, ''); __cad[k] = __cad[k] || UI.screen + ' | ' + o; } } catch (e) { __cad.err = e.message; } }, 350); }, sc); }
     // pilote : passe cinématiques / guides, carte auto, combat auto, bilan
     await p.evaluate(() => {
       window.__log = [];
@@ -40,6 +42,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       await p.screenshot({ path: OUT + `${tag}_${String(n++).padStart(2, '0')}_${st.s}${st.modal ? '_fen' : ''}.png` });
       if (!st.run && st.s === 'bastion' && t > 2) break;
     }
+    if (process.env.CADRE) report[tag + '_cadres'] = await p.evaluate(() => Object.values(__cad));
     report[tag + '_parcours'] = await p.evaluate(() => window.__log.join(' > '));
     report[tag + '_fin'] = await p.evaluate(() => UI.screen + ' / or ' + S.gold + ' / niv ' + S.heroes.map(h => h.lvl).join(',') + ' / objets ' + (S.inv ? S.inv.length : '?') + ' / expéditions ' + (S.stats ? JSON.stringify(S.stats).slice(0, 120) : ''));
     await ctx.close();

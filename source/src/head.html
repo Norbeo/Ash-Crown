@@ -377,11 +377,11 @@ body:not(.zz) #modal .box>h2:first-of-type{padding-bottom:20px;padding-left:38px
 body:not(.zz) #modal .box>h2:first-of-type::after{display:none}
 body:not(.zz) .sep{height:18px;background:url(assets/uk_div_l.webp) left center/auto 18px no-repeat,url(assets/uk_div_r.webp) right center/auto 18px no-repeat,url(assets/uk_div_c.webp) center/auto 18px no-repeat,url(assets/uk_div_m.webp) left center/auto 18px repeat-x;margin:10px 0}
 /* UN SEUL STYLE DE CADRE (2 janv. 2027, demandé par l'utilisateur) : toute action = plaque de fer peinte, la COULEUR dit l'importance (rouge = l'action de l'écran, bronze = importante ou payante, fer = le reste) ; onglets, filtres et petites flèches = plaque à coins creusés (bronze quand elle est choisie) ; panneaux et cartes = filet de bronze aux mêmes coins creusés, `.pnl` (doré quand il est choisi) ; fenêtres = uk_frame. Pièces fabriquées par art/pipeline/cadres.py. border-image déborde par outset : aucun décalage de mise en page. */
-body:not(.zz) .btn:not(:is(.mx,.choice,.sk,.hrail,.cbround)):not(.zz):not(.zz):not(.zz){border:1px solid transparent;border-image:url(assets/uk_btn_dark.webp) 43 75 fill / 12px 21px / 3px 4px stretch;background:none;border-radius:0;box-shadow:none;padding:8px 16px;min-height:42px;color:#f0dfbe;text-shadow:0 1px 2px #000,0 0 5px #000}
+body:not(.zz) .btn:not(:is(.mx,.choice,.sk,.hrail,.cbround)):not(.zz):not(.zz):not(.zz){border:1px solid transparent;border-image:url(assets/uk_btn_dark.webp) 43 75 fill / 12px 21px / 3px 4px stretch;background:none;border-radius:0;box-shadow:none;padding:8px 22px;min-height:42px;color:#f0dfbe;text-shadow:0 1px 2px #000,0 0 5px #000}
 body:not(.zz) .btn.gold:not(:is(.mx,.choice,.sk,.hrail,.cbround)):not(.zz):not(.zz):not(.zz){border-image-source:url(assets/uk_btn_gold.webp);color:#fff0c8}
 /* seul le bouton principal garde sa plaque peinte : il ressort */
 body:not(.zz) .btn.main:not(:is(.mx,.choice,.sk,.hrail,.cbround)):not(.zz):not(.zz):not(.zz){border-style:solid;border-color:transparent;border-width:12px 21px;border-image:url(assets/uk_btn_red.webp) 43 75 fill / 12px 21px stretch;padding:3px 4px;min-height:44px;color:#ffe8d0;text-shadow:0 1px 2px #000,0 0 6px #000}
-body:not(.zz) .btn.sm:not(:is(.mx,.choice,.sk,.hrail,.cbround)):not(.zz):not(.zz):not(.zz):not(.main){padding:5px 12px;min-height:36px;border-image-width:10px 17px;border-image-outset:2px 3px}
+body:not(.zz) .btn.sm:not(:is(.mx,.choice,.sk,.hrail,.cbround)):not(.zz):not(.zz):not(.zz):not(.main){padding:5px 17px;min-height:36px;border-image-width:10px 17px;border-image-outset:2px 3px}
 body:not(.zz) .btn.sm.main:not(:is(.mx,.choice,.sk,.hrail,.cbround)):not(.zz):not(.zz):not(.zz){border-width:10px 17px;border-image-width:10px 17px;padding:1px 2px;min-height:36px}
 body:not(.zz) .btn:not(.ghost):not(.choice):hover{filter:brightness(1.18)}
 body:not(.zz) .btn.on:not(:is(.mx,.choice,.sk,.hrail,.cbround)):not(.zz):not(.zz):not(.zz),body:not(.zz) .btn.chip-on:not(:is(.mx,.choice,.sk,.hrail,.cbround)):not(.zz):not(.zz):not(.zz){border-image-source:url(assets/uk_btn_gold.webp);color:#fff0c8}
@@ -1579,8 +1579,8 @@ body.beatnw #coach{visibility:hidden}
 .cfrow{justify-content:flex-end;margin-top:14px}.cfpic{display:flex;justify-content:center;margin:2px 0 8px}.cfpic canvas{border:1px solid #6a4e2c;border-radius:6px}#modal p.ctr{text-align:center}.cfpic~.cfrow{justify-content:center}
 
 /* LES PANNEAUX : tout bloc encadré du jeu porte le même filet (voir « UN SEUL STYLE DE CADRE »). Nouveau bloc = l'ajouter ici, ou lui donner la classe .pnl ; contrôle : CADRE=1 node test/tour/chevauche.js */
-body:not(.zz) :is(.pnl,.panel:not(.box):not(.zz),.cxh,.prow,.npcc,.nearc,.btake,.feasttag,.sureb,.btile,.qrow,.fh,.skl,.lrnc,.paff,.hstep,.cecell,.synr,.memart,.wmap,.xpstage,.albt,.sgic,.rknext>div,.cxc,.b3f,.sgbg,.duriv,.ofc,.xprule,.synk,.btn.choice.choice){border:1px solid transparent!important;border-image:url(assets/uk_panel.webp) 26 30 / 10px 11px / 1px stretch!important;border-radius:14px!important}
-body:not(.zz):not(.zy):not(.zx):not(.zw) :is(.pnl,.btn.choice,.ofc,.xprule,.synk,.cxh,.nearc,.qrow,.fh,.skl,.lrnc,.cecell,.synr,.npcc,.albt):is(.on,.ok,.sel,.cur,.ally,.best),body:not(.zz):not(.zy):not(.zx):not(.zw) :is(.btake,.hstep,.pausedrun){border-image-source:url(assets/uk_panel_on.webp)!important}
+body:not(.zz) :is(.pnl,.panel:not(.box):not(.zz),.cxh,.prow,.npcc,.nearc,.btake,.feasttag,.sureb,.btile,.qrow,.fh,.skl,.lrnc,.paff,.hstep,.cecell,.synr,.memart,.wmap,.xpstage,.albt,.sgic,.rknext>div,.cxc,.b3f,.sgbg,.duriv,.achr,.advr,.rchip,.vstage,.nmr,.cevt,.bbart,.npcm,.npcface.bust,.relc,.calmret,.chopen>div,.ofc,.xprule,.synk,.btn.choice.choice){border:1px solid transparent!important;border-image:url(assets/uk_panel.webp) 26 30 / 10px 11px / 1px stretch!important;border-radius:14px!important}
+body:not(.zz):not(.zy):not(.zx):not(.zw) :is(.pnl,.btn.choice,.ofc,.xprule,.synk,.cxh,.nearc,.qrow,.fh,.skl,.lrnc,.cecell,.synr,.npcc,.albt):is(.on,.ok,.sel,.cur,.ally,.best),body:not(.zz):not(.zy):not(.zx):not(.zw) :is(.btake,.hstep,.pausedrun,.achr:not(.mile),.relc.won,.cevt,.vstage.won){border-image-source:url(assets/uk_panel_on.webp)!important}
 /* image ou scène jusqu'au bord : le filet passe par-dessus */
 body:not(.zz) :is(.prow,.npcc,.btile.day,.wmap,.xpstage,.card:not(.synu))::after{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid transparent;border-image:url(assets/uk_panel.webp) 26 30 / 10px 11px / 1px stretch}
 body:not(.zz) :is(.card.on,.card.sel,.card.cur,.npcc.ally)::after{border-image-source:url(assets/uk_panel_on.webp)}
@@ -1603,4 +1603,6 @@ body:not(.zz):not(.zy) .btn.mapq.mapq.mapq.mapq.mapq.mapq{border-image:url(asset
 @media (max-height:520px){.wmap2 .wnode span{max-width:96px!important;font-size:12px!important;padding:0 2px!important}}
 body:not(.zz):not(.zy) .nextgoal .ngq.ngq{padding:5px 12px;margin:3px 2px 3px 6px}
 body :is(#view,#modal) .row:not(.chips):not(.xptabs):has(>.btn+.btn){column-gap:10px!important}
+.relc:not(.won){box-shadow:inset 0 0 16px color-mix(in srgb,var(--rc) 45%,transparent)}
+body:not(.zz) :is(.chips.chips,.xptabs.xptabs,.tabs.tabs)>.btn.sm:not(.zz):not(.zz):not(.zz):not(.zz):not(.main){padding-left:12px;padding-right:12px}
 </style>

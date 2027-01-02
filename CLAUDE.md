@@ -17,7 +17,7 @@ RPG tactique dark fantasy médiéval façon Darkest Dungeon, vanilla JS + Canvas
 
 ## Principes validés par l'utilisateur
 - Une seule action évidente par écran (un seul `.btn.main` rouge), le détail derrière un repli, pas de fenêtre d'explication avant une action.
-- UN SEUL style de cadre, peint, dans tout le jeu (v0.442) : bouton = plaque de fer (rouge = action de l'écran, `.gold` bronze = importante ou payante, fer = le reste) ; onglet, filtre, compteur = `uk_tab` ; panneau ou carte = `.card` / `.pnl` ; jamais un simple trait CSS. Contrôle : `CADRE=1 node test/tour/chevauche.js`.
+- UN SEUL style de cadre, peint, dans tout le jeu (v0.442) : bouton = plaque de fer (rouge = action de l'écran, `.gold` bronze = importante ou payante, fer = le reste) ; onglet, filtre, compteur = `uk_tab` ; panneau ou carte = `.card` / `.pnl` ; jamais un simple trait CSS. Contrôle : `CADRE=1 node test/tour/chevauche.js` (menus) et `CADRE=1 node test/tour/tour2.js` (partie).
 - L'image d'abord : un personnage se montre en pied, grand (`object-fit: contain`, jamais `cover`), le texte à côté.
 - Aucune mécanique de pression (compte à rebours, perte si on ne revient pas). Nouveau système au Bastion = une tuile dans le Butin, jamais une icône de plus.
 - Textes jamais sous 13 px au téléphone ; 6 onglets au plus par rangée ; Cinzel pour titres et chiffres, `--f-body` pour lire, gothique pour les grands moments du combat.

@@ -6,7 +6,7 @@
 > Attache le dépôt, clone-le dans `/home/claude/ash-crown`, puis lis `CLAUDE.md` et `source/REPRISE.md` avant de toucher à quoi que ce soit (le détail de chaque système se cherche dans `source/HISTORIQUE.md`). Réponds toujours en français.
 > Ce que je veux modifier : …
 
-## 2. État au 2 janvier 2027 (v0.442)
+## 2. État au 2 janvier 2027 (v0.443)
 
 - **Jeu complet** : 15 classes (paliers I–V + 2 voies VI–X), 20 chapitres + l'Abîme, 63 compagnons, nouveaux cycles, Bastion à 7 bâtiments, duels, rencontres, fêtes, rétrospective. Toutes les illustrations sont peintes et en haute résolution.
 - **Publication** : GitHub Pages uniquement (plus d'artefact Claude, Morphy en pause). Le détail de chaque version est dans `source/HISTORIQUE.md` et dans `CHANGELOG`.
